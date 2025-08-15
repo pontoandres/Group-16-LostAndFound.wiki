@@ -158,6 +158,8 @@
   **Why:** Going alone is not fun, it's a big task to go to all nearby places in order to find one that suits him.
 
   **Who:** Engineering student, 21 years old, has limited time between classes for searching new places to eat.
+# collection of interviews
+-[interviews.mp3](https://github.com/user-attachments/files/21803420/interviews.mp3)
 
 # Journey Maps
 

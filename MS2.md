@@ -7,8 +7,6 @@
 
 # Interview Structure
 
----
-
 ## 1) University Gastronomic Offer
 
 ### Interview Structure

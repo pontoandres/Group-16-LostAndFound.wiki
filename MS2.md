@@ -1,3 +1,10 @@
+# Selected Problems
+
+1. University Gastronomic Offer  
+2. Los Andes Parking App  
+3. University Marketplace / Bartering App  
+4. Lost and Found Tracker
+
 # Audios de entrevistas individuales
 
 ## **Nombre:** Ponto Andres Moreno

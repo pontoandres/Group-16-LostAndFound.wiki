@@ -134,7 +134,8 @@
 <img width="1080" alt="image" src="https://github.com/user-attachments/assets/fe0daf39-b0f1-4bfc-b33e-b4f3f957899d" />
 
 ## Journey Map 2
-<img width="1920" height="1080" alt="Customer Journey Map Jennifer" src="https://github.com/user-attachments/assets/900c49c2-2cc6-4821-b45f-3dcf954e5561" />
+<img src="https://github.com/user-attachments/assets/900c49c2-2cc6-4821-b45f-3dcf954e5561" alt="Customer Journey Map Jennifer" width="700"/>
+
 
 
 

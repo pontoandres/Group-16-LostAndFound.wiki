@@ -7,7 +7,7 @@
 
 ## **Nombre:** Manolo Hernandez Rojas
 - Codigo: 202224469
-- [🎤 Escuchar audio] (https://github.com/user-attachments/assets/5553019f-1f50-4b7f-bc6c-2ac6eaf03ecb)
+- [🎤 Escuchar audio](https://github.com/user-attachments/assets/5553019f-1f50-4b7f-bc6c-2ac6eaf03ecb)
 
 ## **Nombre:** Laura Ceron Pulgarin
 - Codigo: 

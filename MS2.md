@@ -129,3 +129,7 @@
 ## Journey Map 1
 
 ## Journey Map 2
+
+# Brainstorming Process
+
+# Prototype Video

@@ -123,3 +123,9 @@
 
 # Interview Summary
 - [🎤 Escuchar audio] ()
+
+# Journey Maps
+
+## Journey Map 1
+
+## Journey Map 2

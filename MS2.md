@@ -135,7 +135,7 @@
 
 ## Journey Map 2
 
-<iimg width="1080" alt="image" src="https://github.com/user-attachments/assets/501bb4dd-3e2d-4dc0-81dd-631bc137e7ad" />
+<iimg width="1080" alt="xx" src="https://github.com/user-attachments/assets/501bb4dd-3e2d-4dc0-81dd-631bc137e7ad" />
 
 # Brainstorming Session
 

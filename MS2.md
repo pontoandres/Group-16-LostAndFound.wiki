@@ -148,7 +148,11 @@
 
 ## **Nombre:** Juan Andrés Reyes
 - Codigo: 202210295
-- [🎤 Escuchar audio]()
+- [🎤 Escuchar audio](https://github.com/user-attachments/files/21802548/InterviewAR.mp3)
+- **What:** Student who almost always eats in the same place (corrientazos) wants to try other places to have lunch.
+- **How:** Relies on friends, family and acquaintances to find new places. 
+- **Why:** Going alone is not fun, it's a big task to go to all nearby places in order to find one that suits him.
+- **Who:** Engineering student, 21 years old, has limited time between classes for searching new places to eat.
 
 # Journey Maps
 

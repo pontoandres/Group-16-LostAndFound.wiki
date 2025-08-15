@@ -123,7 +123,7 @@
 
 ## **Nombre:** Esteban Orjuela Perdomo
 - Codigo: 202211227
-- [🎤 Escuchar audio](https://github.com/user-attachments/files/21795263/INTERVIEW-ESTEBAN.mp3)
+- [🎤 Escuchar audio]()
 
 # Interview Summary
 - [🎤 Escuchar audio] ()

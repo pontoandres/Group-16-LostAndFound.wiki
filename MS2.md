@@ -133,9 +133,9 @@
 ## Journey Map 1
 <img width="1080" alt="image" src="https://github.com/user-attachments/assets/fe0daf39-b0f1-4bfc-b33e-b4f3f957899d" />
 
-
-
 ## Journey Map 2
+
+<img width="1920" height="1080" alt="Customer Journey Map Jennifer" src="https://github.com/user-attachments/assets/501bb4dd-3e2d-4dc0-81dd-631bc137e7ad" />
 
 # Brainstorming Session
 

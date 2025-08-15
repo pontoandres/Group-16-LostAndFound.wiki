@@ -118,7 +118,6 @@
 - [🎤 Escuchar audio](https://github.com/user-attachments/assets/5553019f-1f50-4b7f-bc6c-2ac6eaf03ecb)
 
 
-
 ## **Nombre:** Laura Ceron Pulgarin
 - Codigo: 202214973
 - [🎤 Escuchar audio](https://github.com/user-attachments/assets/bb48cc3a-38b3-4b4a-bfdd-6a1dd47917a9)
@@ -135,6 +134,23 @@
 ## **Nombre:** Esteban Orjuela Perdomo
 - Codigo: 202211227
 - [🎤 Escuchar audio]()
+
+## **Nombre:** Cristian Camilo Rey Vargas
+- Codigo: 202116752
+- [🎤 Escuchar audio]
+Have you ever lost something at the university? What was it?
+
+- How did you try to find it?
+
+- Have you ever found something that wasn’t yours? What did you do?
+
+- How easy or hard is it to recover lost items here?
+
+- Would you use an app to post or search for lost items? Why or why not?
+
+- How should people prove the item belongs to them?
+
+- Where would you prefer to meet to return an item?
 
 # Interview Summary
 - [🎤 Escuchar audio] ()

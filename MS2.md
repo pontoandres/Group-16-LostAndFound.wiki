@@ -122,7 +122,8 @@
 ## **Nombre:** Laura Ceron Pulgarin
 - Codigo: 202214973
 - [🎤 Escuchar audio](https://github.com/user-attachments/assets/bb48cc3a-38b3-4b4a-bfdd-6a1dd47917a9)
-What: Jennifer is at university checking her backpack after noticing that her headphones and other things are missing.
+
+What: Jennifer is at university looking inside her backpack after seeing her headphones missing.
 
 How: She quickly opens all her pockets, looks inside, and checks the floor. She asks a friend if she saw them and returns to the cafeteria.
 

@@ -137,19 +137,13 @@
 
 ## **Nombre:** Cristian Camilo Rey Vargas
 - Codigo: 202116752
-- [🎤 Escuchar audio]
-Have you ever lost something at the university? What was it?
-
+- [entrevista_Camilo_Rey.mp3](https://github.com/user-attachments/files/21799603/entrevista_Camilo_Rey.mp3)
+- Have you ever lost something at the university? What was it?
 - How did you try to find it?
-
 - Have you ever found something that wasn’t yours? What did you do?
-
 - How easy or hard is it to recover lost items here?
-
 - Would you use an app to post or search for lost items? Why or why not?
-
 - How should people prove the item belongs to them?
-
 - Where would you prefer to meet to return an item?
 
 # Interview Summary

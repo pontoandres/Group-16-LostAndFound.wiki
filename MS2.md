@@ -5,7 +5,110 @@
 3. University Marketplace / Bartering App  
 4. Lost and Found Tracker
 
-# Audios de entrevistas individuales
+# Interview Structure
+
+---
+
+## 1) University Gastronomic Offer
+
+### Interview Structure
+- **Introduction and context:** Understand eating habits and their relationship with the gastronomic offer.
+- **Current experience:** Evaluate how students discover and choose places to eat.
+- **Pains and frustrations:** Identify specific problems (lack of information, variety, prices).
+- **Opportunities for improvement:** Explore ideas for a possible solution and validate its usefulness.
+- **Closing:** Collect additional comments.
+
+### Question Guide
+1. How often do you eat at places around the university?
+2. How do you usually decide where to eat?
+3. How easy is it for you to discover new food places near the university?
+4. Have you ever felt like you miss out on options because you didn’t know they existed?
+5. What kind of information would you like to have about the restaurants (menu, prices, reviews, photos, etc.)?
+6. Would you use an app that centralizes this information? Why or why not?
+
+### What / How / Why / Who
+- **What:** Student checking Google Maps and asking a friend where to have lunch near campus.  
+- **How:** Looks at their phone, switches between apps, and finally decides based on a friend’s recommendation.  
+- **Why:** There is no centralized resource and they trust personal experiences from people they know more than scattered information online.  
+- **Who:** Undergraduate student, 20 years old, with little time between classes to search for options.  
+
+---
+
+## 2) Los Andes Parking App
+
+### Interview Structure
+- **Introduction:** Find out if the interviewee uses the parking lot and how often.
+- **Current experience:** Document the process and waiting times.
+- **Problems and frustrations:** Inquire about uncertainty regarding availability.
+- **Possible improvements:** Validate interest in real-time data or reservations.
+- **Closing:** Additional comments.
+
+### Question Guide
+1. How often do you use the university parking lot?
+2. What is the longest time you have had to wait to get a parking spot?
+3. How do you decide whether to come by car or use another means of transportation?
+4. How useful would it be for you to know real-time availability?
+5. Would you be interested in being able to reserve a spot?
+6. What additional information would help you plan better?
+
+### What / How / Why / Who
+- **What:** Student waiting 20 minutes in line to enter the parking lot.  
+- **How:** Constantly checks the line, looks impatient, and sends messages saying they will be late.  
+- **Why:** They don’t know if there are free spots or how much longer they will have to wait.  
+- **Who:** Graduate student who depends on driving due to work schedules.  
+
+---
+
+## 3) University Marketplace / Bartering App
+
+### Interview Structure
+- **Introduction:** Learn about experiences buying/selling used materials at the university.
+- **Current experience:** Channels they use and their effectiveness.
+- **Problems and frustrations:** Costs, availability, security.
+- **Possible improvements:** Validate interest in a dedicated marketplace.
+- **Closing:** Final comments.
+
+### Question Guide
+1. Have you ever bought or sold used materials for your classes?
+2. On which platforms or through which means did you do it?
+3. Did you have any trouble finding what you were looking for?
+4. How safe or reliable did you find the process?
+5. Would you use a platform exclusive to the Los Andes community? Why?
+6. What features would you like it to have?
+
+### What / How / Why / Who
+- **What:** Student looking for a specific book in a Facebook group.  
+- **How:** Posts a message and waits for replies, but receives no clear confirmation.  
+- **Why:** Groups are not organized, making it difficult to filter by course or item condition.  
+- **Who:** First-semester student, 18 years old, with a limited budget.  
+
+---
+
+## 4) Lost and Found Tracker
+
+### Interview Structure
+- **Introduction:** Find out if the interviewee has lost or found something at the university.
+- **Current experience:** How they tried to recover or return it.
+- **Problems and frustrations:** Time, communication, procedures.
+- **Possible improvements:** Validate interest in a centralized digital system.
+- **Closing:** Collect additional feedback.
+
+### Question Guide
+1. Have you ever lost something at the university? What was it?
+2. What did you do to try to recover it?
+3. Do you know the official lost-and-found process?
+4. Have you ever found something and wanted to return it?
+5. Would you use an app to report and search for lost items? Why?
+6. What features would you like it to have?
+
+### What / How / Why / Who
+- **What:** Student hurriedly checking their backpack and going back to the classroom they were in earlier.  
+- **How:** Asks people nearby and checks desks and tables.  
+- **Why:** Suspects they left their charger there, but there is no way to confirm if someone found it.  
+- **Who:** Engineering student, 22 years old, dependent on their laptop for classes.  
+
+
+# Individual Interviews
 
 ## **Nombre:** Ponto Andres Moreno
 - Codigo: 202224525

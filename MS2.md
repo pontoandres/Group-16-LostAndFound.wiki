@@ -118,8 +118,8 @@
 - [🎤 Escuchar audio](https://github.com/user-attachments/assets/5553019f-1f50-4b7f-bc6c-2ac6eaf03ecb)
 
 ## **Nombre:** Laura Ceron Pulgarin
-- Codigo: 
-- [🎤 Escuchar audio] ()
+- Codigo: 202214973
+- [🎤 Escuchar audio](https://github.com/user-attachments/assets/bb48cc3a-38b3-4b4a-bfdd-6a1dd47917a9)
 
 # Interview Summary
 - [🎤 Escuchar audio] ()

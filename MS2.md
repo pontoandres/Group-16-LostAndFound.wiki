@@ -125,11 +125,11 @@
 
 * **What:** Jennifer is at university looking inside her backpack after seeing her headphones missing.
 
-**How:** She quickly opens all her pockets, looks inside, and checks the floor. She asks a friend if she saw them and returns to the cafeteria.
+  **How:** She quickly opens all her pockets, looks inside, and checks the floor. She asks a friend if she saw them and returns to the cafeteria.
 
-**Why:** She thinks she left them between the cafeteria and her last class. With no easy way to verify this, she feels she must search alone.
+  **Why:** She thinks she left them between the cafeteria and her last class. With no easy way to verify this, she feels she must search alone.
 
-**Who:** Jennifer, a 21 years old student. She walks around campus a lot and gets annoyed when she loses things.
+  **Who:** Jennifer, a 21 years old student. She walks around campus a lot and gets annoyed when she loses things.
 
 
 ## **Nombre:** Esteban Orjuela Perdomo

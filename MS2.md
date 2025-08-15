@@ -130,6 +130,52 @@
 
 ## Journey Map 2
 
-# Brainstorming Process
+# Brainstorming Session
+
+En nuestro equipo llevamos a cabo una sesión de brainstorming altamente colaborativa y dinámica. Nos reunimos en círculo, fomentando un ambiente abierto donde cualquier idea, por descabellada que pareciera, tenía un espacio para ser escuchada. Adoptamos un formato de *rapid-fire* de ideas, lo que nos permitió mantener un ritmo ágil y creativo. No había ideas “malas”: todo aportaba al flujo creativo. Esto nos ayudó a identificar rápidamente conceptos con mayor potencial y a enfocarnos en aquellos que surgían de manera más natural para el grupo. La diversidad de perspectivas y la energía colectiva hicieron que el proceso fuera productivo y motivador, reforzando nuestra capacidad para trabajar como un equipo sólido y bien coordinado.
+
+---
+
+## 1) University Gastronomic Offer
+- Pedir comida más barata para potenciar el negocio.
+- “Rappi estudiante” como servicio de entregas.
+
+---
+
+## 2) Los Andes Parking App
+- Poder reservar cupo con 15 min de antelación.
+- Detectar la placa al entrar para calcular tiempo y costo.
+- Pagos desde el celular con tarjeta o PSE.
+- Notificaciones para buscar parqueo.
+
+---
+
+## 3) University Marketplace
+- Intermediario para asegurar transferencias de pagos y objetos.
+  - Etiquetar productos por clases.
+- Idea considerada “muy quemada” (ya muy común).
+
+---
+
+## 4) Lost and Found Tracker
+- Problema: que alguien reclame algo que no es suyo.
+  - La app actúa como intermediario para objetos perdidos.
+- Si no se reclama un objeto, se puede subastar o incluir en un sistema de recompensas.
+- Vincular los reclamos al carnet universitario.
+- Preguntar cosas específicas sobre el objeto para validarlo.
+- Ventajas: manejar objetos que la universidad no guarda (sombrillas, botellas de agua).
+- Marketplace para objetos viejos perdidos.
+- Verificación de propiedad:
+  - ¿Estudiantes pueden publicar?
+  - Si pueden publicar:
+    - Foto (cámara integrada).
+    - Fecha.
+    - Indicar si el objeto fue dejado en objetos perdidos o lo tienen ellos mismos.
+    - Posibilidad de esconder la ubicación.
+- Push notifications:
+  - Avisos de objetos encontrados.
+  - Mensajes relacionados.
+- Geolocalización (GPS) + campo para que el estudiante indique dónde lo encontró, en caso de que no haya señal GPS (p. ej. en sótanos).
+
 
 # Prototype Video

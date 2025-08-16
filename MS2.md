@@ -141,7 +141,7 @@
 - Codigo: 202211227
 - [🎤 Escuchar audio](https://github.com/user-attachments/files/21806991/INTERVIEW-ESTEBAN.mp3)
 
-* **What:** Juan David is at the ML building of the university looking inside his backpack after realizing his missing his student ID.
+* **What:** Juan David is at the ML building of the university looking inside his backpack after realizing he is missing his student ID.
 
   **How:** He quickly opens all his pockets, looks inside, checks himself and checks the floor. Without any luck, he asks a friend that was with him and the people around them if they have seen his ID in the area.
 

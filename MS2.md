@@ -123,7 +123,13 @@
 - Codigo: 202224469
 - [🎤 Escuchar audio](https://github.com/user-attachments/assets/5553019f-1f50-4b7f-bc6c-2ac6eaf03ecb)
 
+Who: Sebastian Hernandez, a student of the university of los andes, his major is business adinistration.
 
+What: Sebastian lost a jacket on rgd
+
+Why: it was a precious clothe, but mainly it helped him trough te cold mornings.
+
+How: He went to te classroom, he didn't found it, then he went to lost objects, but the same result.In the end he couldn't recover it.
 ## **Nombre:** Laura Ceron Pulgarin
 - Codigo: 202214973
 - [🎤 Escuchar audio](https://github.com/user-attachments/assets/bb48cc3a-38b3-4b4a-bfdd-6a1dd47917a9)

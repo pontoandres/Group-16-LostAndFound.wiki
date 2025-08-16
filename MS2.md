@@ -227,3 +227,4 @@ En nuestro equipo llevamos a cabo una sesión de brainstorming altamente colabor
 
 
 # Prototype Video
+[🎥 Watch prototype video](https://youtu.be/Uc5dxUsblR0)

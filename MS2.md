@@ -111,11 +111,6 @@
 ## **Nombre:** Ponto Andres Moreno
 - Codigo: 202224525
 - [🎤 Escuchar audio](https://github.com/user-attachments/assets/234be00a-6a68-4204-9f12-4e7aacaf4c93)
-
-
-## **Nombre:** Manolo Hernandez Rojas
-- Codigo: 202224469
-- [🎤 Escuchar audio](https://github.com/user-attachments/assets/5553019f-1f50-4b7f-bc6c-2ac6eaf03ecb)
 * **Who:** Juan José Hurtado, a university student familiar with the lost-and-found process but aware that not all students know about it and that the physical location is not very convenient.
 
   **What:** Juan José lost a water bottle on the fifth floor of the ML building and tried to recover it.
@@ -123,6 +118,11 @@
   **Why:** He needed the item to continue his day and thought it was more likely to find it in the place where he had left it than at the official lost-and-found.
 
   **How:** He first went to the official lost-and-found section, where he was told they did not keep bottles for sanitary reasons. Then, he returned to the classroom where he had left it and found it there.
+
+## **Nombre:** Manolo Hernandez Rojas
+- Codigo: 202224469
+- [🎤 Escuchar audio](https://github.com/user-attachments/assets/5553019f-1f50-4b7f-bc6c-2ac6eaf03ecb)
+
 
 ## **Nombre:** Laura Ceron Pulgarin
 - Codigo: 202214973

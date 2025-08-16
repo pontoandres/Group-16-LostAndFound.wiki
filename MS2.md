@@ -143,7 +143,7 @@
 
 ## **Nombre:** Cristian Camilo Rey Vargas
 - Codigo: 202116752
-- [entrevista_Camilo_Rey.mp3](https://github.com/user-attachments/files/21799603/entrevista_Camilo_Rey.mp3)
+- [🎤 Escuchar audio](https://github.com/user-attachments/files/21799603/entrevista_Camilo_Rey.mp3)
 - Have you ever lost something at the university? What was it?
 - How did you try to find it?
 - Have you ever found something that wasn’t yours? What did you do?
@@ -164,8 +164,8 @@
   **Why:** Going alone is not fun, it's a big task to go to all nearby places in order to find one that suits him.
 
   **Who:** Engineering student, 21 years old, has limited time between classes for searching new places to eat.
-# collection of interviews
-- [interviews.mp3](https://github.com/user-attachments/files/21803420/interviews.mp3)
+# Collection of interviews
+- [🎤 Escuchar audio de la copilacion](https://github.com/user-attachments/files/21803420/interviews.mp3)
 - This audio compiles the most important information from each interview conducted by each team member about two applications: one for recovering lost items and the other for recommending places to eat near the University.
 # Journey Maps
 

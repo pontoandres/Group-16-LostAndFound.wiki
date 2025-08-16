@@ -134,12 +134,21 @@
 
   **Why:** She thinks she left them between the cafeteria and her last class. With no easy way to verify this, she feels she must search alone.
 
-  **Who:** Jennifer, a 21 years old student. She walks around campus a lot and gets annoyed when she loses things.
+  **Who:** Jennifer, a 21 years old engineering student. He studies a lot and carries his laptop everywhere.
 
 
 ## **Nombre:** Esteban Orjuela Perdomo
 - Codigo: 202211227
-- [🎤 Escuchar audio]()
+- [🎤 Escuchar audio](https://github.com/user-attachments/files/21806991/INTERVIEW-ESTEBAN.mp3)
+
+* **What:** Juan David is at the ML building of the university looking inside his backpack after realizing his missing his student ID.
+
+  **How:** He quickly opens all his pockets, looks inside, checks himself and checks the floor. Without any luck, he asks a friend that was with him and the people around them if they have seen his ID in the area.
+
+  **Why:** He thinks he left it in the classroom where he had class before being with his friend. So he proceeds to walk to the classroom and try to find it.
+
+  **Who:** Juan David, a 22 year old student. She walks around campus a lot and gets annoyed when she loses things.
+
 
 ## **Nombre:** Cristian Camilo Rey Vargas
 - Codigo: 202116752

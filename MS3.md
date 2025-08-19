@@ -143,7 +143,7 @@ We asked ~8 peers about recent experiences:
 We chose **Lost & Found Tracker** because it:
 - Delivers high, visible impact to the whole campus.  
 - Is technically feasible for a working prototype in this sprint.  
-- Enables meaningful smart features (AI matching + secure verification) that are novel on campus.  
+- Enables meaningful smart features, like secure verification, that are novel on campus.  
 - Can integrate with the existing office without heavy infrastructure changes.  
 
 # Solution description

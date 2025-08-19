@@ -116,6 +116,36 @@ Lost and Found Tracker
 - *Features:* role-based access, logs, retention settings, API hooks.
 
 # Problem descriptions and the decision
+## Decision Process Used to Pick the Problem
+
+### Step 1 — Brainstorm & Cluster
+We ideated across four areas (food, parking, marketplace, lost & found) and grouped ideas by user pains and feasibility.
+
+### Step 2 — Quick Validation (informal)
+We asked ~8 peers about recent experiences:
+- Most had lost/found something in the last semester; recovery felt random and slow.  
+- Parking pain was high but seen as *“infrastructure dependent.”*  
+- Food discovery mattered, but many already rely on Maps/Instagram.  
+- Marketplace exists in WhatsApp/FB but is messy; solving safety at scale is non-trivial.  
+
+### Step 3 — Scoring Matrix (1–5; higher is better)
+
+| Criterion              | Gastronomic | Parking | Marketplace | Lost & Found |
+|------------------------|-------------|---------|-------------|--------------|
+| Community impact       | 3           | 4       | 4           | 5            |
+| Feasibility (Sprint 1) | 4           | 2       | 3           | 5            |
+| Differentiation        | 3           | 3       | 3           | 5            |
+| Data access/control    | 4           | 2       | 3           | 4            |
+| Risk & dependencies    | 4           | 2       | 3           | 4            |
+| **Total**              | **18**      | **13**  | **16**      | **23**       |
+
+### Step 4 — Decision & Rationale
+We chose **Lost & Found Tracker** because it:
+- Delivers high, visible impact to the whole campus.  
+- Is technically feasible for a working prototype in this sprint.  
+- Enables meaningful smart features (AI matching + secure verification) that are novel on campus.  
+- Can integrate with the existing office without heavy infrastructure changes.  
+
 # Solution description
 # XY empathy maps
 # YX personas

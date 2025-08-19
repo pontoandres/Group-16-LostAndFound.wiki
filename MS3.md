@@ -181,7 +181,8 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 # XY empathy maps
 ### empathy map #1: Juan Jose Hurtado
 - **User**: Juan José Hurtado, undergraduate student, active on campus, frequently moving between classrooms, cafeteria, and common areas. Has lost items like water bottles before and is aware of the official lost-and-found process, though he finds it inconvenient.
-[Empathy map Juan jose_2025-08-19_21-30-27.pdf](https://github.com/user-attachments/files/21868791/Empathy.map.Juan.jose_2025-08-19_21-30-27.pdf)
+- [Download PDF version](https://github.com/user-attachments/files/21868791/Empathy.map.Juan.jose_2025-08-19_21-30-27.pdf)
+- ![Empathy Map Juan Jose](<img width="9722" height="11821" alt="Empathy map Juan jose_2025-08-19_21-30-27-1" src="https://github.com/user-attachments/assets/47b71b34-8023-49c2-9db6-2985530a3547" />)
 
 ### empathy map #2:
 - **User**: 

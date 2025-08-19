@@ -1,4 +1,4 @@
-# Selected problem
+# Selected problem and description
 Lost and Found Tracker
 # brainstorming process
 
@@ -115,8 +115,8 @@ Lost and Found Tracker
 - *Goals:* SSO/ID integration, privacy compliance, audit trails.  
 - *Features:* role-based access, logs, retention settings, API hooks.
 
-# Problem descriptions and the decision
-## Decision Process Used to Pick the Problem
+
+# Decision Process Used to Pick the Problem
 
 ### Step 1 — Brainstorm & Cluster
 We ideated across four areas (food, parking, marketplace, lost & found) and grouped ideas by user pains and feasibility.

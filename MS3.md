@@ -178,23 +178,23 @@ The system connects those who lose belongings with those who find them, reducing
 The Lost and Found Tracker balances **technical feasibility** (prototype-ready in Sprint 1) with **high impact** across the entire campus community. It leverages smart features such as AI matching, ID integration, and structured verification to deliver a solution that is both **innovative** and **practical** without requiring major infrastructure changes.
 
 
-# XY empathy maps
-### empathy map #1: Juan Jose Hurtado
+# XY Empathy Maps
+### Empathy Map #1: Juan Jose Hurtado
 - **User**: Juan José Hurtado, undergraduate student, active on campus, frequently moving between classrooms, cafeteria, and common areas. Has lost items like water bottles before and is aware of the official lost-and-found process, though he finds it inconvenient.
 - [Download PDF version](https://github.com/user-attachments/files/21868791/Empathy.map.Juan.jose_2025-08-19_21-30-27.pdf)
 - <img src="https://github.com/user-attachments/assets/47b71b34-8023-49c2-9db6-2985530a3547" alt="Empathy Map Juan Jose" width="500" />
 
 
-### empathy map #2:
+### Empathy Map #2:
 - **User**: 
 
-### empathy map #3:
+### Empathy Map #3:
 - **User**: 
 
-### empathy map #4:
+### Empathy Map #4:
 - **User**: 
 
-### empathy map #5:
+### Empathy Map #5:
 - **User**: 
 
 # YX personas

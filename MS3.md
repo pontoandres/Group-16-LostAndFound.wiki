@@ -186,7 +186,9 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 
 
 ### Empathy Map #2:
-- **User**: 
+- **User**: Alejandro Lancheros, a student at the University of the Andes, has lost thermoses and umbrellas, items he has often tried to recover but has been unable to do so due to the lack of a tool that allows them to be recovered.
+-![Empathy map](https://github.com/user-attachments/assets/b3e3a04e-8461-431a-b6ea-37ca22fffab4)
+
 
 ### Empathy Map #3:
 - **User**: 

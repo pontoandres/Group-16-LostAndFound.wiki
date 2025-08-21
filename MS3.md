@@ -191,7 +191,11 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 
 
 ### Empathy Map #3:
-- **User**: 
+- **User**: Leonardo García, a student who visits many classrooms because of the classes he attends to. He notices the objects left behind by other students and the confusion this situation can lead to.
+
+[Download PDF version](https://github.com/user-attachments/files/21920170/EM3.pdf)
+<img width="500" alt="EM3" src="https://github.com/user-attachments/assets/1f4e324e-6b23-4d25-8123-e2fed2331b77" />
+
 
 ### Empathy Map #4:
 - **User**: 

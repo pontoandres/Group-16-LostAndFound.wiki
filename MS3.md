@@ -208,6 +208,7 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 - **User**: Jennifer Uniandes student, usually moving between classes, library, and cafeteria. She has lost items like headphones and notebooks. She knows about the lost and found office but feels it is slow and not very practical.
 
 [Monochrome Abstract Minimalist Line Mind Map A4 Document.pdf](https://github.com/user-attachments/files/21939931/Monochrome.Abstract.Minimalist.Line.Mind.Map.A4.Document.pdf)
+<img width="1114" height="1428" alt="image" src="https://github.com/user-attachments/files/21939931/Monochrome.Abstract.Minimalist.Line.Mind.Map.A4.Document.pdf" />
 
 
 # YX personas

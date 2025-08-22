@@ -210,6 +210,8 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 # YX personas
 
 ### Persona #1:
+<img width="231" height="253" alt="image" src="https://github.com/user-attachments/assets/fa3b489c-dfcd-41bb-a792-f4dcefa2c7e2" />
+
 
 ### Persona #2:
 

@@ -202,7 +202,7 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 ### Empathy Map #4:
 - **User**: Sebastian Hernandez, A student that after calculus class and a meeting on the library , realize that he lost his jacket.
 
-<img width="1114" height="1428" alt="image" src="https://github.com/user-attachments/assets/6477737e-e35a-4d04-8dad-01d8b771ca8a" />
+<img src="https://github.com/user-attachments/assets/6477737e-e35a-4d04-8dad-01d8b771ca8a"  alt="Empathy Map Sebastian" width="500"/>
 
 ### Empathy Map #5:
 - **User**: Jennifer Uniandes student, usually moving between classes, library, and cafeteria. She has lost items like headphones and notebooks. She knows about the lost and found office but feels it is slow and not very practical.

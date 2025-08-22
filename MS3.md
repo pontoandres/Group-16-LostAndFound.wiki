@@ -162,6 +162,7 @@ Our proposed solution is a mobile application called **Lost and Found Tracker**,
 The system connects those who lose belongings with those who find them, reducing delays and uncertainty in the recovery process. Unlike the existing physical lost-and-found office, which is limited in scope and efficiency, our app introduces smart features that streamline reporting, verification, and claim management.
 
 ### Key Features  
+- AI item matching: image + text matching between “lost” reports and “found” posts; confidence score.  
 - **Ownership Verification**: Hidden-location questions, challenge prompts (brand, color, unique marks), and ID-based claim validation to prevent false claims.  
 - **University ID Integration**: Optional linkage with student/staff credentials to ensure trust and accountability.  
 - **Flexible Location Sharing**: General area displayed publicly; exact pickup location revealed only after claim verification.  

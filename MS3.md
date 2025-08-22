@@ -220,7 +220,8 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 <img width="1500" alt="Persona1 drawio" src="https://github.com/user-attachments/assets/99fbabc9-6d71-493c-ab7e-226822aa0706" />
 
 ### Persona #2:
-<img width="1200" height="1636" alt="Persona 2" src="https://github.com/user-attachments/assets/7295f6f2-352c-446b-84a4-ed3c58f9d852" />
+<img width="800" alt="Persona 2" src="https://github.com/user-attachments/assets/7295f6f2-352c-446b-84a4-ed3c58f9d852" />
+
 
 
 ### Persona #3:

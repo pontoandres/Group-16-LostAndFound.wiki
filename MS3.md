@@ -200,7 +200,9 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 
 
 ### Empathy Map #4:
-- **User**: 
+- **User**: Sebastian Hernandez, A student that after calculus class and a meeting on the library , realize that he lost his jacket.
+
+<img width="8601" height="7870" alt="Empathy map Template_2025-08-22_14-09-29" src="https://github.com/user-attachments/assets/4a5a1af4-2bd6-412d-942c-72bd4fd92b04" />
 
 ### Empathy Map #5:
 - **User**: 

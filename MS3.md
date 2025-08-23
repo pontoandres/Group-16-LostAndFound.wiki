@@ -225,3 +225,4 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 
 
 ### Persona #3:
+<img width="1521" height="1636" alt="Persona 3" src="https://github.com/user-attachments/assets/85cd3628-8625-41a4-809f-d22416d9303a" />

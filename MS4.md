@@ -32,4 +32,4 @@ The system connects those who lose belongings with those who find them, reducing
 The Lost and Found Tracker balances **technical feasibility** (prototype-ready in Sprint 1) with **high impact** across the entire campus community. It leverages smart features such as AI matching, ID integration, and structured verification to deliver a solution that is both **innovative** and **practical** without requiring major infrastructure changes.
 
 #Context Canvas
-<img width="2392"  alt="Context Canvas Group16" src="https://github.com/user-attachments/assets/b847f474-5362-45e9-ac9d-77ee6c88b30a" />
+<img width="3000"  alt="Context Canvas Group16" src="https://github.com/user-attachments/assets/b847f474-5362-45e9-ac9d-77ee6c88b30a" />

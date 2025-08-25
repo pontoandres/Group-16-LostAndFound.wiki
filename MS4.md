@@ -33,3 +33,24 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 
 # Context Canvas
 <img width="3000"  alt="Context Canvas Group16" src="https://github.com/user-attachments/assets/b847f474-5362-45e9-ac9d-77ee6c88b30a" />
+
+# Business Questions
+- What is the average time it takes for a user to upload a post of a lost/found item, and how does it vary by device or network type?
+ 
+Which functionalities are used less than twice a week?
+ 
+How long on average does it take a student to find a potential match for their lost item after searching?
+ 
+For items reported lost, what percentage are later reported as recovered, and how many days typically pass between the two events?
+ 
+Which search methods (filters by date/location, keyword, or photo-based search) are used most frequently by students?
+ 
+How many users leave the process before uploading a photo of the lost/found object?
+ 
+Which campus locations generate the highest number of lost item reports, and can this data be used to suggest partnerships with campus facilities (e.g., libraries, gyms, cafeterias) for better on-site lost & found stations?
+ 
+What categories of items (electronics, books, clothing, ID cards) are most frequently reported lost, and could this insight be shared with student associations or university administration to improve campus policies?
+ 
+Do users tend to stay longer on search results pages with photos, and if so, can this point be leveraged for showing campus service announcements (e.g., events, ads for local student businesses)?
+ 
+Which user behaviors (time of report, location of post, search method used) are most strongly correlated with a successful recovery of a lost item?

@@ -54,3 +54,5 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 - Which campus locations generate the highest number of lost item reports, and can this data be used to suggest partnerships with campus facilities (libraries, gyms, cafeterias) for better on-site lost & found stations?
  
 - Which user behaviors (time of report, location of post, search method used) are most strongly correlated with a successful recovery of a lost item?
+
+# VD Map

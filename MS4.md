@@ -56,4 +56,4 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 - Which user behaviors (time of report, location of post, search method used) are most strongly correlated with a successful recovery of a lost item?
 
 # VD Map
-<img width="1651" height="1067" alt="image" src="https://github.com/user-attachments/assets/b2ad60b6-f829-4be1-8177-1fe433780443" />
+<img width="1651" height="1067" alt="image" src="https://github.com/user-attachments/assets/1ff9d905-00c4-44b8-adad-44fe7d77ba24" />

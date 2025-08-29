@@ -57,4 +57,4 @@ The Lost and Found Tracker balances **technical feasibility** (prototype-ready i
 
 # VD Map
 - recommendation: the diagram wont be  clearly visibly if you are using Github's "Dark Mode"
-<img width="1800"  alt="image" src="https://github.com/user-attachments/assets/1ff9d905-00c4-44b8-adad-44fe7d77ba24" />
+<img width="2000"  alt="image" src="https://github.com/user-attachments/assets/1ff9d905-00c4-44b8-adad-44fe7d77ba24" />

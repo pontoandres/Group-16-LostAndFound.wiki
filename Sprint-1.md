@@ -24,7 +24,7 @@
 
 ## FS1 — Report “I lost my wallet”
 **Persona:** Andrés (21)  
-**User Action:** From **“Report lost”**, he takes a photo of his black “Momo” wallet, writes “Wallet with Uniandes ID + 2 cards,” selects **Building ML – 3rd floor** as the last location, and taps **Publish**.  
+**User Action:** From **“Report lost”**, he takes a photo of his black wallet, writes “Wallet with Uniandes ID + 2 cards,” selects **Building ML – 3rd floor** as the last location, and taps **Publish**.  
 **System Response:** Creates report `LFT-000981`, stores photo securely, geocodes “ML 3rd floor,” tags with **{wallet, documents, black}**, sets status **“Reported”**, and adds to the campus-wide feed.  
 **Execution Context:** Mid-range Android phone, **weak Wi-Fi** → offline queue enabled; SSO credentials already in keychain; camera permissions granted; **Spanish locale**.
 

@@ -1,4 +1,24 @@
-# Functional Scenarios – Lost & Found Tracker (LFT)
+# Selected Problem
+
+# Proposed Solution
+
+# Revenue Model
+
+# Value Proposal
+
+# Problems - Alternatives - Solutions (PAS)
+
+# Context Canvas
+
+# Personas
+
+# XY empathy maps
+
+# Business Questions
+
+# VD Map
+
+# Functional Scenarios
 
 ---
 
@@ -95,3 +115,5 @@
 **User Action:** Opens **My Activity** to get proof of process.  
 **System Response:** Shows timeline: Reported → Match → Verified → **APPT-5572** → Delivered; allows **PDF export** with timestamp for academic/insurance purposes.  
 **Execution Context:** Local **PDF generation**; saved in **/Documents/LFT**; **Spanish locale**, Bogotá timezone.
+
+# Quality Scenarios

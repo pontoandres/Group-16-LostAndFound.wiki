@@ -1,4 +1,4 @@
-# # Functional Scenarios – Lost & Found Tracker (LFT)
+# Functional Scenarios – Lost & Found Tracker (LFT)
 
 ---
 

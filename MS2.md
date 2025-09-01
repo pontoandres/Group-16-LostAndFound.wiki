@@ -243,3 +243,6 @@ En nuestro equipo llevamos a cabo una sesión de brainstorming altamente colabor
 
 # Prototype Video
 [🎥 Watch prototype video](https://youtu.be/Uc5dxUsblR0)
+
+
+<img src="https://github.com/user-attachments/assets/47b71b34-8023-49c2-9db6-2985530a3547" alt="Empathy Map Juan Jose" width="500" />

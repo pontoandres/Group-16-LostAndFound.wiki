@@ -12,6 +12,8 @@
 
 # Personas
 
+<img width="1521" height="1636" alt="AnalyticsP" src="https://github.com/user-attachments/assets/310727c5-8d10-43e0-8833-3c1f4bfb5f9e" />
+
 # XY empathy maps
 
 # Business Questions

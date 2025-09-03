@@ -10,7 +10,7 @@ This problem represents a gap in the university’s student services: there is n
 ---
 
 # Proposed Solution
-ur proposed solution is a mobile application called **Lost and Found Tracker**, designed specifically for the Universidad de los Andes community. The app serves as a centralized hub where students, professors, staff, and campus services can easily report, track, and recover lost items.  
+Our proposed solution is a mobile application called **Lost and Found Tracker**, designed specifically for the Universidad de los Andes community. The app serves as a centralized hub where students, professors, staff, and campus services can easily report, track, and recover lost items.  
 
 ### Core Idea
 The system connects those who lose belongings with those who find them, reducing delays and uncertainty in the recovery process. Unlike the existing physical lost-and-found office, which is limited in scope and efficiency, our app introduces smart features that streamline reporting, verification, and claim management.  

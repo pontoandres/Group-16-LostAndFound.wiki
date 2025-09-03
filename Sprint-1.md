@@ -12,6 +12,16 @@
 
 # Personas
 
+### Persona #1:
+<img width="1500" alt="Persona1 drawio" src="https://github.com/user-attachments/assets/99fbabc9-6d71-493c-ab7e-226822aa0706" />
+
+### Persona #2:
+<img width="800" alt="Persona 2" src="https://github.com/user-attachments/assets/7295f6f2-352c-446b-84a4-ed3c58f9d852" />
+
+### Persona #3:
+<img width="800" alt="Persona 3" src="https://github.com/user-attachments/assets/85cd3628-8625-41a4-809f-d22416d9303a" />
+
+### Persona #4 - Analytics:
 <img width="800" alt="AnalyticsP" src="https://github.com/user-attachments/assets/310727c5-8d10-43e0-8833-3c1f4bfb5f9e" />
 
 # XY empathy maps

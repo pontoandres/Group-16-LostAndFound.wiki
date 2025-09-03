@@ -116,7 +116,7 @@ The **Lost and Found Tracker** creates value for all stakeholders:
 ## FS4 — Match alert (push + deep link)
 **Persona:** Andrés  
 **User Action:** Receives push: “Possible match: wallet · ML – 3rd floor · 12 min ago.” Opens the deep link.  
-**System Response:** Opens the **match view** showing side-by-side comparison (his photo vs. Found-1243), similarity score 0.82, and **“Claim”** button.  
+**System Response:** Opens the **match view** showing side-by-side comparison (his photo vs. Found-1243), similarity score 0.82, and **“Claim”** button. Prepares **relay alias placeholders** for this item so the finder can opt into anonymized coordination later.
 **Execution Context:** Notifications enabled, app in **background**; 4G → loads compressed assets; Bogotá timezone.
 
 ---
@@ -124,32 +124,36 @@ The **Lost and Found Tracker** creates value for all stakeholders:
 ## FS5 — Ownership verification via unique detail
 **Persona:** Andrés  
 **User Action:** Taps **“Claim”** and answers challenge: “What initials are engraved inside?” → types **A.R.**; attaches a photo of his **student ID**.  
-**System Response:** Validates with photo OCR + ID consistency check, changes status to **“Verified”**, and enables **pickup scheduling**.  
+**System Response:** Validates with photo OCR + ID consistency check, changes status to **“Verified”**. After verification, the app offers two options:  
+  **(a)** **Schedule pickup** at the L&F office (**FS6/FS7**), or  
+  **(b)** **Direct coordination via anonymized relay + Exchange Code** (**FS8**).  
 **Execution Context:** **Automatic moderation** passes threshold; if not → queued for human review; encrypted in transit/storage; logged in audit trail.
 
 ---
 
-## FS6 — Schedule pickup (ticketing flow)
+## FS6 — Schedule pickup at office (ticketing flow)
 **Persona:** Andrés  
 **User Action:** Selects slot **Today 3:30–4:00 pm**, location **L&F Office (SD-101)**, and confirms.  
 **System Response:** Creates appointment **APPT-5572**, sends email + push with QR code, and adds to **Calendar** if permission granted.  
-**Execution Context:** Google Calendar integration optional; stable connectivity.
+**Execution Context:** Google Calendar integration optional; stable connectivity.  
+**Note:** This flow is only for **office handoff**; owners choosing **direct coordination** should use **FS8**.
 
 ---
 
-## FS7 — In-person pickup with QR/NFC
+## FS7 — In-person pickup with QR/NFC (office)
 **Persona:** L&F Office staff + Andrés  
 **User Action:** At the counter, Andrés shows **QR code**; staff scans, compares photo evidence, and hands back wallet.  
 **System Response:** Sets status **“Delivered”**, records **digital signature + timestamp**, updates analytics (TTR: time-to-recover), and triggers satisfaction survey.  
-**Execution Context:** Office tablet in **kiosk mode** with **QR scanner**; wired connection.
+**Execution Context:** Office tablet in **kiosk mode** with **QR scanner**; wired connection.  
+**Note:** For **direct (non-office) handoffs**, closure is done with the **Exchange Code** in **FS8** instead of scanning a QR.
 
 ---
 
-## FS8 — Claim without appointment (direct coordination)
+## FS8 — Claim without appointment (direct coordination via alias + exchange code)
 **Personas:** Martina (finder) + Natalia (owner)  
-**User Action:** Natalia taps **“Contact finder”** (protected in-app chat). They agree to meet at **Building A, 2:00 pm**.  
-**System Response:** Creates **ephemeral chat** with anti-spam rules, hides personal info, and after confirmation generates **6-digit exchange code** to close case.  
-**Execution Context:** **Text-only chat** for low bandwidth; auto-expiry after 24h; logs stored for compliance.
+**User Action:** Natalia taps **“Contact finder”** and chooses **“Anonymized relay”**. The app shows an alias email (e.g., `lft-xy12@uni.edu`) and a masked SMS number she can use to propose a meeting. She sends: “Meet at **Building A, 2:00 pm**.” At the meeting, both open the app and enter the **6-digit Exchange Code** to confirm handoff.  
+**System Response:** Creates **temporary relay aliases** (email/SMS) valid for 24–72h; routes messages **without exposing** real contact details; enforces anti-spam/rate limits. Generates a **one-time 6-digit Exchange Code** (with a short validity window around the agreed time). On successful code match, marks the item **“Delivered”**, revokes aliases, purges relay messages per retention policy, and updates the audit log.  
+**Execution Context:** No in-app chat required; low-bandwidth friendly; relies on email/SMS relay provider (e.g., SendGrid/Twilio) with TLS; auto-expiry and cleanup jobs; option to fall back to **FS6/FS7** (office pickup) if either party declines relay.
 
 ---
 
@@ -180,7 +184,12 @@ The **Lost and Found Tracker** creates value for all stakeholders:
 ## FS12 — Personal history & stats
 **Persona:** Andrés  
 **User Action:** Opens **My Activity** to get proof of process.  
-**System Response:** Shows timeline: Reported → Match → Verified → **APPT-5572** → Delivered; allows **PDF export** with timestamp for academic/insurance purposes.  
+**System Response:** Shows the recovery timeline, supporting both office and direct coordination flows:  
+- **Direct coordination:** Reported → Match → Verified → **Exchange confirmed (code)** → Delivered  
+- **Office pickup:** Reported → Match → Verified → **APPT-5572** → Delivered  
+
+The user can also **export a PDF** with timestamps for academic or insurance purposes.  
 **Execution Context:** Local **PDF generation**; saved in **/Documents/LFT**; **Spanish locale**, Bogotá timezone.
+
 
 # Quality Scenarios

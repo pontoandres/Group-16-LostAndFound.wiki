@@ -8,6 +8,21 @@
 
 # Problems - Alternatives - Solutions (PAS)
 
+| **Problem** | **Alternative** | **Solution** |
+|-------------|-----------------|--------------|
+| Students lose personal items frequently on campus and don’t know how to recover them. | Visit the physical lost-and-found office or ask friends/word of mouth. | Mobile app with centralized reporting and search system. |
+| The current lost-and-found office rejects everyday items (e.g., bottles, umbrellas). | Items remain unclaimed or are thrown away. | App allows reporting of all item types, not just “valuable” ones. |
+| Long delays in recovering lost items. | Wait days until visiting the office or until finder contacts them. | Push notifications when a found item matches a lost report. |
+| False claims where someone pretends ownership. | Manual staff checks at the office. | Ownership verification through challenge prompts, hidden-location questions, and ID validation. |
+| No clear instructions for students who find items. | Finder keeps or discards item; some take it to office. | App guides finder with flexible location sharing and secure drop-off/pick-up workflow. |
+| Students forget to check the office or don’t know its location. | Ask peers or search bulletin boards/social media. | Digital hub accessible anytime from a phone. |
+| Lost items generate stress and unnecessary expenses (buying replacements). | Replace lost items with new purchases. | Faster recovery process reduces stress and cost. |
+| Campus staff has no analytics on lost items. | Manual paper logs in the lost-and-found office. | Staff analytics dashboard showing hotspots, recovery times, and item categories. |
+| Some users never complete the reporting process (e.g., don’t upload photos). | Incomplete manual reports at the office. | Simple photo-first reporting workflow with reminders to complete posts. |
+| Matching lost and found items is slow and manual. | Staff or students manually check notice boards and descriptions. | AI image + text matching with confidence scores for quick identification. |
+| Unclaimed items accumulate without proper disposal. | Items are discarded or stored indefinitely. | Workflow for donation, recycling, or auction of unclaimed items with finder rewards. |
+| Users may distrust the platform without accountability. | Anonymous posts with no verification. | Optional integration with university ID for credibility and trust. |
+
 # Context Canvas
 
 # Personas

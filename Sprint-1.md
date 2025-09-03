@@ -39,7 +39,7 @@
 ### Persona #4 - Analytics:
 <img width="800" alt="AnalyticsP" src="https://github.com/user-attachments/assets/310727c5-8d10-43e0-8833-3c1f4bfb5f9e" />
 
-# XY empathy maps
+# Empathy maps
 
 # Business Questions
 

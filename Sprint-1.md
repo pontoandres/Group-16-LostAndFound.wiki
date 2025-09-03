@@ -16,12 +16,15 @@ Our proposed solution is a mobile application called **Lost and Found Tracker**,
 The system connects those who lose belongings with those who find them, reducing delays and uncertainty in the recovery process. Unlike the existing physical lost-and-found office, which is limited in scope and efficiency, our app introduces smart features that streamline reporting, verification, and claim management.  
 
 ### Key Features
+- **AI Item Matching (Smart Feature):** Uses image and text recognition to match “lost” reports with “found” posts, generating a confidence score for faster identification.  
 - **Ownership Verification:** Hidden-location questions, challenge prompts (brand, color, unique marks), and ID-based claim validation to prevent false claims.  
+- **Anonymous Communication (Option C):** Temporary alias (e.g., lft-xy12@uniandes.edu or a masked phone number) is generated as a proxy for contact. Messages are relayed by the backend, and aliases expire after 24–72 hours or when the case is closed.  
+- **Verification Code Exchange (Option F):** The system generates a 6-digit code. Both parties meet at a fixed point on campus, and the rightful owner confirms the claim by entering the code to close the case.  
 - **University ID Integration:** Optional linkage with student/staff credentials to ensure trust and accountability.  
 - **Flexible Location Sharing:** General area displayed publicly; exact pickup location revealed only after claim verification.  
 - **Push Notifications:** Instant alerts when a new found item matches a user’s lost report or is posted nearby.  
 - **Unclaimed Items Workflow:** Items not recovered after a set period can be donated, auctioned, or recycled, with rewards for cooperative finders.  
-- **Analytics Dashboard for Staff:** Helps the official lost-and-found office monitor categories, hotspots, and recovery times, improving campus-wide efficiency.  
+- **Analytics Dashboard for Staff:** Helps the official lost-and-found office monitor categories, hotspots, and recovery times, improving campus-wide efficiency.
 
 ---
 

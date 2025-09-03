@@ -1,10 +1,47 @@
-# Selected Problem
+# Selected Problem - Lost and Found Tracker
+Every day at the Universidad de los Andes, students, professors, and staff misplace personal items such as water bottles, umbrellas, clothing, electronics, or academic materials while moving between classrooms, cafeterias, and other facilities.  
+
+The current recovery process relies mainly on visiting the physical lost-and-found office or spreading information by word of mouth. This system is slow, inefficient, and excludes certain everyday items (like bottles or umbrellas) that the office does not accept.  
+
+As a result, many belongings are never reclaimed, causing frustration, unnecessary expenses, and waste. The lack of a centralized, accessible platform also makes it difficult for finders to know what to do with items they discover on campus.  
+
+This problem represents a gap in the university’s student services: there is no digital tool to connect those who lose items with those who find them. A solution must ensure quick reporting, reliable verification to prevent false claims, and easy coordination between the community and the official lost-and-found office.  
+
+---
 
 # Proposed Solution
+ur proposed solution is a mobile application called **Lost and Found Tracker**, designed specifically for the Universidad de los Andes community. The app serves as a centralized hub where students, professors, staff, and campus services can easily report, track, and recover lost items.  
+
+### Core Idea
+The system connects those who lose belongings with those who find them, reducing delays and uncertainty in the recovery process. Unlike the existing physical lost-and-found office, which is limited in scope and efficiency, our app introduces smart features that streamline reporting, verification, and claim management.  
+
+### Key Features
+- **Ownership Verification:** Hidden-location questions, challenge prompts (brand, color, unique marks), and ID-based claim validation to prevent false claims.  
+- **University ID Integration:** Optional linkage with student/staff credentials to ensure trust and accountability.  
+- **Flexible Location Sharing:** General area displayed publicly; exact pickup location revealed only after claim verification.  
+- **Push Notifications:** Instant alerts when a new found item matches a user’s lost report or is posted nearby.  
+- **Unclaimed Items Workflow:** Items not recovered after a set period can be donated, auctioned, or recycled, with rewards for cooperative finders.  
+- **Analytics Dashboard for Staff:** Helps the official lost-and-found office monitor categories, hotspots, and recovery times, improving campus-wide efficiency.  
+
+---
 
 # Revenue Model
+The project adopts a **dual revenue model**:  
+1. **University-Supported Model:** The app is funded as part of the university’s student service offerings, ensuring stable operation and integration with existing systems.  
+2. **Advertising Model:** Non-intrusive, campus-relevant ads from local businesses (e.g., cafés, copy shops, bookstores) are displayed within the app. This creates an additional revenue stream while providing visibility for businesses that students actually use.  
+
+This combination ensures financial sustainability without placing extra cost on students.  
+
+---
 
 # Value Proposal
+The **Lost and Found Tracker** creates value for all stakeholders:  
+- **For Students & Staff:** Faster recovery of belongings, reduced stress, and greater trust in the process.  
+- **For the University:** More efficient management of lost items, less manual work for staff, and improved sustainability through data-driven insights.  
+- **For Local Businesses:** A direct advertising channel to reach the student community in a relevant and contextual way.  
+- **For the Community:** Promotes responsibility, collaboration, and resource reuse by reducing waste from unclaimed items.  
+
+---
 
 # Problems - Alternatives - Solutions (PAS)
 

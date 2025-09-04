@@ -87,6 +87,33 @@ The **Lost and Found Tracker** creates value for all stakeholders:
 # Empathy maps
 
 # Business Questions
+- What is the average time it takes for a user to upload a post of a lost/found item, and how does it vary by device or network type?
+
+- How often do users experience slowdowns (e.g., >3s load time) when opening the search results page?
+ 
+- How long on average does it take a student to find a potential match for their lost item after searching?
+ 
+- For items reported lost, what percentage are later reported as recovered, and how many days typically pass between the two events?
+ 
+- How many users leave the process before uploading a photo of the lost/found object?
+ 
+- What categories of items (electronics, books, clothing, ID cards) are most frequently reported lost, and could this insight be shared with student associations or university administration to improve campus policies?
+ 
+- Which search methods (filters by date/location, keyword, or photo-based search) are used most frequently by students?
+ 
+- Which functionalities are used less than twice a week?
+ 
+- Do users tend to stay longer on search results pages with photos, and if so, can this point be leveraged for showing campus service announcements (events, ads for local student businesses)?
+ 
+- Which push notification types (new matches found, reminders to check results, campus updates) have the highest open rate?
+
+- Which campus locations generate the highest number of lost item reports, and can this data be used to suggest partnerships with campus facilities (libraries, gyms, cafeterias) for better on-site lost & found stations?
+
+- Which times of year (exam weeks, start/end of semester) show spikes in lost items, and can this data be shared with campus security or facilities for planning?
+ 
+- Which user behaviors (time of report, location of post, search method used) are most strongly correlated with a successful recovery of a lost item?
+
+- 
 
 # VD Map
 

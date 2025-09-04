@@ -64,6 +64,7 @@ The **Lost and Found Tracker** creates value for all stakeholders:
 | Users may distrust the platform without accountability. | Anonymous posts with no verification. | Optional integration with university ID for credibility and trust. |
 
 # Context Canvas
+![ContextCanvas](https://github.com/user-attachments/assets/546d2f78-811f-4276-84d7-6f5f58e8b1d8)
 
 # Personas
 

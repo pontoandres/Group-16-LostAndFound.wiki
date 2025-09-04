@@ -65,7 +65,8 @@ The **Lost and Found Tracker** creates value for all stakeholders:
 
 # Context Canvas
 <img src="https://github.com/user-attachments/assets/546d2f78-811f-4276-84d7-6f5f58e8b1d8" alt="ContextCanvas" width="1600"/>
-[View full-size Context Canvas (PDF)] (https://github.com/user-attachments/files/22131699/Context.Canvas.group.16.drawio.pdf)
+[View full-size Context Canvas (PDF)](https://github.com/user-attachments/files/22131699/Context.Canvas.group.16.drawio.pdf)
+
 
 
 # Personas

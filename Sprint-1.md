@@ -113,7 +113,7 @@ The **Lost and Found Tracker** creates value for all stakeholders:
  
 - Which user behaviors (time of report, location of post, search method used) are most strongly correlated with a successful recovery of a lost item?
 
-- 
+- Which types of items (electronics, books, clothing) not only get reported most often but also take longest to recover, and how can this insight both improve recommendations to users and inform campus partnerships?
 
 # VD Map
 

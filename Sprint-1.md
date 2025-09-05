@@ -116,7 +116,8 @@ The **Lost and Found Tracker** creates value for all stakeholders:
 - Which types of items (electronics, books, clothing) not only get reported most often but also take longest to recover, and how can this insight both improve recommendations to users and inform campus partnerships?
 
 # VD Map
-<img width="2211" height="994" alt="VDMAPFINAL" src="https://github.com/user-attachments/assets/b1bf6bf5-5289-4a79-8ae0-ed1cd849aa6d" />
+
+<img width="1816" height="994" alt="Untitled Diagram drawio" src="https://github.com/user-attachments/assets/39dad382-1ad0-4be6-8f6e-5194da7359d6" />
 
 # Functional Scenarios
 

@@ -258,7 +258,7 @@ The user can also **export a PDF** with timestamps for academic or insurance pur
 
 # Quality Scenarios
 
-## Quality Scenarios
+
 
 ### 1. High Volume of Posts at the End of the Semester
 - **Quality Attribute**: Scalability, Performance  

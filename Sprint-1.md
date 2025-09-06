@@ -258,16 +258,94 @@ The user can also **export a PDF** with timestamps for academic or insurance pur
 
 # Quality Scenarios
 
-1. High Volume of Posts at the End of the Semester
+## Quality Scenarios
 
-Quality Attribute: Scalability, Performance
+### 1. High Volume of Posts at the End of the Semester
+- **Quality Attribute**: Scalability, Performance  
+- **State and Context**: The application is used regularly, with occasional posting and searching.  
+- **Change in Context**: Hundreds of students post or search for information about lost items simultaneously, after exams or large events.  
+- **System Reaction**: The system automatically scales backend services; maintains low latency (<5s), prioritizes critical tasks, and disables non-essential features for a smooth user experience.
 
-State and Context: The application is used regularly, with occasional posting and searching.
 
-Change in Context: Hundreds of students post or search for information about lost items simultaneously, after exams or large events.
+### 2. Fast Search with Multiple Active Filters
+- **Quality Attribute**: Efficiency, Performance  
+- **State and Context**: The user initiates a search with a large database.  
+- **Change in Context**: Applies multiple filters (e.g., category, building, "found" status).  
+- **System Reaction**: The search engine returns results in less than 2 seconds using optimized indexes and incremental pagination.
 
-System Reaction: The system automatically scales backend services; maintains low latency (<2s), prioritizes critical tasks, and disables non-essential features for a smooth user experience.
 
+
+### 3. High-Resolution Image Viewing
+- **Quality Attribute**: Performance, User Experience  
+- **State and Context**: The user browses the found items gallery.  
+- **Change in Context**: Attempts to view high-resolution images over mobile data.  
+- **System Reaction**: The application loads compressed versions for preview and only loads the full image on demand or over Wi-Fi.
+
+
+
+### 4. Intuitive Posting Flow for New Users
+- **Quality Attribute**: Usability  
+- **State and Context**: A new user attempts to report a lost item for the first time.  
+- **Change in Context**: Encounters unclear forms or steps.  
+- **System Reaction**: The flow consists of fewer than 5 steps, with required fields marked, auto-completion for categories, and visual aids (icons, hints).
+
+
+
+### 5. Effective but Non-Intrusive Notifications
+- **Quality Attribute**: Usability, Personalization  
+- **State and Context**: The user has active posts (lost item reports).  
+- **Change in Context**: Another user comments on or marks a match for a post.  
+- **System Reaction**: An instant notification is sent via the preferred channel (in-app or email), grouping events to prevent spam and allowing users to disable specific alert types.
+
+
+
+### 6. Readability and Accessibility for People with Low Vision
+- **Quality Attribute**: Accessibility  
+- **State and Context**: A user with visual impairment uses the application.  
+- **Change in Context**: The screen reader or high-contrast theme is activated.  
+- **System Reaction**: The interface adjusts the font size, color contrast, and uses semantic tags compatible with screen readers.
+
+
+### 7. Protection of User's Personal Data
+- **Quality Attribute**: Security, Privacy  
+- **State and Context**: A user posts a report containing personal data.  
+- **Change in Context**: Another user attempts to view the report author's information.  
+- **System Reaction**: The phone number and email address are not displayed without explicit consent.
+
+### 8. Prevention of Malicious Posts
+- **Quality Attribute**: Security, Moderation  
+- **State and Context**: The stream of posts remains within expectations.  
+- **Change in Context**: A user attempts to post offensive or fraudulent content.  
+- **System Reaction**: The automatic keyword filter is activated; the post is blocked and the moderation team is notified. Other users can report content.
+
+
+
+### 9. Secure Authentication Using Institutional Email
+- **Quality Attribute**: Security, Authentication  
+- **State and Context**: A new user attempts to register.  
+- **Change in Context**: Attempts to authenticate with a personal email address or without verification.  
+- **System Reaction**: Access is restricted to users verified with a Uniandes institutional account via SSO (OAuth2), preventing unauthorized access.
+
+
+### 10. Ease of Maintenance and System Evolution
+- **Quality Attribute**: Maintainability  
+- **State and Context**: The development team is working on adding a new feature (interactive map).  
+- **Change in Context**: A new feature is introduced into the system.  
+- **System Reaction**: Thanks to the documented modular architecture, the new module integrates without affecting other functionalities or causing errors.
+
+
+### 11. Compatibility with New Operating System Versions
+- **Quality Attribute**: Portability  
+- **State and Context**: Users access the application from current versions of iOS and Android.  
+- **Change in Context**: Apple and Google release new system updates.  
+- **System Reaction**: The development team regularly validates compatibility and updates libraries to ensure continuous operation.
+
+
+### 12. Resilience to Connection Loss During Posting
+- **Quality Attribute**: Reliability, Resilience  
+- **State and Context**: A user writes a new report with a photo and description.  
+- **Change in Context**: Loses internet connection.  
+- **System Reaction**: The post is saved locally and automatically synced once the connection is restored.
 
 # Ethics Video
 

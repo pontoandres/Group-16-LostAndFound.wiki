@@ -346,4 +346,5 @@ The user can also **export a PDF** with timestamps for academic or insurance pur
 - **System Reaction**: The post is saved locally and automatically synced once the connection is restored.
 
 # Ethics Video
+[Watch the demo in YouTube](https://youtu.be/bER2_BsbPM4)
 

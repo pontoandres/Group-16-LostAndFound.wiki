@@ -85,6 +85,35 @@ The **Lost and Found Tracker** creates value for all stakeholders:
 <img width="800" alt="AnalyticsP" src="https://github.com/user-attachments/assets/310727c5-8d10-43e0-8833-3c1f4bfb5f9e" />
 
 # Empathy maps
+### Empathy Map #1: Juan Jose Hurtado
+- **User**: Juan José Hurtado, undergraduate student, active on campus, frequently moving between classrooms, cafeteria, and common areas. Has lost items like water bottles before and is aware of the official lost-and-found process, though he finds it inconvenient.
+- [Download PDF version](https://github.com/user-attachments/files/21868791/Empathy.map.Juan.jose_2025-08-19_21-30-27.pdf)
+- <img src="https://github.com/user-attachments/assets/47b71b34-8023-49c2-9db6-2985530a3547" alt="Empathy Map Juan Jose" width="500" />
+
+
+### Empathy Map #2:
+- **User**: Alejandro Lancheros, a student at the University of the Andes, has lost thermoses and umbrellas, items he has often tried to recover but has been unable to do so due to the lack of a tool that allows them to be recovered.
+-![Empathy map](https://github.com/user-attachments/assets/b3e3a04e-8461-431a-b6ea-37ca22fffab4)
+
+
+### Empathy Map #3:
+- **User**: Leonardo García, a student who visits many classrooms because of the classes he attends to. He notices the objects left behind by other students and the confusion this situation can lead to.
+
+- [Download PDF version](https://github.com/user-attachments/files/21920170/EM3.pdf)
+
+- <img width="500" alt="EM3" src="https://github.com/user-attachments/assets/1f4e324e-6b23-4d25-8123-e2fed2331b77" />
+
+
+### Empathy Map #4:
+- **User**: Sebastian Hernandez, A student that after calculus class and a meeting on the library , realize that he lost his jacket.
+
+<img src="https://github.com/user-attachments/assets/6477737e-e35a-4d04-8dad-01d8b771ca8a"  alt="Empathy Map Sebastian" width="500"/>
+
+### Empathy Map #5:
+- **User**: Jennifer Uniandes student, usually moving between classes, library, and cafeteria. She has lost items like headphones and notebooks. She knows about the lost and found office but feels it is slow and not very practical.
+
+<img src="https://github.com/user-attachments/assets/b2546f5b-3655-40b8-aa3b-e0c33b5967f7" alt="Empathy Map Jennifer" width="500"/>
+
 
 # Business Questions
 - What is the average time it takes for a user to upload a post of a lost/found item, and how does it vary by device or network type?

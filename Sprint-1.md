@@ -258,5 +258,16 @@ The user can also **export a PDF** with timestamps for academic or insurance pur
 
 # Quality Scenarios
 
+1. High Volume of Posts at the End of the Semester
+
+Quality Attribute: Scalability, Performance
+
+State and Context: The application is used regularly, with occasional posting and searching.
+
+Change in Context: Hundreds of students post or search for information about lost items simultaneously, after exams or large events.
+
+System Reaction: The system automatically scales backend services; maintains low latency (<2s), prioritizes critical tasks, and disables non-essential features for a smooth user experience.
+
+
 # Ethics Video
 

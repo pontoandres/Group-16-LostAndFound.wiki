@@ -102,6 +102,15 @@ The **Lost and Found Tracker** creates value for all stakeholders:
 - [Download PDF version](https://github.com/user-attachments/files/21920170/EM3.pdf)
 
 - <img width="500" alt="EM3" src="https://github.com/user-attachments/assets/1f4e324e-6b23-4d25-8123-e2fed2331b77" />
+### Empathy Map #4:
+- **User**: Sebastian Hernandez, A student that after calculus class and a meeting on the library , realize that he lost his jacket.
+
+<img src="https://github.com/user-attachments/assets/6477737e-e35a-4d04-8dad-01d8b771ca8a"  alt="Empathy Map Sebastian" width="500"/>
+
+### Empathy Map #5:
+- **User**: Jennifer Uniandes student, usually moving between classes, library, and cafeteria. She has lost items like headphones and notebooks. She knows about the lost and found office but feels it is slow and not very practical.
+
+<img src="https://github.com/user-attachments/assets/b2546f5b-3655-40b8-aa3b-e0c33b5967f7" alt="Empathy Map Jennifer" width="500"/>
 
 
 # Business Questions

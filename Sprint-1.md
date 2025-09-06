@@ -145,6 +145,7 @@ The **Lost and Found Tracker** creates value for all stakeholders:
 - Which types of items (electronics, books, clothing) not only get reported most often but also take longest to recover, and how can this insight both improve recommendations to users and inform campus partnerships?
 
 # VD Map
+- recommendation: the diagram wont be  clearly visible if you are using Github's "Dark Mode"
 
 <img width="1816" height="994" alt="Untitled Diagram drawio" src="https://github.com/user-attachments/assets/39dad382-1ad0-4be6-8f6e-5194da7359d6" />
 
@@ -256,3 +257,6 @@ The user can also **export a PDF** with timestamps for academic or insurance pur
 
 
 # Quality Scenarios
+
+# Ethics Video
+

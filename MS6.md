@@ -1,3 +1,0 @@
-# Value Proposition
-
-# Colour Palette

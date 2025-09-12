@@ -47,8 +47,6 @@ For the design of the Lost & Found app we wanted a typographic system that felt 
 
 -https://www.figma.com/design/EoWGwV8w0luKzY7W3SBykr/Sin-t%C3%ADtulo?node-id=0-1&t=qEcVi9SoP4JP20Gm-1 
 ## Navigational Patterns
-## Navigational Patterns – Lost & Found App
-
 - **Hierarchical Navigation**  
   Users move step by step from the home screen into specific features, always with a clear way back.  
   Example: Home → Search Items → Item Details → Back to Home.  

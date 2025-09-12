@@ -21,4 +21,26 @@ For the design of the Lost & Found app we wanted a typographic system that felt 
 
 ## UI prototype
 
+-Login Screen
+
+-On this screen, users can access their account by entering their email address and password. Options are also provided to recover their password if they forget it, or to register if they don't have an account yet.
+
+-Registration Screen
+
+-Here, users can create a new account by completing a simple form that requests basic information such as email address, password, name, and university ID. A highlighted button allows them to complete the registration.
+
+-Main Object Screen
+
+-Users can browse objects registered as lost or found. A search engine is provided to filter results and a grid with icons of common objects is provided, making it easy to identify them quickly.
+
+-Object Report Screen
+
+-In this section, users can register an object they have found. This includes the option to upload an image, add a detailed description, and save the report. Users can also exit without saving.
+
+-Object Detail Screen
+
+-This view displays complete information about a specific object, including an image, a description of the find, and contact information for the person who registered it, to easily coordinate its return.
+-[UI prototype.pdf](https://github.com/user-attachments/files/22304571/UI.prototype.pdf)
+-UI link in figma
+-https://www.figma.com/design/EoWGwV8w0luKzY7W3SBykr/Sin-t%C3%ADtulo?node-id=0-1&t=qEcVi9SoP4JP20Gm-1 
 ## Navigational Patterns

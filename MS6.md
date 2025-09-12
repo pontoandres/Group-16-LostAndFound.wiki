@@ -62,5 +62,3 @@ For the design of the Lost & Found app we wanted a typographic system that felt 
 - **Sequential Navigation**  
   Some processes guide the user step by step to ensure all information is completed.  
   Example: Create Account → Fill Data → Confirm → Done.  
-
-By combining these patterns, the app provides a navigation flow that is clear, efficient, and well-structured for the university community.

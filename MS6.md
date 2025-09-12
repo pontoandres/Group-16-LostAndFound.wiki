@@ -1,5 +1,4 @@
 # Value Proposition
-## Value Proposition
 
 The **Lost and Found Tracker** delivers clear value for all stakeholders by modernizing the recovery process and building a more connected campus community:
 
@@ -13,6 +12,40 @@ The **Lost and Found Tracker** delivers clear value for all stakeholders by mode
 # Important aspects of UI/UX design
 
 ## Colour Palette and Rationale
+
+Our selected color palette is built on a **blue–orange complementary harmony**, expanded with accent tones of purple. This combination provides both strong emotional contrast and visual balance, ensuring the app feels **trustworthy, energetic, and approachable** while also leaving room for modern, creative accents.  
+---
+
+### Blues (`#8CFFF7`, `#6BE3D7`, `#25A28B`)
+- **Trust & Security**: Blue shades convey reliability and safety, reassuring users that their belongings are handled with care.  
+- **Calmness & Clarity**: Lighter aqua tones reduce stress and give the app a clean, refreshing feel, which is essential when users might be anxious about lost items.  
+- **Digital Familiarity**: Blue is a color strongly associated with tech and communication platforms, making the interface instantly credible and familiar.  
+
+---
+
+### Oranges (`#FF953E`, `#F75803`)
+- **Energy & Urgency**: Orange is dynamic and draws attention, ideal for highlighting calls-to-action such as **“Verify Ownership”** or **“New Match Found.”**  
+- **Warmth & Friendliness**: It adds a sense of community and approachability, balancing the formality of the blues.  
+- **Engagement Driver**: Psychologically linked with enthusiasm and responsiveness, orange encourages fast user interactions at key moments.  
+
+---
+
+### Purples (`#3C3472`, `#6D64A9`)
+- **Creativity & Innovation**: Purple is often associated with imagination, problem-solving, and forward thinking — aligning with the innovative use of AI in the app.  
+- **Balance & Depth**: Darker purple (`#3C3472`) provides contrast and depth for secondary elements such as navigation bars or section dividers.  
+- **Approachability & Inclusivity**: The softer lavender (`#6D64A9`) complements the intensity of the orange and the calm of the blues, introducing a friendly, modern tone.  
+- **Psychological Role**: Purple bridges the gap between the cool stability of blue and the warm energy of orange, reinforcing harmony in the design.  
+
+---
+
+### Why This Combination Works
+- **Complementary Core**: The blue–orange pairing balances *trust and calmness* with *energy and urgency*.  
+- **Purple as a Mediator**: Purples soften the contrast, adding **depth, creativity, and inclusivity** to the palette while preventing overstimulation.  
+- **Guided User Flow**:  
+  - **Blues** dominate in backgrounds, navigation, and neutral sections.  
+  - **Oranges** are reserved for CTAs, notifications, and urgent actions.  
+  - **Purples** enhance highlights, headers, and secondary accents, ensuring readability and visual hierarchy.  
+- **Emotional Fit for Purpose**: Users feel **secure** through blue, **motivated to act** through orange, and **engaged in a modern, human-centered design** through purple.  
 
 ## Fonts
 For the design of the Lost & Found app we wanted a typographic system that felt modern, easy to read, and at the same time distinctive enough to give the app its own identity. Poppins was chosen for the titles because it is a bold, geometric sans-serif that immediately draws attention and conveys a clean and contemporary look, making it ideal for main headings and welcome screens. For instructions and supporting text we used Lato, since it is a very neutral and highly readable font, especially effective at smaller sizes, which helps guide the user through the interface without competing with the more prominent elements. In the form fields we applied Nunito, a rounded sans-serif that feels more approachable and friendly, helping reduce the sense of formality and making the app more user-centered, especially in areas where the user inputs personal data. Finally, for the main action buttons such as “Create account” and “Save,” we introduced Inria Serif, a font with subtle elegance and contrast compared to the sans-serifs, which makes the calls to action stand out clearly while also giving them a touch of uniqueness. By combining these four fonts, the interface achieves a good balance of clarity, accessibility, and visual hierarchy, while also projecting a personality that is both modern and trustworthy for a university community.

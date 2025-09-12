@@ -15,7 +15,7 @@ The **Lost and Found Tracker** delivers clear value for all stakeholders by mode
 ## Colour Palette and Rationale
 
 ## Fonts
-For the design of the Lost and Found app we chose a mix of modern and readable fonts to create a clear hierarchy. Poppins was used for titles because it is bold and eye-catching, giving the app a modern look. Lato was used for instructions since it is simple and easy to read in small sizes. Nunito was applied in form fields because its rounded style feels friendly and accessible. Finally, Inria Serif was chosen for the main action buttons to give them a distinctive and elegant touch, making them stand out from the rest of the interface. This combination balances clarity, usability, and a unique identity for the app.
+For the design of the Lost and Found app we decided to combine different fonts to create a balance between clarity, usability, and personality. Poppins was selected for titles because it is modern, bold, and helps capture the user’s attention right away, which is important for main headings. For instructions and secondary text we used Lato, since it is clean and highly readable even in smaller sizes, making it ideal for guiding the user without distraction. In the form fields we applied Nunito, a rounded and friendly font that makes the interface feel more approachable and easy to interact with. Finally, for the main action buttons like “Create account” or “Save,” we chose Inria Serif to add contrast and a distinctive touch that highlights these important actions. Altogether, this combination of fonts gives the app a modern look, supports easy navigation, and ensures the key actions stand out for the user.
 
 ## Icons and Images
 

@@ -47,15 +47,22 @@ For the design of the Lost & Found app we wanted a typographic system that felt 
 
 -https://www.figma.com/design/EoWGwV8w0luKzY7W3SBykr/Sin-t%C3%ADtulo?node-id=0-1&t=qEcVi9SoP4JP20Gm-1 
 ## Navigational Patterns
-Hierarchical Navigation
-Users move step by step from the home screen to specific features, such as creating an account, logging in, or reporting a lost/found item.
-This structure helps maintain order and reduces confusion by always giving a clear “back” path.
-Flat Navigation
-From the main menu, users can quickly access major sections (e.g., “Report Item,” “Search Items,” “My Profile”) without going through long chains of screens.
-This pattern supports efficiency, since students often need to perform tasks fast.
-Hub-and-Spoke Navigation
-The home screen works as a hub: once the user selects a feature, they complete the task and then return to the hub.
-Example: reporting a lost object → filling the form → submitting → automatically back to the hub.
-Sequential Navigation
-For processes like creating an account, the user follows a guided sequence: input personal data → confirm → finish.
-This ensures completeness and prevents missing required fields.
+## Navigational Patterns – Lost & Found App
+
+- **Hierarchical Navigation**  
+  Users move step by step from the home screen into specific features, always with a clear way back.  
+  Example: Home → Search Items → Item Details → Back to Home.  
+
+- **Flat Navigation**  
+  The most important sections can be accessed directly without going through long chains of screens.  
+  Example: Home → Report Item / Search Items / My Profile.  
+
+- **Hub-and-Spoke Navigation**  
+  The home screen works as a hub: users select a task, complete it, and then return automatically to the hub.  
+  Example: Home → Report Lost Item → Submit → Home.  
+
+- **Sequential Navigation**  
+  Some processes guide the user step by step to ensure all information is completed.  
+  Example: Create Account → Fill Data → Confirm → Done.  
+
+By combining these patterns, the app provides a navigation flow that is clear, efficient, and well-structured for the university community.

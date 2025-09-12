@@ -47,3 +47,15 @@ For the design of the Lost & Found app we wanted a typographic system that felt 
 
 -https://www.figma.com/design/EoWGwV8w0luKzY7W3SBykr/Sin-t%C3%ADtulo?node-id=0-1&t=qEcVi9SoP4JP20Gm-1 
 ## Navigational Patterns
+Hierarchical Navigation
+Users move step by step from the home screen to specific features, such as creating an account, logging in, or reporting a lost/found item.
+This structure helps maintain order and reduces confusion by always giving a clear “back” path.
+Flat Navigation
+From the main menu, users can quickly access major sections (e.g., “Report Item,” “Search Items,” “My Profile”) without going through long chains of screens.
+This pattern supports efficiency, since students often need to perform tasks fast.
+Hub-and-Spoke Navigation
+The home screen works as a hub: once the user selects a feature, they complete the task and then return to the hub.
+Example: reporting a lost object → filling the form → submitting → automatically back to the hub.
+Sequential Navigation
+For processes like creating an account, the user follows a guided sequence: input personal data → confirm → finish.
+This ensures completeness and prevents missing required fields.

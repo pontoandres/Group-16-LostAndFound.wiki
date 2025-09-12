@@ -13,7 +13,7 @@ The **Lost and Found Tracker** delivers clear value for all stakeholders by mode
 
 ## Colour Palette and Rationale
 
-Our selected color palette is built on a **blue–orange complementary harmony**, expanded with accent tones of purple. This combination provides both strong emotional contrast and visual balance, ensuring the app feels **trustworthy, energetic, and approachable** while also leaving room for modern, creative accents.  
+- Our selected color palette is built on a **blue–orange complementary harmony**, expanded with accent tones of purple. This combination provides both strong emotional contrast and visual balance, ensuring the app feels **trustworthy, energetic, and approachable** while also leaving room for modern, creative accents.  
 ---
 
 ### Blues (`#8CFFF7`, `#6BE3D7`, `#25A28B`)

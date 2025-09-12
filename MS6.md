@@ -42,5 +42,6 @@ For the design of the Lost & Found app we wanted a typographic system that felt 
 -This view displays complete information about a specific object, including an image, a description of the find, and contact information for the person who registered it, to easily coordinate its return.
 -[UI prototype.pdf](https://github.com/user-attachments/files/22304571/UI.prototype.pdf)
 -UI link in figma
+
 -https://www.figma.com/design/EoWGwV8w0luKzY7W3SBykr/Sin-t%C3%ADtulo?node-id=0-1&t=qEcVi9SoP4JP20Gm-1 
 ## Navigational Patterns

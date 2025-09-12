@@ -13,6 +13,8 @@ The **Lost and Found Tracker** delivers clear value for all stakeholders by mode
 
 ## Colour Palette and Rationale
 
+![WhatsApp Image 2025-09-12 at 2 18 20 PM](https://github.com/user-attachments/assets/6e78ebd6-dfc4-443d-9acb-258788ff4b87)
+
 - Our selected color palette is built on a **blue–orange complementary harmony**, expanded with accent tones of purple. This combination provides both strong emotional contrast and visual balance, ensuring the app feels **trustworthy, energetic, and approachable** while also leaving room for modern, creative accents.  
 ---
 

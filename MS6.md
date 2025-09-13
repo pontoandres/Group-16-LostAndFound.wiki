@@ -64,7 +64,13 @@ For our app, we look for icons and images that can convey lots of information to
 The second visual item is found in the Object Report Screen, here we can find a placeholder for an image upload:
 - Uses a widely recognized symbol (a landscape photo with an upward arrow). This icon is a universal design convention for uploading, so users intuitively know what to do.
 
-The third visual item 
+The third visual item can be seen in the Main Object Screen, however, it will be present in more screens since this is the menu icon.
+- The burger menu icon is universally recognised as a menu, so users don’t need extra learning effort.
+- The burger menu icon was preferred over the "cog wheel" because it has a greater feel of modernity, and has a better fit to the design of the whole app.
+
+The fourth visual item is the magnifying glass in the search bar located in the Main Object Screen.
+- The magnifying glass icon has come to represent the search for something.
+- This icon with the company of placeholder text, helps users immediately know the functionality of this component. 
 
 
 ## UI prototype

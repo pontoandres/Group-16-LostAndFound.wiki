@@ -56,10 +56,10 @@ For the design of the Lost & Found app we wanted a typographic system that felt 
 
 ## Icons and Images
 For our app, we look for icons and images that can convey lots of information to our users while avoiding visual clutter. The first image used is the student with the box (Log In screen):
-- ** This illustration is relatable and creates empathy. It visually conveys the problem of being unsure what to do with found objects. 
-- ** The sad/confused expression reinforces the emotional connection, which makes the user feel “this app understands my situation”.
-- ** Using books, clothes, and personal items inside the box makes the context clear without words, ensuring immediate recognition of the app’s purpose.
-- ** This kind of visual storytelling reduces cognitive load: users don’t have to read long explanations to understand the app’s function.
+- This illustration is relatable and creates empathy. It visually conveys the problem of being unsure what to do with found objects. 
+- The sad/confused expression reinforces the emotional connection, which makes the user feel “this app understands my situation”.
+- Using books, clothes, and personal items inside the box makes the context clear without words, ensuring immediate recognition of the app’s purpose.
+- This kind of visual storytelling reduces cognitive load: users don’t have to read long explanations to understand the app’s function.
 
 
 ## UI prototype

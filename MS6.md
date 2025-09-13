@@ -55,11 +55,16 @@ The **Lost and Found Tracker** delivers clear value for all stakeholders by mode
 For the design of the Lost & Found app we wanted a typographic system that felt modern, easy to read, and at the same time distinctive enough to give the app its own identity. Poppins was chosen for the titles because it is a bold, geometric sans-serif that immediately draws attention and conveys a clean and contemporary look, making it ideal for main headings and welcome screens. For instructions and supporting text we used Lato, since it is a very neutral and highly readable font, especially effective at smaller sizes, which helps guide the user through the interface without competing with the more prominent elements. In the form fields we applied Nunito, a rounded sans-serif that feels more approachable and friendly, helping reduce the sense of formality and making the app more user-centered, especially in areas where the user inputs personal data. Finally, for the main action buttons such as “Create account” and “Save,” we introduced Inria Serif, a font with subtle elegance and contrast compared to the sans-serifs, which makes the calls to action stand out clearly while also giving them a touch of uniqueness. By combining these four fonts, the interface achieves a good balance of clarity, accessibility, and visual hierarchy, while also projecting a personality that is both modern and trustworthy for a university community.
 
 ## Icons and Images
-For our app, we look for icons and images that can convey lots of information to our users while avoiding visual clutter. The first image used is the student with the box (Log In screen):
+For our app, we look for icons and images that can convey lots of information to our users while avoiding visual clutter. The visual item used is the illustration of a student holding a box (Login Screen):
 - This illustration is relatable and creates empathy. It visually conveys the problem of being unsure what to do with found objects. 
 - The sad/confused expression reinforces the emotional connection, which makes the user feel “this app understands my situation”.
 - Using books, clothes, and personal items inside the box makes the context clear without words, ensuring immediate recognition of the app’s purpose.
 - This kind of visual storytelling reduces cognitive load: users don’t have to read long explanations to understand the app’s function.
+
+The second visual item is found in the Object Report Screen, here we can find a placeholder for an image upload:
+- Uses a widely recognized symbol (a landscape photo with an upward arrow). This icon is a universal design convention for uploading, so users intuitively know what to do.
+
+The third visual item 
 
 
 ## UI prototype

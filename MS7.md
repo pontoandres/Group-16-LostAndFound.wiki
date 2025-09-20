@@ -1,6 +1,6 @@
 # Value Proposition
 
-The **Lost and Found Tracker** delivers clear value for all stakeholders by modernizing the recovery process, integrating smart features, and leveraging context-aware sensor (CAS) capabilities to create a more connected campus community:
+**UniFind**(Lost and Found Tracker) delivers clear value for all stakeholders by modernizing the recovery process, integrating smart features, and leveraging context-aware sensor (CAS) capabilities to create a more connected campus community:
 
 - **For Students & Staff:** Provides a faster, more reliable way to recover personal belongings, reducing stress and uncertainty. Smart features such as AI item matching and ownership verification ensure rightful claims, while CAS features like GPS-based location tagging and push notifications give real-time updates on items found nearby.  
 

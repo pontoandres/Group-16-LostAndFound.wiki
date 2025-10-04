@@ -11,6 +11,12 @@ This question identifies which type of objects are most frequently lost. The inf
 ## BQ3 – Which users have reported the highest number of found items?
 This question measures user participation by identifying the most active users who report found items. The information is obtained from the tables found_items and profiles, using the relationship between found_items.user_id and profiles.id. The query counts how many found items each user has reported.
 
+## BQ4
+
+## BQ5
+
+## BQ6
+
 
 # Analytics Pipeline
 

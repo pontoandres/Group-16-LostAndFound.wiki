@@ -21,37 +21,82 @@ This question measures user participation by identifying the most active users w
 # Analytics Pipeline
 
 # Architectural Design
-# Arquitectura MVVM en la App
-### It’s MVVM (Model View ViewModel)
-## What is MVVM?
-**MVVM (Model–View–ViewModel)** is an architectural pattern that separates business logic and data access from the user interface (UI).  
-Its goal is to keep the code organized, maintainable, and easy to scale.
+# Why Our Architecture Is MVVM
 
-## Components
+## 1. Clear Separation of Responsibilities
+Our application codebase is divided into **Model**, **View**, and **ViewModel**, each with a single responsibility:
 
 - **Model**  
-  Represents the data and its structure.  
-  Example: the `FeedItem` class that maps records from the `lost_items` table in Supabase.
+  Defines the structure of the data and how it is mapped to the database.  
+  In our case, the `FeedItem` (and similar entities) represent items stored in the `lost_items` table in Supabase. They know how to parse JSON data but do not contain business logic or UI.
 
 - **ViewModel**  
-  Contains the business logic:  
-  - Loads and updates data from Supabase.  
-  - Manages states such as `isLoading` and errors.  
-  - Notifies the interface when changes occur (using `ChangeNotifier`).  
-  Example: the `FeedViewModel` class.
+  Manages the business logic, data fetching, and state.  
+  For example, `FeedViewModel` retrieves items from Supabase, stores them in memory, and updates the UI through reactive mechanisms (`notifyListeners`). ViewModels are independent of the Flutter UI and only expose data that the View can render.
 
 - **View**  
-  The screens the user sees.  
-  - Only responsible for displaying information and capturing interactions.  
-  - Does not access the database directly; it uses the ViewModel to obtain data.  
-  Example: `FeedPage`.
+  Handles the presentation layer (Flutter widgets, navigation, and UI interaction).  
+  Screens such as `FeedPage`, `ItemDescriptionScreen`, and `ClaimObjectScreen` display data and respond to user actions. They do not communicate directly with Supabase — they interact only with the ViewModel.
 
-## Advantages of using MVVM
+This strict separation keeps the codebase organized and makes it clear where each piece of logic belongs.
 
-- **Maintainability:** if the database or business logic changes, only the ViewModel needs to be updated.  
-- **Testability:** logic can be tested without launching the entire UI.  
-- **Reusability:** a single ViewModel can serve multiple screens.  
-- **Clarity:** the UI stays clean, focused on design, and free of data access code.  
+---
+
+## 2. Reactive Data Flow
+Our app uses **Provider + ChangeNotifier** to connect Views and ViewModels:
+
+- The ViewModel notifies the View when data changes using `notifyListeners`.
+- Views subscribe to those changes automatically with `context.watch` or `context.read`.
+- When the ViewModel updates its state (e.g., after fetching data), the UI refreshes without manual updates.
+
+This reactive pattern is a key principle of MVVM: the View **observes** the ViewModel’s state.
+
+---
+
+## 3. Improved Testability
+Because the business logic is contained in ViewModels (not in the UI), it can be tested independently:
+
+- We can test data fetching, transformations, and error handling in isolation without running a Flutter interface.
+- Models are simple data classes that can be mocked in tests.
+- The UI can be tested separately, focusing only on rendering and navigation.
+
+This makes our project maintainable and reliable over time.
+
+---
+
+## 4. Scalability and Maintainability
+- Adding a new feature means creating a **new View + ViewModel** without modifying unrelated parts of the app.
+- Services (like authentication and Supabase integration) can be reused by multiple ViewModels.
+- Changes to the UI (such as redesigning a page) do not require touching the data or business logic.
+
+This structure is highly scalable as the app grows.
+
+---
+
+## 5. Alignment With Flutter Best Practices
+Flutter’s recommended state management approaches (such as **Provider + ChangeNotifier**) align naturally with the MVVM pattern.  
+By following MVVM:
+- We keep the UI layer declarative and simple.
+- We reduce tight coupling between UI and data.
+- We follow an architecture widely used and understood in the Flutter community.
+
+---
+
+## 6. Business Value of Using MVVM
+- **Easier to maintain**: Developers can work on UI and data logic independently.
+- **Predictable data flow**: Changes to data always happen in the ViewModel, making the app easier to debug.
+- **Better team collaboration**: One developer can focus on UI (Views) while another focuses on data and state (ViewModels).
+- **Prepared for future features**: The architecture supports adding new screens and modules without reworking the core.
+
+---
+
+## Conclusion
+Our app follows the MVVM pattern because:
+- Each layer has a **single, clear responsibility**.
+- The data flow between layers is **reactive and testable**.
+- It is **scalable, maintainable, and aligned with Flutter best practices**.
+- It allows the team to work in parallel and build a robust, future-proof application.
+ 
 
 
 # List of Implemented Features (IF)

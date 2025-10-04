@@ -57,8 +57,8 @@ Its goal is to keep the code organized, maintainable, and easy to scale.
 # List of Implemented Features (IF)
 
 # Analytics Pipeline
-[pipeline.pdf](https://github.com/user-attachments/files/22704383/pipeline.pdf)
-
+<img width="1920" height="1080" alt="pipeline" src="https://github.com/user-attachments/assets/a14e0029-f8f1-4eff-8017-f9046ea464ca" />
+tics Pipeline
 
 
 

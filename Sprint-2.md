@@ -16,37 +16,37 @@ This question measures user participation by identifying the most active users w
 
 # Architectural Design
 # Arquitectura MVVM en la App
-## Es MVVM
-## ¿Qué es MVVM?
-**MVVM (Model–View–ViewModel)** es un patrón de arquitectura que separa la lógica de negocio y el acceso a datos de la interfaz de usuario (UI).  
-Su objetivo es mantener el código ordenado, mantenible y fácil de escalar.
+## It’s MVVM
+## What is MVVM?
+**MVVM (Model–View–ViewModel)** is an architectural pattern that separates business logic and data access from the user interface (UI).  
+Its goal is to keep the code organized, maintainable, and easy to scale.
 
-## Componentes
+## Components
 
 - **Model**  
-  Representa los datos y su estructura.  
-  Ejemplo: la clase `FeedItem` que mapea registros de la tabla `lost_items` en Supabase.
+  Represents the data and its structure.  
+  Example: the `FeedItem` class that maps records from the `lost_items` table in Supabase.
 
 - **ViewModel**  
-  Contiene la lógica de negocio:  
-  - Carga y actualiza datos desde Supabase.  
-  - Maneja estados como `isLoading` y errores.  
-  - Notifica a la interfaz cuando hay cambios (usando `ChangeNotifier`).  
-  Ejemplo: la clase `FeedViewModel`.
+  Contains the business logic:  
+  - Loads and updates data from Supabase.  
+  - Manages states such as `isLoading` and errors.  
+  - Notifies the interface when changes occur (using `ChangeNotifier`).  
+  Example: the `FeedViewModel` class.
 
 - **View**  
-  Son las pantallas que ve el usuario.  
-  - Solo se encargan de mostrar la información y capturar interacciones.  
-  - No acceden directamente a la base de datos; usan el ViewModel para obtener datos.  
-  Ejemplo: `FeedPage`.
+  The screens the user sees.  
+  - Only responsible for displaying information and capturing interactions.  
+  - Does not access the database directly; it uses the ViewModel to obtain data.  
+  Example: `FeedPage`.
 
+## Advantages of using MVVM
 
-## Ventajas de usar MVVM
+- **Maintainability:** if the database or business logic changes, only the ViewModel needs to be updated.  
+- **Testability:** logic can be tested without launching the entire UI.  
+- **Reusability:** a single ViewModel can serve multiple screens.  
+- **Clarity:** the UI stays clean, focused on design, and free of data access code.  
 
-- **Mantenibilidad:** si cambia la base de datos o la lógica de negocio, solo modificamos el ViewModel.  
-- **Testabilidad:** la lógica puede probarse sin levantar toda la UI.  
-- **Reutilización:** un mismo ViewModel puede servir a varias pantallas.  
-- **Claridad:** la UI queda limpia, enfocada en el diseño y sin código de acceso a datos.
 
 # List of Implemented Features (IF)
 

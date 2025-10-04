@@ -22,7 +22,7 @@ This question measures user participation by identifying the most active users w
 
 # Architectural Design
 # Arquitectura MVVM en la App
-## It’s MVVM
+### It’s MVVM (Model View ViewModel)
 ## What is MVVM?
 **MVVM (Model–View–ViewModel)** is an architectural pattern that separates business logic and data access from the user interface (UI).  
 Its goal is to keep the code organized, maintainable, and easy to scale.

@@ -57,7 +57,7 @@ Its goal is to keep the code organized, maintainable, and easy to scale.
 # List of Implemented Features (IF)
 
 # Analytics Pipeline
-[pipeline.pdf](https://github.com/user-attachments/files/22704381/pipeline.pdf)
+![Analytics Pipeline](images/pipeline.png)
 
 
 # Ethics Video

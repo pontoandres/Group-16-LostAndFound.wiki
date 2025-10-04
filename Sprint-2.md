@@ -73,14 +73,20 @@ This structure is highly scalable as the app grows.
 
 ---
 
-## 5. Alignment With Flutter Best Practices
-Flutter’s recommended state management approaches (such as **Provider + ChangeNotifier**) align naturally with the MVVM pattern.  
-By following MVVM:
-- We keep the UI layer declarative and simple.
-- We reduce tight coupling between UI and data.
-- We follow an architecture widely used and understood in the Flutter community.
+## 5. Alignment With Flutter & Kotlin Best Practices  
+Both **Flutter** and **Kotlin** implementations of our project follow their respective architectural and state-management best practices, while sharing the same **MVVM principles**:  
+
+- **In Flutter**, we use **Provider + ChangeNotifier** to implement reactive and declarative UIs, ensuring that state changes in the ViewModel automatically update the View without manual intervention.  
+- **In Kotlin (Android)**, we leverage **Android Jetpack components** such as **ViewModel**, **LiveData**, and **Room** to achieve lifecycle-aware state management and clean data persistence.  
 
 ---
+
+By adhering to these frameworks’ recommended practices:  
+- We keep the UI layer declarative, lightweight, and reactive.  
+- We minimize tight coupling between UI and business logic.  
+- We ensure consistency, maintainability, and clarity across both platforms.  
+- We follow architectures widely adopted and supported in the Flutter and Android developer communities.  
+
 
 ## 6. Business Value of Using MVVM
 - **Easier to maintain**: Developers can work on UI and data logic independently.

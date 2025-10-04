@@ -28,7 +28,6 @@ Su objetivo es mantener el código ordenado, mantenible y fácil de escalar.
   - No acceden directamente a la base de datos; usan el ViewModel para obtener datos.  
   Ejemplo: `FeedPage`.
 
----
 
 ## Ventajas de usar MVVM
 
@@ -36,13 +35,6 @@ Su objetivo es mantener el código ordenado, mantenible y fácil de escalar.
 - **Testabilidad:** la lógica puede probarse sin levantar toda la UI.  
 - **Reutilización:** un mismo ViewModel puede servir a varias pantallas.  
 - **Claridad:** la UI queda limpia, enfocada en el diseño y sin código de acceso a datos.
-
----
-
-## Resumen
-
-MVVM permite tener una aplicación modular, fácil de mantener y escalar, separando claramente la lógica de negocio y el acceso a datos de la parte visual.  
-Es ideal para proyectos que usan **Supabase + Flutter**, ya que mantiene la UI reactiva y sincronizada con los datos en tiempo real.
 
 # List of Implemented Features (IF)
 

@@ -105,6 +105,8 @@ Our app follows the MVVM pattern because:
 <img src="https://github.com/user-attachments/assets/a14e0029-f8f1-4eff-8017-f9046ea464ca" alt="pipeline" width="800"/>
 
 
+#Flutter SDK
+/Users/manolohernandez/Documents/Group-16-LostAndFound/flutter_app/build/app/outputs/flutter-apk/app-release.apk
 
 
 

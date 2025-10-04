@@ -103,7 +103,64 @@ Our app follows the MVVM pattern because:
 - It is **scalable, maintainable, and aligned with Flutter best practices**.
 - It allows the team to work in parallel and build a robust, future-proof application.
  
+# Architecture Diagram
+flowchart LR
+  %% ===== Device (Flutter App) =====
+  subgraph DEVICE[Mobile App (Flutter)]
+    direction TB
 
+    subgraph UI[Presentation (lib/presentation)]
+      FEED[feed/ (FeedPage)]
+      AUTH[login/, register/, forgot_password/, reset_password/]
+      REPORT[lost_report/ (LostReportScreen)]
+      DETAIL[match_detail/ (ItemDescriptionScreen), claim/]
+      WIDGETS[widgets/, theme/, routes/]
+    end
+
+    subgraph VM[ViewModels (lib/viewmodels)]
+      VM_FEED[FeedViewModel]
+      VM_AUTH[LoginViewModel, RegisterViewModel, Forgot/Reset VM]
+      VM_REPORT[LostReportViewModel]
+    end
+
+    subgraph SVC[Services / Data (lib/services)]
+      AUTH_SVC[supabase_auth_service.dart]
+      LOST_SVC[lost_items_service.dart]
+    end
+
+    subgraph DOMAIN[Domain Models (lib/models)]
+      LOST_MODEL[LostItem]
+    end
+  end
+
+  %% ===== Supabase Cloud =====
+  subgraph SUPA[Supabase Cloud]
+    direction TB
+    AUTH[Auth]
+    API[PostgREST API]
+    DB[(Postgres: lost_items, profiles, ...)]
+    RT[Realtime]
+    ST[Storage (images)]
+  end
+
+  %% ===== Flows =====
+  UI --> VM
+  VM --> SVC
+  SVC --> DOMAIN
+
+  %% Auth & Data paths
+  VM_AUTH --> AUTH_SVC --> AUTH
+  VM_REPORT --> LOST_SVC
+  VM_FEED --> LOST_SVC
+
+  LOST_SVC --> API --> DB
+  LOST_SVC --> ST
+  RT --> VM_FEED
+
+  %% Notes
+  classDef box fill:#f7f9fc,stroke:#c9d3e7,stroke-width:1px,color:#111;
+  class DEVICE,UI,VM,SVC,DOMAIN,SUPA,AUTH,API,DB,RT,ST box;
+ 
 
 # List of Implemented Features (IF)
 

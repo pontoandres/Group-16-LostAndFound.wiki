@@ -21,7 +21,7 @@ This question measures user participation by identifying the most active users w
 # Analytics Pipeline
 
 # Architectural Design
-# Why Our Architecture Is MVVM
+# Our Architecture Is MVVM
 
 ## 1. Clear Separation of Responsibilities
 Our application codebase is divided into **Model**, **View**, and **ViewModel**, each with a single responsibility:

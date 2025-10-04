@@ -56,4 +56,9 @@ Its goal is to keep the code organized, maintainable, and easy to scale.
 
 # List of Implemented Features (IF)
 
+#Analytics Pipeline
+
+[pipeline.pdf](https://github.com/user-attachments/files/22704374/pipeline.pdf)
+<img width="1538" height="735" alt="supabase-schema-qpfqpjrpjqjtgerbpjtt" src="https://github.com/user-attachments/assets/10ebc1c2-44f3-4e8e-8309-7159ba358364" />
+
 # Ethics Video

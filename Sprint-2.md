@@ -56,7 +56,7 @@ Its goal is to keep the code organized, maintainable, and easy to scale.
 
 # List of Implemented Features (IF)
 
-#Analytics Pipeline
+# Analytics Pipeline
 
 
 # Ethics Video

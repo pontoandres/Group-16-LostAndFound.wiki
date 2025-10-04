@@ -4,7 +4,7 @@
 
 # Architectural Design
 # Arquitectura MVVM en la App
-
+## Es MVVM
 ## ¿Qué es MVVM?
 **MVVM (Model–View–ViewModel)** es un patrón de arquitectura que separa la lógica de negocio y el acceso a datos de la interfaz de usuario (UI).  
 Su objetivo es mantener el código ordenado, mantenible y fácil de escalar.

@@ -165,3 +165,4 @@ The system follows the **MVVM (Model–View–ViewModel)** architectural pattern
 
 
 # Ethics Video
+[Watch the ethics video for this sprint](https://youtu.be/Z6jATz_FISk?si=ZmPs_lxik4PiHGD5)

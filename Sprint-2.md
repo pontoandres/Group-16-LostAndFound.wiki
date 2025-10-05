@@ -106,10 +106,6 @@ Our app follows the MVVM pattern because:
 # Architecture Diagram
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/9eed810f-4c55-4fbe-b8a9-3c4dafdbbcd1" />
 
-# System Architecture
-
-![Architecture Diagram](architecture_diagram.png)
-
 ## Rationale
 
 The system follows the **MVVM (Model–View–ViewModel)** architectural pattern to ensure a clear separation of responsibilities, maintainability, and scalability. The design is organized into four main layers within the mobile application, plus a cloud backend powered by **Supabase**.

@@ -1,23 +1,46 @@
 # Implemented Business Questions
 
-## BQ1 – How many lost items are reported each week?
-This question evaluates the frequency of reports created by users and helps measure system usage. The information is obtained from the column lost_items.created_at. The query groups the total number of lost item reports by week to identify patterns in user activity.
+## BQ1 – How many lost items are reported each week?  
+**Type:** *Type 4 – Benefits from data*  
 
+This question evaluates the frequency of reports created by users and helps measure system usage. The information is obtained from the column `lost_items.created_at`. The query groups the total number of lost item reports by week to identify patterns in user activity, providing valuable insights into engagement trends and potential optimization periods.
 
-## BQ2 – Which category of objects is reported the most by users?
-This question identifies which type of objects are most frequently lost. The information is obtained from the column lost_items.category. The query counts how many reports belong to each category to determine which types of objects appear most often.
+---
 
+## BQ2 – Which category of objects is reported the most by users?  
+**Type:** *Type 4 – Benefits from data*  
 
-## BQ3 – Which users have reported the highest number of found items?
-This question measures user participation by identifying the most active users who report found items. The information is obtained from the tables found_items and profiles, using the relationship between found_items.user_id and profiles.id. The query counts how many found items each user has reported.
+This question identifies which types of objects are most frequently lost. The information is obtained from the column `lost_items.category`. The query counts how many reports belong to each category to determine which types of objects appear most often, helping the university and support staff better understand user behavior and item trends.
 
-## BQ4 – How can we reduce the time and effort required for users to report lost items while maintaining accuracy and completeness of information?
-This question evaluates the need of the users to manually fill out every field when reporting lost items, which was time-consuming and prone to incomplete information. Because of this, we built an AI-powered smart feature that automatically analyzes photos of lost items and suggests relevant information, dramatically improving the user experience.
+---
 
-## BQ5 – Are there new updates or claims on items users have posted?
-This question lets us thinks about how could a user be notified about lost items. In order to achieve this, a status attribute was added to the lost_items. Once a lost item is posted, it is initialised with a "pending" status which can change as the retrieving process continues ("claimed", "verified", retrieved").
+## BQ3 – Which users have reported the highest number of found items?  
+**Type:** *Type 4 – Benefits from data*  
 
-## BQ6
+This question measures user participation by identifying the most active users who report found items. The information is obtained from the tables `found_items` and `profiles`, using the relationship between `found_items.user_id` and `profiles.id`. The query counts how many found items each user has reported, allowing the system to recognize active contributors in the community.
+
+---
+
+## BQ4 – How can we reduce the time and effort required for users to report lost items while maintaining accuracy and completeness of information?  
+**Type:** *Type 2 – Direct user experience improvement*  
+
+This question evaluates the need for users to manually fill out every field when reporting lost items, which was time-consuming and prone to incomplete information. To address this, we built an **AI-powered smart feature** that automatically analyzes photos of lost items and suggests relevant details, dramatically improving the user experience and data quality.
+
+---
+
+## BQ5 – Are there new updates or claims on items users have posted?  
+**Type:** *Type 3 – Features analysis*  
+
+This question explores how users can stay informed about the status of their lost items. To achieve this, a `status` attribute was added to the `lost_items` table. Once a lost item is posted, it is initialized with a **“pending”** status that can change as the recovery process evolves (**“claimed,” “verified,” “retrieved”**). This enables tracking and future improvements in notification features.
+
+---
+
+## BQ6 – How often do users experience issues or delays during the authentication and reporting process?  
+**Type:** *Type \** (Type 1 – App Telemetry + Type 2 – User Experience Improvement)*  
+
+This question focuses on evaluating the reliability and performance of two critical flows in the app: **user authentication** (login, registration, password reset) and **lost-item reporting**. By tracking failed login attempts, slow API responses, and report submission times, the team can detect usability bottlenecks or backend issues.  
+The information comes from Supabase’s authentication logs and timestamps stored in `auth_logs` and `lost_items`. Analyzing this data helps measure stability after the new authentication module implemented in Sprint 2 and guides improvements to optimize performance and reduce friction for users.
+
 
 
 # Analytics Pipeline

@@ -106,6 +106,52 @@ Our app follows the MVVM pattern because:
 # Architecture Diagram
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/9eed810f-4c55-4fbe-b8a9-3c4dafdbbcd1" />
 
+# System Architecture
+
+![Architecture Diagram](architecture_diagram.png)
+
+## Rationale
+
+The system follows the **MVVM (Model–View–ViewModel)** architectural pattern to ensure a clear separation of responsibilities, maintainability, and scalability. The design is organized into four main layers within the mobile application, plus a cloud backend powered by **Supabase**.
+
+### 1. UI (Presentation Layer)
+- Contains all the application screens: Feed, Authentication (Login/Registration/Password Recovery), Lost Item Report, Item Detail, Profile, and Settings.
+- Responsible for **displaying information and capturing user interactions** without handling business logic or accessing data directly.
+- Communicates only with the **ViewModels**, listening for state changes to update the interface.
+
+### 2. ViewModels (Logic Layer)
+- Act as intermediaries between the UI and the data layer.
+- Contain the business logic and state management for each feature (e.g., `FeedViewModel`, `LoginViewModel`, `LostReportViewModel`).
+- Transform raw data into UI-friendly formats and keep the presentation layer reactive.
+
+### 3. Services (Data Access Layer)
+- Abstract the communication with **Supabase** and other external APIs.
+- Include specialized services such as:
+  - `supabase_auth_service.dart`: handles authentication and password recovery.
+  - `lost_items_service.dart`: manages creation, retrieval, and updating of lost items.
+- Decouple business logic from infrastructure concerns, simplifying future maintenance.
+
+### 4. Domain Models (Entity Layer)
+- Represent the core entities of the system, for example: `LostItem`.
+- Provide strongly-typed classes for safe and consistent data manipulation across the app.
+
+### 5. Backend (Supabase Cloud)
+- Provides authentication, real-time data, and file storage.
+- **Key services used:**
+  - **Auth:** user registration, login, and password reset.
+  - **Postgres Database:** stores lost items and user profiles.
+  - **Storage:** stores images of lost items.
+  - **Realtime:** automatically updates the feed when new items are added.
+
+### Data Flow
+1. The user interacts with the **UI**, which notifies the corresponding **ViewModel**.
+2. The **ViewModel** calls the appropriate service to fetch or send data.
+3. The **Service** communicates with **Supabase** for authentication, storage, or database operations.
+4. Data flows back to the top: Service → ViewModel → UI.
+5. Supabase **Realtime** updates the ViewModel, which refreshes the UI automatically.
+
+
+
 
  
 

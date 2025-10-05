@@ -104,63 +104,8 @@ Our app follows the MVVM pattern because:
 - It allows the team to work in parallel and build a robust, future-proof application.
  
 # Architecture Diagram
-flowchart TB
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/9eed810f-4c55-4fbe-b8a9-3c4dafdbbcd1" />
 
-%% ======= Dispositivo (App Flutter) =======
-subgraph UI["📱 Presentation (lib/presentation)"]
-    FEED[FeedPage]
-    AUTH[LoginPage, RegisterPage, ForgotPassword, ResetPassword]
-    REPORT[LostReportScreen]
-    DETAIL[ItemDescriptionScreen, ClaimObjectScreen]
-    CONFIG[Config, Notifications, Profile, History, Camera]
-end
-
-subgraph VM["🧩 ViewModels (lib/viewmodels)"]
-    VM_FEED[FeedViewModel]
-    VM_AUTH[LoginViewModel, RegisterViewModel, ForgotPasswordVM, ResetPasswordVM]
-    VM_REPORT[LostReportViewModel]
-end
-
-subgraph SVC["⚙️ Services (lib/services)"]
-    AUTH_SVC[supabase_auth_service.dart]
-    LOST_SVC[lost_items_service.dart]
-end
-
-subgraph DOMAIN["📦 Domain Models (lib/models)"]
-    LOST_MODEL[LostItem]
-end
-
-%% ======= Backend (Supabase) =======
-subgraph SUPABASE["☁️ Supabase Cloud"]
-    AUTH[Auth]
-    DB[(Postgres: lost_items, profiles)]
-    ST[Storage (images)]
-    RT[Realtime]
-end
-
-%% ======= Flujos =======
-UI --> VM
-VM --> SVC
-SVC --> DOMAIN
-
-%% Servicios conectan a Supabase
-AUTH_SVC --> AUTH
-LOST_SVC --> AUTH
-LOST_SVC --> DB
-LOST_SVC --> ST
-LOST_SVC --> RT
-
-%% Respuestas vuelven hacia arriba
-AUTH --> AUTH_SVC
-DB --> LOST_SVC
-ST --> LOST_SVC
-RT --> LOST_SVC
-
-LOST_SVC --> VM_FEED
-AUTH_SVC --> VM_AUTH
-VM_AUTH --> UI
-VM_FEED --> UI
-VM_REPORT --> UI
 
  
 

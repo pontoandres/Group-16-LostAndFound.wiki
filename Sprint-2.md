@@ -105,53 +105,67 @@ Our app follows the MVVM pattern because:
  
 # Architecture Diagram
 flowchart TB
-  subgraph Device[Flutter App]
-    direction TB
-    subgraph UI[Presentation (lib/presentation)]
-      FEED[feed/]
-      AUTH[login/, register/, forgot_password/, reset_password/]
-      REPORT[lost_report/]
-      DETAIL[match_detail/, claim/]
-      WIDGETS[widgets/, theme/, routes/]
+    %% =======================
+    %% CAPAS DEL FLUTTER APP
+    %% =======================
+
+    subgraph UI["📱 Presentation (lib/presentation)"]
+        FEED[FeedPage]
+        AUTH[LoginPage, RegisterPage, ForgotPassword, ResetPassword]
+        REPORT[LostReportScreen]
+        DETAIL[ItemDescriptionScreen, ClaimObjectScreen]
+        CONFIG[Config, Notifications, Profile, History, Camera]
     end
 
-    subgraph VM[ViewModels (lib/viewmodels)]
-      VM_FEED[FeedViewModel]
-      VM_AUTH[LoginViewModel<br/>RegisterViewModel<br/>Forgot/Reset VMs]
-      VM_REPORT[LostReportViewModel]
+    subgraph VM["🧩 ViewModels (lib/viewmodels)"]
+        VM_FEED[FeedViewModel]
+        VM_AUTH[LoginViewModel, RegisterViewModel, ForgotPasswordVM, ResetPasswordVM]
+        VM_REPORT[LostReportViewModel]
     end
 
-    subgraph SVC[Services (lib/services)]
-      AUTH_SVC[supabase_auth_service.dart]
-      LOST_SVC[lost_items_service.dart]
+    subgraph SVC["⚙️ Services (lib/services)"]
+        AUTH_SVC[supabase_auth_service.dart]
+        LOST_SVC[lost_items_service.dart]
     end
 
-    subgraph DOMAIN[Models (lib/models)]
-      LOST_MODEL[LostItem]
+    subgraph DOMAIN["📦 Domain Models (lib/models)"]
+        LOST_MODEL[LostItem]
     end
-  end
 
-  subgraph Supabase[Supabase Cloud]
-    direction TB
-    AUTH[Auth]
-    API[PostgREST]
-    DB[(Postgres)]
-    RT[Realtime]
-    ST[Storage]
-  end
+    %% =======================
+    %% SUPABASE BACKEND
+    %% =======================
+    subgraph SUPABASE["☁️ Supabase Cloud"]
+        AUTHB[Auth]
+        DB[(Postgres: lost_items, profiles)]
+        ST[Storage (images)]
+        RT[Realtime]
+    end
 
-  %% Flujos
-  UI --> VM
-  VM --> SVC
-  SVC --> DOMAIN
+    %% =======================
+    %% FLUJOS
+    %% =======================
+    UI --> VM
+    VM --> SVC
+    SVC --> DOMAIN
 
-  VM_AUTH --> AUTH_SVC --> AUTH
-  VM_FEED --> LOST_SVC
-  VM_REPORT --> LOST_SVC
+    %% Servicios se conectan con Supabase
+    AUTH_SVC --> AUTHB
+    LOST_SVC --> DB
+    LOST_SVC --> ST
+    LOST_SVC --> RT
 
-  LOST_SVC --> API --> DB
-  LOST_SVC --> ST
-  RT --> VM_FEED
+    %% Respuestas vuelven hacia arriba
+    AUTHB --> AUTH_SVC
+    DB --> LOST_SVC
+    ST --> LOST_SVC
+    RT --> LOST_SVC
+
+    LOST_SVC --> VM_FEED
+    AUTH_SVC --> VM_AUTH
+    VM_AUTH --> UI
+    VM_FEED --> UI
+    VM_REPORT --> UI
 
  
 

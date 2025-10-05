@@ -11,10 +11,11 @@ This question identifies which type of objects are most frequently lost. The inf
 ## BQ3 – Which users have reported the highest number of found items?
 This question measures user participation by identifying the most active users who report found items. The information is obtained from the tables found_items and profiles, using the relationship between found_items.user_id and profiles.id. The query counts how many found items each user has reported.
 
-## BQ4 - "How can we reduce the time and effort required for users to report lost items while maintaining accuracy and completeness of information?"
+## BQ4 – How can we reduce the time and effort required for users to report lost items while maintaining accuracy and completeness of information?
 This question evaluates the need of the users to manually fill out every field when reporting lost items, which was time-consuming and prone to incomplete information. Because of this, we built an AI-powered smart feature that automatically analyzes photos of lost items and suggests relevant information, dramatically improving the user experience.
 
-## BQ5
+## BQ5 – Are there new updates or claims on items users have posted?
+This question lets us thinks about how could a user be notified about lost items. In order to achieve this, a status attribute was added to the lost_items. Once a lost item is posted, it is initialised with a "pending" status which can change as the retrieving process continues ("claimed", "verified", retrieved").
 
 ## BQ6
 

@@ -173,17 +173,12 @@ fun pagedFeed(): Flow<PagingData<LostItem>> =
 ## Optimization Strategy per PPoF
 
 | **PPoF** | **Optimization Strategy** |
-|---|---|
-| **HTTP: Fetch Lost Items (Feed)** | **Pagination** with Paging 3; **select only needed columns**; enable **HTTP caching** (ETag/If-Modified-Since); **retry with exponential backoff** on transient failures; reasonable **timeouts** (e.g., connect/read 10–15s). Prefer **cache-first** (Room) + refresh-in-background. |
-| **HTTP: Create Lost Item + Upload Image** | **JPEG compression** (quality 75–85) and **resize** (max 1280px longest side) before upload; run with **WorkManager** (retries, network constraints, survives app restarts); **show progress**; **fail fast** on unsupported formats; upload **image first**, then write DB record using the returned URL. |
-| **HTTP: Authentication** | Run in `Dispatchers.IO`; **debounce** login/register buttons; **short timeouts**; **memoize** minimal user profile after login; **avoid redundant calls** (single source of truth in repo/VM). |
-| **Local I/O: Capture/Read Photo** | Use `context.cacheDir` for temporaries; all I/O on `Dispatchers.IO`; **delete temp files** after success; **stream** where possible (avoid loading entire file into memory); validate available storage before writing. |
-| **Bitmap Decoding / Usage** | Use **Coil** (or Glide) with **placeholders**, **error drawables**, `size(ViewSizeResolver)` to avoid huge bitmaps; **memory + disk cache** enabled; **no full-res loads**; prefer **RGB_565** when acceptable; avoid expensive transformations on the main thread. |
-| **Rendering Scrollable Lists (RecyclerView)** | Replace `notifyDataSetChanged()` with **ListAdapter + DiffUtil**; keep bind logic **minimal**; **view recycling** correct; enable **prefetching** and `setHasFixedSize(true)` when list size is stable; avoid nested weights/overdraw; keep item layouts lightweight. |
-| **Long Local Tasks (Compression, Hashing, Thumbnails)** | Move to `Dispatchers.Default/IO`; **chunk** work if possible; reuse buffers; avoid repeated allocations; consider **WorkManager** if task must survive process death; **cancel** work when leaving screen (lifecycle-aware). |
-| **Context-Aware Feature (After 6 PM Inside Campus)** | **Throttle**/debounce location updates (e.g., min distance/time); compute rule off-main; **persist last state** to avoid duplicate notifications; respect **battery saver**; request **balanced accuracy** not high-accuracy GPS unless needed. |
-| **Feed Caching (Local or Network)** | **Room** as single source of truth + **RemoteMediator** (Paging 3); define **TTL** (e.g., 5–10 min) or manual **pull-to-refresh**; store **thumbnails** locally; **invalidate** cache on create/update/delete events. |
-
+|-----------|---------------------------|
+| **HTTP: Authentication (Login)** | Use `async/await` for non-blocking network calls; enable session persistence with Supabase; handle exceptions cleanly to prevent UI freezes. |
+| **Local I/O Access** | Maintain lightweight controller usage; call `dispose()` to release memory when the widget is destroyed. |
+| **Long Local Tasks** | Chain async calls efficiently and minimize computation in `login()`; add minimal UI feedback with a loading indicator (`isLoading`). |
+| **Painting Data (UI Rendering)** | Keep widget tree lightweight and stateless; use `const` constructors where possible; avoid unnecessary rebuilds. |
+| **Bitmap Usage (Login Image Asset)** | Ensure image size is optimized before bundling; rely on Flutter’s caching; use compressed assets to reduce memory load. |
 ---
 
 ### Quick Wins

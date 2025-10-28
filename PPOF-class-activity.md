@@ -22,6 +22,7 @@
 |-----------|--------------------------------------|
 | **HTTP: Fetch Lost Items (Feed)** | `data/repository/LostItemsRepositoryImpl.kt` – handles Supabase queries and parsing of lost item data.<br>`viewmodel/FeedViewModel.kt` – triggers data loading in background threads.<br>`ui/home/HomeActivity.kt` – displays the feed data in the UI. |
 | **HTTP: Create Lost Item + Upload Image** | `data/repository/LostItemsRepositoryImpl.kt` – uploads image to Supabase Storage and inserts metadata into PostgREST.<br>`ui/report/ReportItemActivity.kt` – form used to submit new lost items. |
+
 | **HTTP: Authentication (Login / Register / Reset Password)** | `data/auth/AuthRepository.kt` – performs login, registration, and password reset calls to Supabase Auth.<br>`ui/auth/LoginActivity.kt`, `ui/auth/RegisterActivity.kt`, `ui/auth/ResetPasswordActivity.kt` – manage user input and state. |
 | **Local I/O: Capture or Read Photo** | `ui/camera/CameraActivity.kt` – manages camera capture and temporary file creation.<br>`utils/FileUtils.kt` or `utils/ImageUtils.kt` – reads/writes image files to cache directory. |
 | **Bitmap Decoding / Usage** | `ui/home/adapter/LostItemsAdapter.kt` – loads and displays images inside RecyclerView using Coil or Glide.<br>`ui/common/BaseActivity.kt` – may handle shared image loading or preview logic. |

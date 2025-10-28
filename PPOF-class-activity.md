@@ -138,7 +138,7 @@ fun pagedFeed(): Flow<PagingData<LostItem>> =
 
 | **PPoF** | **What Can Go Wrong / Symptoms** |
 |-----------|----------------------------------|
-| **HTTP: athentication login** |Login requests to Supabase may block the UI if not executed asynchronously; noticeable lag under slow network conditions; potential unresponsiveness during sign-in or error handling.
+| **HTTP: athentication login** |Login requests to Supabase may block the UI if not executed asynchronously; noticeable lag under slow network conditions; potential unresponsiveness during sign-in or error handling.|
 |
 | **HTTP: Create Lost Item + Upload Image** | Image compression and upload can block the UI; missing retry logic; high network/data usage. |
 | **HTTP: Authentication (Login / Register / Reset Password)** | Running authentication requests on the main thread may cause UI freezing, delays, or unresponsiveness under poor connectivity. |

@@ -138,15 +138,14 @@ fun pagedFeed(): Flow<PagingData<LostItem>> =
 
 | **PPoF** | **What Can Go Wrong / Symptoms** |
 |-----------|----------------------------------|
-| **HTTP: Fetch Lost Items (Feed)** | UI may freeze if the query or JSON parsing runs on the main thread; noticeable lag when loading large data sets; excessive network fetching. |
-| **HTTP: Create Lost Item + Upload Image (Storage + PostgREST)** | Image compression and upload can block the UI; missing retry logic; high network/data usage. |
+| **HTTP: athentication login** |Login requests to Supabase may block the UI if not executed asynchronously; noticeable lag under slow network conditions; potential unresponsiveness during sign-in or error handling.
+|
+| **HTTP: Create Lost Item + Upload Image** | Image compression and upload can block the UI; missing retry logic; high network/data usage. |
 | **HTTP: Authentication (Login / Register / Reset Password)** | Running authentication requests on the main thread may cause UI freezing, delays, or unresponsiveness under poor connectivity. |
-| **Local I/O: Capture or Read Photo (Cache Directory)** | Reading or writing large image files on the main thread can trigger ANRs (Application Not Responding errors). |
-| **Bitmap Decoding / Usage (Previews and Thumbnails)** | Large bitmaps can cause OutOfMemory (OOM) errors; constant garbage collection during scrolling reduces performance. |
-| **Rendering Scrollable Lists (RecyclerView)** | Overuse of `notifyDataSetChanged()` or lack of pagination/diffing leads to UI jank and frame drops. |
-| **Long Local Tasks (Image Compression, Hashing, Thumbnail Generation)** | CPU-intensive operations running on the main thread increase latency and battery consumption. |
-| **Context-Aware Feature (After 6 PM Inside Campus)** | Running geofencing or time calculations on the main thread causes stutters and high battery drain if not throttled. |
-| **Feed Caching (Local or Network)** | Without caching, the app reloads all data on each visit, increasing latency and network consumption. |
+| **Local I/O**| Minimal risk, as no file or disk operations occur; only text controllers manage input data in memory. |
+| **Long Local Tasks** | The login process could delay the UI if validation or user fetching is performed on the main thread. |
+| **Painting data(UI rendering)** | The login form uses SingleChildScrollView but renders only a few widgets; poor widget reuse or unnecessary rebuilds could affect frame rate on slower devices. |
+| **Bitmap Usage (Login Image Asset)** | large uncompressed assets (e.g., login.png) could increase memory usage or slow the first render if not properly optimized in the asset bundle.|
 
 ---
 

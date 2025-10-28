@@ -122,3 +122,12 @@ fun pagedFeed(): Flow<PagingData<LostItem>> =
     }.flow
 
 ```
+
+### Acceptance Targets (to Verify Improvements)
+
+| **Metric** | **Target / Expected Behavior** |
+|-------------|--------------------------------|
+| **Feed loading time** | First page loads in **< 800 ms** on Wi-Fi; subsequent pages in **< 500 ms** or served from cache. |
+| **Scroll performance** | **Smooth 60 fps** scrolling on lists with **100+ items** containing images (no visible jank). |
+| **Item creation** | UI remains responsive during image upload; **progress bar** visible; **automatic retry** if the network drops. |
+| **Memory usage** | No **OutOfMemory (OOM)** errors; minimal garbage collection pauses during scrolling. |

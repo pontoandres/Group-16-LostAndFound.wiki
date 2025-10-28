@@ -32,3 +32,4 @@ In the user registration interface, the logic and input field were added to capt
 ## Eventual Connectivity
 ## Local Storage
 ## Caching
+## Ethics video

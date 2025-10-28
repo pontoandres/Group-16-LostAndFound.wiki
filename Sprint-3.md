@@ -1,4 +1,4 @@
-Business Question BQ
- Cristian Rey
+## Business Question BQ
 
-What is the most lost object per week at the Universidad de los Andes?
+Cristian Rey
+Which faculty has reported the most lost objects at the UniversidaddelosAndes?

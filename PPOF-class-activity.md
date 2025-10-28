@@ -151,17 +151,12 @@ fun pagedFeed(): Flow<PagingData<LostItem>> =
 ## Code Locations Involved in Each PPoF
 
 | **PPoF** | **Relevant Code Files / Components** |
-|-----------|--------------------------------------|
-| **HTTP: Fetch Lost Items (Feed)** | `data/repository/LostItemsRepositoryImpl.kt` – handles Supabase queries and parsing of lost item data.<br>`viewmodel/FeedViewModel.kt` – triggers data loading in background threads.<br>`ui/home/HomeActivity.kt` – displays the feed data in the UI. |
-| **HTTP: Create Lost Item + Upload Image** | `data/repository/LostItemsRepositoryImpl.kt` – uploads image to Supabase Storage and inserts metadata into PostgREST.<br>`ui/report/ReportItemActivity.kt` – form used to submit new lost items. |
-| **HTTP: Authentication (Login / Register / Reset Password)** | `data/auth/AuthRepository.kt` – performs login, registration, and password reset calls to Supabase Auth.<br>`ui/auth/LoginActivity.kt`, `ui/auth/RegisterActivity.kt`, `ui/auth/ResetPasswordActivity.kt` – manage user input and state. |
-| **Local I/O: Capture or Read Photo** | `ui/camera/CameraActivity.kt` – manages camera capture and temporary file creation.<br>`utils/FileUtils.kt` or `utils/ImageUtils.kt` – reads/writes image files to cache directory. |
-| **Bitmap Decoding / Usage** | `ui/home/adapter/LostItemsAdapter.kt` – loads and displays images inside RecyclerView using Coil or Glide.<br>`ui/common/BaseActivity.kt` – may handle shared image loading or preview logic. |
-| **Rendering Scrollable Lists (RecyclerView)** | `ui/home/adapter/LostItemsAdapter.kt` – binds data to list items.<br>`viewmodel/FeedViewModel.kt` – provides list data to the adapter.<br>`ui/home/HomeActivity.kt` – contains the RecyclerView instance. |
-| **Long Local Tasks (Compression, Hashing, Thumbnail Generation)** | `data/repository/LostItemsRepositoryImpl.kt` – image compression before upload.<br>`utils/ImageCompressor.kt` – handles bitmap resizing and quality reduction. |
-| **Context-Aware Feature (After 6 PM Inside Campus)** | `ui/common/BaseActivity.kt` – evaluates time and GPS location to trigger contextual notifications. |
-| **Feed Caching (Local or Network)** | `data/cache/CacheManager.kt` or local Room database (if implemented).<br>`LostItemsRepositoryImpl.kt` – retrieves cached data before making a network call. |
-
+|-----------|-------------------------------------|
+| **HTTP: Authentication (Login)** | `viewmodels/login_viewmodel.dart` – lines **29–45**, inside `login()` method where Supabase Auth and profile validation requests are executed. |
+| **Local I/O Access** | `login_viewmodel.dart` – text controllers (`emailController`, `passwordController`) handle data purely in memory. |
+| **Long Local Tasks** | `login_viewmodel.dart` – lines **15–68**, within `login()` function when awaiting multiple async operations sequentially. |
+| **Painting Data (UI Rendering)** | `login_page.dart` – lines **21–117**, includes `SingleChildScrollView`, `Column`, `TextField`, and `ElevatedButton` widgets. |
+| **Bitmap Usage (Login Image Asset)** | `login_page.dart` – line **32**, `Image.asset('assets/images/login.png')`. |
 ---
 
 ## Threading Decision for Each PPoF

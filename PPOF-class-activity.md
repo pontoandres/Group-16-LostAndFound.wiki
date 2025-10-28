@@ -163,16 +163,11 @@ fun pagedFeed(): Flow<PagingData<LostItem>> =
 
 | **PPoF** | **Execution Thread / Method** |
 |-----------|-------------------------------|
-| **HTTP: Fetch Lost Items (Feed)** | Execute in a **worker thread** using Kotlin Coroutines with `Dispatchers.IO`. Expose results to the UI through `LiveData` or `Flow`. |
-| **HTTP: Create Lost Item + Upload Image** | Perform both **compression and upload** in a **worker thread** (`Dispatchers.IO`). For reliability and retries, consider using **WorkManager** to handle the upload job in the background. |
-| **HTTP: Authentication (Login / Register / Reset Password)** | Run in a **worker thread** with `Dispatchers.IO` to avoid blocking the UI while waiting for network responses. |
-| **Local I/O: Capture or Read Photo** | Handle file operations in a **worker thread** (`Dispatchers.IO`) to prevent ANRs (Application Not Responding). |
-| **Bitmap Decoding / Usage (Previews and Thumbnails)** | Use **Coil** or **Glide**, which automatically decode images off the main thread. If manual decoding is needed, wrap it in `withContext(Dispatchers.IO)` or `Dispatchers.Default` depending on whether it’s I/O or CPU bound. |
-| **Rendering Scrollable Lists (RecyclerView)** | UI updates must happen on the **main thread**, but use `ListAdapter` or `AsyncListDiffer` to calculate diffs in a **background thread** before updating the RecyclerView. |
-| **Long Local Tasks (Image Compression, Hashing, Thumbnail Generation)** | Execute in a **worker thread** using `Dispatchers.Default` for CPU-bound work or `Dispatchers.IO` for file-based operations. |
-| **Context-Aware Feature (After 6 PM Inside Campus)** | Perform location and time calculations in a **background thread**. Only send results or notifications back to the **main thread** for UI updates. |
-| **Feed Caching (Local or Network)** | Load and write cache data in a **worker thread** (`Dispatchers.IO`), keeping only UI binding on the main thread. |
-
+| **HTTP: Authentication (Login)** | Executed in an async function using `await`; runs off the main thread by default in Flutter’s event loop. |
+| **Local I/O Access** | No background thread needed; text input handled instantly in memory. |
+| **Long Local Tasks** | Executed in an async function; no need for worker threads since operations are I/O-bound. |
+| **Painting Data (UI Rendering)** | Runs on the main thread as part of the Flutter render pipeline; no threading changes required. |
+| **Bitmap Usage (Login Image Asset)** | Loaded by Flutter’s image cache automatically on a background isolate; no manual threading needed. |
 ---
 
 ## Optimization Strategy per PPoF

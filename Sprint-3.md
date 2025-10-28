@@ -22,9 +22,10 @@ In the user registration interface, the logic and input field were added to capt
 -Screens by Camilo Rey: Login/Register/claim/statistics
 
 ### Technique 1 
--In the LoginPage, the async/await concurrency technique was implemented to execute asynchronous operations without blocking the user interface. The authentication process with Supabase is performed through an asynchronous call within the LoginViewModel, temporarily suspending the method’s execution until a response is received from the server. During this period, the application maintains a smooth UI and displays a loading indicator. This implementation ensures a more efficient interaction between the presentation layer and the authentication service, adhering to Flutter’s concurrency principles.
+- In the LoginPage, the async/await concurrency technique was implemented to execute asynchronous operations without blocking the user interface. The authentication process with Supabase is performed through an asynchronous call within the LoginViewModel, temporarily suspending the method’s execution until a response is received from the server. During this period, the application maintains a smooth UI and displays a loading indicator. This implementation ensures a more efficient interaction between the presentation layer and the authentication service, adhering to Flutter’s concurrency principles.
 
 ### Technique 2
+- In the RegisterPage, the FutureBuilder concurrency technique was implemented to manage the asynchronous registration process without blocking the UI. The FutureBuilder listens to the register() method, which executes in the background, and automatically updates the interface based on the connection state (loading, success, or error). This approach improves responsiveness and provides immediate visual feedback during asynchronous operations, following Flutter’s event-driven concurrency model.
 ### Technique 3
 ### Technique 4
 

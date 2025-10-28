@@ -139,15 +139,13 @@ fun pagedFeed(): Flow<PagingData<LostItem>> =
 
 | **PPoF** | **What Can Go Wrong / Symptoms** |
 |-----------|----------------------------------|
-| **HTTP: athentication login** |Login requests to Supabase may block the UI if not executed asynchronously; noticeable lag under slow network conditions; potential unresponsiveness during sign-in or error handling.|
-|
+| **HTTP: authentication login** | Login requests to Supabase may block the UI if not executed asynchronously; noticeable lag under slow network conditions; potential unresponsiveness during sign-in or error handling. |
 | **HTTP: Create Lost Item + Upload Image** | Image compression and upload can block the UI; missing retry logic; high network/data usage. |
 | **HTTP: Authentication (Login / Register / Reset Password)** | Running authentication requests on the main thread may cause UI freezing, delays, or unresponsiveness under poor connectivity. |
-| **Local I/O**| Minimal risk, as no file or disk operations occur; only text controllers manage input data in memory. |
+| **Local I/O** | Minimal risk, as no file or disk operations occur; only text controllers manage input data in memory. |
 | **Long Local Tasks** | The login process could delay the UI if validation or user fetching is performed on the main thread. |
-| **Painting data(UI rendering)** | The login form uses SingleChildScrollView but renders only a few widgets; poor widget reuse or unnecessary rebuilds could affect frame rate on slower devices. |
-| **Bitmap Usage (Login Image Asset)** | large uncompressed assets (e.g., login.png) could increase memory usage or slow the first render if not properly optimized in the asset bundle.|
-
+| **Painting data (UI rendering)** | The login form uses `SingleChildScrollView` but renders only a few widgets; poor widget reuse or unnecessary rebuilds could affect frame rate on slower devices. |
+| **Bitmap Usage (Login Image Asset)** | Large uncompressed assets (e.g., `login.png`) could increase memory usage or slow the first render if not properly optimized in the asset bundle. |
 ---
 
 ## Code Locations Involved in Each PPoF

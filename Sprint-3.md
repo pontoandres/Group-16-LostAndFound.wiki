@@ -28,10 +28,10 @@ In the user registration interface, the logic and input field were added to capt
 - In the RegisterPage, the FutureBuilder concurrency technique was implemented to manage the asynchronous registration process without blocking the UI. The FutureBuilder listens to the register() method, which executes in the background, and automatically updates the interface based on the connection state (loading, success, or error). This approach improves responsiveness and provides immediate visual feedback during asynchronous operations, following Flutter’s event-driven concurrency model.
 
 ### Technique 3
-- In the ReportsByFacultyPage, the StreamBuilder concurrency technique was implemented to update the faculty statistics reactively. This widget listens to a data stream that periodically retrieves results from the Supabase RPC function get_reports_by_faculty. The UI rebuilds automatically as new data arrives, without blocking the main thread. This approach ensures real-time responsiveness and exemplifies Flutter’s reactive concurrency model.
+- On the ReportsByFacultyPage, the StreamBuilder concurrency technique was implemented to reactively update faculty statistics. This widget listens to a data stream that periodically retrieves the results of the Supabase RPC function `get_reports_by_faculty`. The user interface is automatically rebuilt as new data arrives, without blocking the main thread. This allows for real-time response and exemplifies Flutter's reactive concurrency model.
 
 ### Technique 4
-- In the ClaimObjectScreen, the compute() function was used to execute code in a separate isolate, implementing parallel concurrency. The technique generates a contact message on a background thread, preventing UI freezes during text processing. This approach demonstrates how Flutter handles CPU-intensive operations in parallel, ensuring a fluid user experience even when background computations occur.
+- On the ClaimObjectScreen, the `compute()` function was used to execute code in an isolated environment, implementing parallel concurrency. This technique generates a contact message on a background thread, preventing the user interface from being blocked during text processing. This demonstrates how Flutter handles CPU-intensive operations in parallel, enabling a smooth user experience even when calculations are performed in the background.
 ## Eventual Connectivity
 ## Local Storage
 ## Caching

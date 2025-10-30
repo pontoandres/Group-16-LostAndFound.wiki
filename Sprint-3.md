@@ -5,7 +5,7 @@
 
 ## Implemented Business Questions
 
-### BQ1 – Which faculty has reported the most lost objects at the UniversidaddelosAndes?  
+### BQ1 – Which faculty has reported the most lost objects at the UniversidaddelosAndes?   (implemented by camilo Rey)
 
 Identify the faculty or academic unit whose students or members register the most reports of lost objects, in order to recognize areas or communities with the highest frequency of loss.
 
@@ -22,17 +22,20 @@ In the user registration interface, the logic and input field were added to capt
 - Screens by Camilo Rey: Login/Register/claim/statistics
 
 ### Technique 1 
-- In the LoginPage, the async/await concurrency technique was implemented to execute asynchronous operations without blocking the user interface. The authentication process with Supabase is performed through an asynchronous call within the LoginViewModel, temporarily suspending the method’s execution until a response is received from the server. During this period, the application maintains a smooth UI and displays a loading indicator. This implementation ensures a more efficient interaction between the presentation layer and the authentication service, adhering to Flutter’s concurrency principles.
+- In the LoginPage, the async/await concurrency technique was implemented to execute asynchronous operations without blocking the user interface. The authentication process with Supabase is performed through an asynchronous call within the LoginViewModel, temporarily suspending the method’s execution until a response is received from the server. During this period, the application maintains a smooth UI and displays a loading indicator. This implementation ensures a more efficient interaction between the presentation layer and the authentication service, adhering to Flutter’s concurrency principles. (implemented by camilo Rey)
 
 ### Technique 2
-- In the RegisterPage, the FutureBuilder concurrency technique was implemented to manage the asynchronous registration process without blocking the UI. The FutureBuilder listens to the register() method, which executes in the background, and automatically updates the interface based on the connection state (loading, success, or error). This approach improves responsiveness and provides immediate visual feedback during asynchronous operations, following Flutter’s event-driven concurrency model.
+- In the RegisterPage, the FutureBuilder concurrency technique was implemented to manage the asynchronous registration process without blocking the UI. The FutureBuilder listens to the register() method, which executes in the background, and automatically updates the interface based on the connection state (loading, success, or error). This approach improves responsiveness and provides immediate visual feedback during asynchronous operations, following Flutter’s event-driven concurrency model. (implemented by camilo Rey)
+
 
 ### Technique 3
-- On the ReportsByFacultyPage, the StreamBuilder concurrency technique was implemented to reactively update faculty statistics. This widget listens to a data stream that periodically retrieves the results of the Supabase RPC function `get_reports_by_faculty`. The user interface is automatically rebuilt as new data arrives, without blocking the main thread. This allows for real-time response and exemplifies Flutter's reactive concurrency model.
+- On the ReportsByFacultyPage, the StreamBuilder concurrency technique was implemented to reactively update faculty statistics. This widget listens to a data stream that periodically retrieves the results of the Supabase RPC function `get_reports_by_faculty`. The user interface is automatically rebuilt as new data arrives, without blocking the main thread. This allows for real-time response and exemplifies Flutter's reactive concurrency model. (implemented by camilo Rey)
+
 
 ### Technique 4
 - On the ClaimObjectScreen, the `compute()` function was used to execute code in an isolated environment, implementing parallel concurrency. This technique generates a contact message on a background thread, preventing the user interface from being blocked during text processing. This demonstrates how Flutter handles CPU-intensive operations in parallel, enabling a smooth user experience even when calculations are performed in the background.
-## Eventual Connectivity
+## Eventual Connectivity (implemented by camilo Rey)
+
 
 The solution was to implement full support for offline functionality and disconnection within the application, ensuring users can continue using core features even if they lose their internet connection or are in environments with unstable connectivity. To achieve this, two Flutter libraries were integrated: connectivity_plus and shared_preferences.
 
@@ -44,7 +47,8 @@ Subsequently, direct modifications were applied to several screens in the main f
 
 On the registration screen (register_page.dart), a pending registration caching strategy was implemented. When a user attempts to create an account and lacks an internet connection, the application does not discard the entered information but saves all form data (email, password, name, university code, and faculty) in local memory using SharedPreferences. A message is displayed indicating that the registration was stored locally and will be automatically sent once the internet connection is restored. When the application detects connectivity again, the pending registration is automatically executed with the saved data, and after the process is complete, the stored information is deleted. This logic was implemented directly within the _RegisterPageContentState class and initialized in the initState() method, ensuring that the synchronization attempt is executed as soon as the screen loads. This introduced a form of eventual resilience, where user actions are not lost but rather postponed until the network environment is favorable.
 
-Finally, on the Feed and ReportsByFaculty screens, the connectivity system can also be leveraged to manage visual alerts or determine whether to display cached data in case of a connection failure. Specifically, in the FeedViewModel, these mechanisms can be used to store lost objects retrieved from the server and keep them locally available, so the user can continue to view reports without relying on an active connection.
+Finally, on the Feed and ReportsByFaculty screens, the connectivity system can also be leveraged to manage visual alerts or determine whether to display cached data in case of a connection failure. Specifically, in the FeedViewModel, these mechanisms can be used to store lost objects retrieved from the server and keep them locally available, so the user can continue to view reports without relying on an active connection. (implemented by camilo Rey)
+
 ## Local Storage
 ## Caching
 ## Ethics video

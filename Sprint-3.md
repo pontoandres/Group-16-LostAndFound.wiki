@@ -1,9 +1,9 @@
 # Kotlin app
 # Fluter app
-## bug fix
-## 
 
-## Implemented Business Questions
+
+### Implemented Business Questions
+### Pipeline diagram
 
 ### BQ1 – Which faculty has reported the most lost objects at the UniversidaddelosAndes?   (implemented by camilo Rey)
 
@@ -51,5 +51,18 @@ On the registration screen (register_page.dart), a pending registration caching 
 Finally, on the Feed and ReportsByFaculty screens, the connectivity system can also be leveraged to manage visual alerts or determine whether to display cached data in case of a connection failure. Specifically, in the FeedViewModel, these mechanisms can be used to store lost objects retrieved from the server and keep them locally available, so the user can continue to view reports without relying on an active connection. (implemented by camilo Rey)
 
 ## Local Storage
+
+- LoginPage
+Local persistence was implemented using SharedPreferences to store the last entered email address (last_logged_email) and automatically load it when the screen starts. The authenticated user (user_email) is also preserved to enable offline access when there is no network connection.(implemented by camilo Rey)
+
+- RegisterPage
+Local persistence was added using SharedPreferences to save the data of the last successfully created user (last_registered_user) and prefill these values when reopening the screen. The functionality to store pending registrations in case of no connection is also maintained.(implemented by camilo Rey)
+
+- ReportsByFacultyPage
+Local storage was implemented with SharedPreferences to save the results of the RPC get_reports_by_faculty (faculty_cache) and the update date (faculty_cache_date). In case of network loss, the screen displays the previously stored data. (implemented by camilo Rey)
+
+- ClaimObjectScreen
+Local persistence was added using SharedPreferences to save the information of the last viewed contact (last_contact_name, last_contact_email), allowing basic contact data to remain accessible from the device. (implemented by camilo Rey)
+
 ## Caching
 ## Ethics video

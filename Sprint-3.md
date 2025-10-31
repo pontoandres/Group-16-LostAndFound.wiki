@@ -15,6 +15,17 @@ In the database, the faculty field was added to the profiles table to record the
 
 In the user registration interface, the logic and input field were added to capture and store the faculty value in Supabase when creating a new account. Finally, a hamburger menu button was incorporated into the main screen (FeedPage), providing quick access to additional sections such as notifications, history, settings, and profile, enhancing the overall navigation experience within the application.
 
+### BQ2 – Which category of objects is most frequently reported as lost by users of the Universidad de los Andes community?
+
+(implemented by Manolo Hernández)
+
+The goal of this analysis is to identify the category of objects that are most frequently reported as lost by users within the university. This allows the system to determine which types of belongings are more prone to being misplaced and to provide insights for improving preventive strategies and awareness among the university community.
+
+The “Category Statistics” screen was developed in Flutter (CategoryStatisticsPage), enabling users to visualize the number of lost items grouped by category. This interface retrieves data from Supabase using a dedicated RPC function named get_reports_by_category(), which performs an SQL query that aggregates all reports from the lost_items table according to their category and orders them by the total count of reports. The resulting data is then displayed dynamically through a card-based UI, providing a clear and accessible view of the most common categories of lost items.
+
+On the database side, the function get_reports_by_category() was implemented in Supabase to count and group lost items based on their category attribute. Items with no category assigned are automatically classified as “Uncategorized” to maintain data consistency. This logic ensures that every reported item is represented in the analytics, even if incomplete data is provided by the user.
+
+Finally, the “Category Statistics” option was integrated into the application’s main navigation menu (Drawer) for easy access. This integration enhances the user experience by offering quick access to both faculty-based and category-based statistics, contributing to a more complete understanding of the lost-and-found trends within the Uniandes ecosystem.
 ## Concurrency tactics
 
 - Screens by Laura Ceron: 

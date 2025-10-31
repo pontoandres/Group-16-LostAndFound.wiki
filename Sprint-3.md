@@ -20,7 +20,8 @@ In the user registration interface, the logic and input field were added to capt
 - Screens by Laura Ceron: 
 - Screens by Manolo  Hernandez:LostReport
 - Screens by Camilo Rey: Login/Register/claim/statistics
-LostReport:
+
+## LostReport Concurrency
 
 ### Technique 1
 In the ReportLostItemPage, the async/await concurrency technique was used to execute asynchronous operations when uploading images and sending the lost item report to Supabase.
@@ -64,7 +65,22 @@ It prevents UI blocking while processing large image files and ensures that even
 
 ### Technique 4
 - On the ClaimObjectScreen, the `compute()` function was used to execute code in an isolated environment, implementing parallel concurrency. This technique generates a contact message on a background thread, preventing the user interface from being blocked during text processing. This demonstrates how Flutter handles CPU-intensive operations in parallel, enabling a smooth user experience even when calculations are performed in the background. (implemented by camilo Rey)
+## LostReport Eventual Connectivity
+Eventual Connectivity
 
+The implementation focused on ensuring that users can still interact with the Lost Item reporting feature even when their device temporarily loses internet connection or operates under unstable network conditions. To accomplish this, full support for connectivity detection and user feedback was added through the integration of the connectivity_plus Flutter library.
+
+The connectivity_plus package was used to perform real-time detection of the device’s network state, allowing the app to identify whether the user is connected via Wi-Fi, mobile data, or has no connection at all. This information was leveraged within the LostReportViewModel, where a verification is executed before attempting to upload any data to Supabase. If the user is offline, the system prevents the operation from executing and instead displays a contextual message through a SnackBar, indicating that it is not possible to post the item due to the absence of an internet connection. This design prevents unnecessary network calls, reduces error handling overhead, and enhances the user experience by providing immediate feedback.
+
+Within the LostReportViewModel, the connectivity verification occurs in the submit(BuildContext context) method, which first calls a private helper _hasInternet(). This method checks the current connectivity status using the Connectivity().checkConnectivity() function and performs a quick validation against a reachable remote address (example.com). If no connection is detected, the submission process is halted and the user receives a visual alert reading:
+
+"You can’t post an item because you don’t have Internet."
+
+This interaction pattern aligns with the principle of eventual connectivity, allowing the application to handle connectivity interruptions gracefully. Instead of throwing network errors or silently failing, the system communicates the problem clearly to the user, ensuring that the application remains stable and responsive even in offline scenarios.
+
+Moreover, this structure sets the foundation for future enhancements such as offline caching or queued submissions. By isolating the network validation logic inside the ViewModel, the app can later evolve to store temporary reports locally and synchronize them automatically when connectivity is restored. This modular design not only reinforces resilience but also adheres to Flutter’s event-driven architecture, enabling responsive UI behavior across varying connectivity states.
+
+(implemented by Manolo Hernández)
 ## Eventual Connectivity 
 
 

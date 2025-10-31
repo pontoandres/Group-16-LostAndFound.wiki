@@ -28,6 +28,30 @@ On the database side, the function get_reports_by_category() was implemented in 
 Finally, the “Category Statistics” option was integrated into the application’s main navigation menu (Drawer) for easy access. This integration enhances the user experience by offering quick access to both faculty-based and category-based statistics, contributing to a more complete understanding of the lost-and-found trends within the Uniandes ecosystem.
 ## Concurrency tactics
 
+### BQ3 — Which faculty has changed their password the most at the Universidad de los Andes?
+
+*(implemented by Laura Cerón)*
+
+Identify the faculty or academic unit whose members complete the highest number of password changes. This metric helps us spot adoption of security best-practices, the effectiveness of account-hygiene messages, and possible hotspots of forgotten-password incidents.
+
+**“Password Change Statistics” screen (Flutter).**
+A new screen, `PasswordChangesByFacultyPage`, was added under `lib/presentation/statistics/`. It consumes the Supabase RPC `get_password_changes_by_faculty()` and renders a dynamic card list ordered by the total number of **successful password updates** per faculty. An extra drawer entry (“Password Change Statistics”) was included to reach this view quickly from the main menu.
+
+**Instrumentation in the app (ViewModels).**
+
+* In `ResetPasswordViewModel`, after a successful `auth.updateUser(UserAttributes(password: ...))`, the app **inserts an audit record** into `password_audit` with `user_id` and `changed_at`. This guarantees we only count *completed* changes.
+* (Optional, complementary) In `ForgotPasswordViewModel` we also log **recovery requests** into `password_audit_requests` (email + timestamp). These are *not* counted for this BQ but provide context about demand and friction before the actual change.
+
+**Database changes (Supabase).**
+
+1. Table `password_audit (id, user_id, changed_at)` with RLS.
+2. (If profiles already store faculty) a SQL **view or join** links `password_audit.user_id` → `profiles (faculty)`.
+3. RPC `get_password_changes_by_faculty()` that returns rows `{ faculty, total_changes }`, grouping by faculty and ordering by `total_changes DESC`.
+
+**Offline & caching (eventual connectivity).**
+The screen listens to connectivity via `connectivity_plus`. When offline, it shows a banner and falls back to a small local cache (`password_changes_cache` + `password_changes_cache_date` in `SharedPreferences`) so the last computed ranking remains visible until the device reconnects.
+
+
 - Screens by Laura Ceron: 
 - Screens by Manolo  Hernandez:LostReport/ catgory statistics
 - Screens by Camilo Rey: Login/Register/claim/statistics

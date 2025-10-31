@@ -66,7 +66,7 @@ It prevents UI blocking while processing large image files and ensures that even
 ### Technique 4
 - On the ClaimObjectScreen, the `compute()` function was used to execute code in an isolated environment, implementing parallel concurrency. This technique generates a contact message on a background thread, preventing the user interface from being blocked during text processing. This demonstrates how Flutter handles CPU-intensive operations in parallel, enabling a smooth user experience even when calculations are performed in the background. (implemented by camilo Rey)
 ## LostReport Eventual Connectivity
-Eventual Connectivity
+
 
 The implementation focused on ensuring that users can still interact with the Lost Item reporting feature even when their device temporarily loses internet connection or operates under unstable network conditions. To accomplish this, full support for connectivity detection and user feedback was added through the integration of the connectivity_plus Flutter library.
 

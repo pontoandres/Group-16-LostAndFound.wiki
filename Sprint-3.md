@@ -26,7 +26,6 @@ The “Category Statistics” screen was developed in Flutter (CategoryStatistic
 On the database side, the function get_reports_by_category() was implemented in Supabase to count and group lost items based on their category attribute. Items with no category assigned are automatically classified as “Uncategorized” to maintain data consistency. This logic ensures that every reported item is represented in the analytics, even if incomplete data is provided by the user.
 
 Finally, the “Category Statistics” option was integrated into the application’s main navigation menu (Drawer) for easy access. This integration enhances the user experience by offering quick access to both faculty-based and category-based statistics, contributing to a more complete understanding of the lost-and-found trends within the Uniandes ecosystem.
-## Concurrency tactics
 
 ### BQ3 — Which faculty has changed their password the most at the Universidad de los Andes?
 
@@ -56,6 +55,7 @@ The screen listens to connectivity via `connectivity_plus`. When offline, it sho
 - Screens by Manolo  Hernandez:LostReport/ catgory statistics
 - Screens by Camilo Rey: Login/Register/claim/statistics
 
+## Concurrency tactics
 ## LostReport Concurrency
 
 ### Technique 1

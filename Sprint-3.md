@@ -124,4 +124,7 @@ Local persistence was added using SharedPreferences to save the information of t
 Local persistence was implemented using SharedPreferences to temporarily store unsent report data (lost_report_draft), including the title, description, category, location, date, and image (in base64 format). When the user reopens the screen, the unfinished report is automatically restored, enabling continuation of the report even after losing the internet connection or closing the app. Once the report is successfully submitted to Supabase, the locally stored draft is cleared. (implemented by Manolo Hernández)
 
 ## Caching
+A caching mechanism was implemented in the LostReportViewModel using SharedPreferences to locally store unsent report data and maintain application state between sessions. This approach ensures that user input (such as title, description, category, location, image, and date) is preserved even when the app is closed or when there is no internet connection.
+Once connectivity is restored and the report is successfully submitted, the cached data is automatically cleared, preventing redundant uploads.
+This strategy improves user experience by providing offline continuity and temporary local data caching for pending reports. (implemented by Manolo Hernández)
 ## Ethics video

@@ -18,8 +18,38 @@ In the user registration interface, the logic and input field were added to capt
 ## Concurrency tactics
 
 - Screens by Laura Ceron: 
-- Screens by Manolo  Hernandez:
+- Screens by Manolo  Hernandez:LostReport
 - Screens by Camilo Rey: Login/Register/claim/statistics
+LostReport:
+
+### Technique 1
+In the ReportLostItemPage, the async/await concurrency technique was used to execute asynchronous operations when uploading images and sending the lost item report to Supabase.
+This allows the submit() method inside the LostReportViewModel to wait for the database and storage responses without freezing the UI.
+During these operations, the interface remains responsive and displays a loading indicator while asynchronous tasks (such as image upload or record creation) are being processed.
+This ensures smooth user interaction and adheres to Flutter’s event-driven concurrency model.
+(Implemented by Manolo Hernández)
+
+### Technique 2
+
+The FutureBuilder concurrency technique was integrated to handle asynchronous initialization processes, such as loading user session data from Supabase before the report form becomes active.
+This allows the UI to rebuild automatically based on the connection state—showing loading states, errors, or ready data without blocking the main thread.
+It provides immediate feedback to users during network-dependent operations and improves responsiveness across the app.
+(Implemented by Manolo Hernández)
+
+### Technique 3
+
+The StreamBuilder concurrency technique was implemented to enable real-time updates of the lost item feed after a report is submitted.
+This listens to the Supabase lost_items table through a subscription channel in the LostItemsService.
+When a new record is inserted, the UI automatically refreshes with the new data, ensuring a reactive experience without manually refreshing the screen.
+This demonstrates Flutter’s reactive concurrency principles for real-time applications.
+(Implemented by Manolo Hernández)
+
+### Technique 4
+
+On the same screen, the compute() function was used to process image compression in an isolated thread before uploading to Supabase Storage.
+This implements parallel concurrency, offloading heavy CPU work (like image byte processing) to another isolate.
+It prevents UI blocking while processing large image files and ensures that even with high-resolution photos, the interface remains smooth and interactive.
+(Implemented by Manolo Hernández)
 
 ### Technique 1 
 - In the LoginPage, the async/await concurrency technique was implemented to execute asynchronous operations without blocking the user interface. The authentication process with Supabase is performed through an asynchronous call within the LoginViewModel, temporarily suspending the method’s execution until a response is received from the server. During this period, the application maintains a smooth UI and displays a loading indicator. This implementation ensures a more efficient interaction between the presentation layer and the authentication service, adhering to Flutter’s concurrency principles. (implemented by camilo Rey)

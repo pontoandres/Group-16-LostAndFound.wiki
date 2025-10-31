@@ -29,7 +29,7 @@ Finally, the “Category Statistics” option was integrated into the applicatio
 ## Concurrency tactics
 
 - Screens by Laura Ceron: 
-- Screens by Manolo  Hernandez:LostReport
+- Screens by Manolo  Hernandez:LostReport/ catgory statistics
 - Screens by Camilo Rey: Login/Register/claim/statistics
 
 ## LostReport Concurrency

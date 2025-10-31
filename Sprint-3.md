@@ -120,6 +120,8 @@ Local storage was implemented with SharedPreferences to save the results of the 
 
 - ClaimObjectScreen
 Local persistence was added using SharedPreferences to save the information of the last viewed contact (last_contact_name, last_contact_email), allowing basic contact data to remain accessible from the device. (implemented by camilo Rey)
+- LostReportPage 
+Local persistence was implemented using SharedPreferences to temporarily store unsent report data (lost_report_draft), including the title, description, category, location, date, and image (in base64 format). When the user reopens the screen, the unfinished report is automatically restored, enabling continuation of the report even after losing the internet connection or closing the app. Once the report is successfully submitted to Supabase, the locally stored draft is cleared. (implemented by Manolo Hernández)
 
 ## Caching
 ## Ethics video

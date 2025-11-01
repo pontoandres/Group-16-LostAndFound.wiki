@@ -116,14 +116,14 @@ Besides this, description generation was improved through a new `generateDetaile
 
 1. Callbacks (Lambdas) → ImageAnalysisService.extractAttributesWithCallback
 File: `services/ImageAnalysisService.kt`
-* - Wraps image attribute extraction into a callback API. 
-* - Executor runs pixel analysis on a background thread.
-* - Handler posts results to the main thread via callback.
+* Wraps image attribute extraction into a callback API. 
+* Executor runs pixel analysis on a background thread.
+* Handler posts results to the main thread via callback.
 
 2. Kotlin Coroutines (suspend / launch / async)
 Files:
-* - `services/ImageAnalysisService.kt` (analyzeImage)
-* - `ui/report/ReportLostItemViewModel.kt` (submitLostItem)
+* `services/ImageAnalysisService.kt` (analyzeImage)
+* `ui/report/ReportLostItemViewModel.kt` (submitLostItem)
 
 Uses explicit dispatchers:
 * `Dispatchers.IO` for file I/O

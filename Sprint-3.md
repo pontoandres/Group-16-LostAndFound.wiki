@@ -164,9 +164,7 @@ File: `data/repository/LostItemsRepositoryImpl.kt`
 - Functionality: BQ syncing is best-effort and transparent to users; app works using cached data if offline.
 
 #### Andrés Reyes
-* `ConnectivityReceiver.kt` class constantly checks for network connectivity updates
-* Logs when the device is offline for ease of debugging
-* When back online, tries uploading the Pending Claims that are stored locally in the device
+* `ConnectivityReceiver.kt` class constantly checks for network connectivity updates. Logs when the device is offline for ease of debugging. When back online, tries uploading the Pending Claims that are stored locally in the device.
 
 ---
 
@@ -177,11 +175,11 @@ File: `data/repository/LostItemsRepositoryImpl.kt`
 - TTL (Repository): If data is fresh, skip remote fetch.
 
 #### Andrés Reyes
-* `AppDatabase.kt`
-* `PendingClaimOff.kt`
-* `PendingClaim.kt`
-* `PendingClaimDao.kt`
-* `ClaimObjectActivity.kt`
+* `AppDatabase.kt` Where the local database is created.
+* `PendingClaim.kt` Data-class with the same shape as the `Claim.kt` data-class, with the main difference being the Id.
+* `PendingClaimOff.kt` Data-class similar to `PendingClaim.kt`, however there's no Id. This decision was made for ease of uploading the claim eventually to the database.
+* `PendingClaimDao.kt` Data Access Object for Pending Claims. 
+* `ClaimObjectActivity.kt` Handles the save in case of no connectivity to the internet. Also notifies the user with a Toast about the save and eventual upload.
 
 ---
 

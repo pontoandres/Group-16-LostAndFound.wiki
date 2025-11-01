@@ -2,12 +2,12 @@
 # Fluter app
 
 
-### Implemented Business Questions
+
 ### Pipeline diagram
 
 <img width="768" height="512" alt="PIPELINE2" src="https://github.com/user-attachments/assets/53405f6d-3d63-4b32-af81-c6ca0746b575" />
 
-
+### Implemented Business Questions
 ### BQ1 – Which faculty has reported the most lost objects at the UniversidaddelosAndes?   (implemented by camilo Rey)
 
 Identify the faculty or academic unit whose students or members register the most reports of lost objects, in order to recognize areas or communities with the highest frequency of loss.

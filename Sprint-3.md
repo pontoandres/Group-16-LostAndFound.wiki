@@ -5,7 +5,8 @@
 ### Implemented Business Questions
 ### Pipeline diagram
 
-<img width="1536" height="1024" alt="PIPELINE2" src="https://github.com/user-attachments/assets/53405f6d-3d63-4b32-af81-c6ca0746b575" />
+<img width="768" height="512" alt="PIPELINE2" src="https://github.com/user-attachments/assets/53405f6d-3d63-4b32-af81-c6ca0746b575" />
+
 
 ### BQ1 – Which faculty has reported the most lost objects at the UniversidaddelosAndes?   (implemented by camilo Rey)
 

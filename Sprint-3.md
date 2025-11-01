@@ -1,4 +1,144 @@
 # Kotlin app
+
+## Kotlin — Business Question (BQ-K1)
+
+Which item categories are reported most frequently in the last 30 days?
+(Implemented by Ponto Andrés Moreno 202224525 — Android/Kotlin)
+
+Scope. Analytics is backend-only (no UI screen). The app syncs aggregated results in the background and caches them locally. The chart is displayed in Supabase Studio.
+
+### Backend (Supabase) artifacts
+
+VIEW (for charting in Studio):
+
+create or replace view v_top_categories_30d as
+with counts as (
+  select coalesce(category,'Uncategorized') as category, count(*)::bigint as total
+  from public.lost_items
+  where created_at >= now() - interval '30 days'
+  group by coalesce(category,'Uncategorized')
+),
+grand as ( select sum(total)::numeric as grand_total from counts )
+select c.category,
+       c.total,
+       case when g.grand_total>0 then round(100*c.total/g.grand_total,1) else 0 end as share_pct
+from counts c cross join grand g
+order by c.total desc, c.category
+limit 10;
+
+Chart: Bar  — X axis: categories | Y axis: total
+Screenshot: 
+<img width="1352" height="554" alt="Screenshot 2025-10-31 213815" src="https://github.com/user-attachments/assets/221edf4c-b903-417f-a461-b8a561ba4da7" />
+
+
+---
+
+RPC (used by the app to sync):
+
+create or replace function reports_per_category(
+  p_start timestamptz, p_end timestamptz, p_limit int default 10
+)
+returns table(category text, total bigint, share numeric)
+language sql as $$
+  with windowed as (
+    select category from public.lost_items
+    where created_at >= p_start and created_at < p_end
+  ),
+  counts as ( select category, count(*)::bigint as total from windowed group by category ),
+  grand  as ( select sum(total)::numeric as grand_total from counts )
+  select c.category, c.total,
+         case when g.grand_total>0 then (c.total/g.grand_total) else 0 end as share
+  from counts c cross join grand g
+  order by c.total desc, c.category
+  limit p_limit;
+$$;
+grant execute on function reports_per_category(timestamptz,timestamptz,int) to anon, authenticated;
+
+---
+
+### Android-side logic (no UI for this BQ — runs in background + caching)
+
+- data/remote/SupabaseBqApi.kt → Calls rpc("reports_per_category", …) using suspend
+- data/local/... → Room (BqCategoryEntity, BqCategoryDao, DbProvider)
+- data/repository/BqRepository.kt → Coordinates network + Room + TTL
+- workers/BqRefreshWorker.kt → Downloads and persists (if network is available)
+- workers/BqJobs.kt → enqueueBqRefreshLast30Days(context) (rolling 30-day window)
+- data/remote/ConnectivityMonitor.kt → ConnectivityManager.NetworkCallback exposed as Flow
+- ui/home/HomeActivity.kt
+  - In onCreate() → calls enqueueBqRefreshLast30Days(applicationContext)
+  - Re-triggers on reconnect (ConnectivityMonitor.observe(...))
+  - Uses Rx (debounce) in feed search bar to meet RxKotlin requirement
+
+---
+
+## Kotlin — Concurrency / Multithreading (4 Required Techniques)
+
+1. Callbacks (Lambdas) → ConnectivityManager.NetworkCallback
+   - File: data/remote/ConnectivityMonitor.kt
+   - We wrap system callbacks (onAvailable / onLost) into a callbackFlow, emitting ConnectionState.
+   - Reconnection triggers a BQ refresh (repo/worker).
+
+2. Kotlin Coroutines (suspend / launch / Worker)
+   - SupabaseBqApi.fetchTopCategories(...) is a suspend function.
+   - BqRepository.refreshIfNeeded(...) runs in a coroutine scope (viewModelScope or Worker).
+   - Prevents UI blocking; uses appropriate dispatchers for I/O and parsing.
+
+3. Flow (Kotlin Coroutines Flow)
+   - BqCategoryDao.observe(windowStart, windowEnd): Flow<List<...>> — Room emits updates.
+   - ConnectivityMonitor.observe(context): Flow<ConnectionState> — detects online/offline state.
+   - Enables reactive patterns and future UI widgets.
+
+4. RxJava / RxKotlin
+   - In HomeActivity, the search bar uses RxBinding:
+     edtSearch.textChanges().debounce(300ms)
+   - Allows non-blocking feed filtering.
+   - Demonstrates Rx integration at UI level.
+
+---
+
+## Kotlin — Eventual Connectivity (ECn)
+
+- Detection: ConnectivityMonitor emits Available / Unavailable.
+- Deferred execution: BqRefreshWorker uses Constraints(NetworkType.CONNECTED); if offline, the job stays queued and runs when connection is restored.
+- Retries: Uses exponential backoff via WorkRequest.
+- Functionality: BQ syncing is best-effort and transparent to users; app works using cached data if offline.
+
+---
+
+## Kotlin — Local Storage
+
+- Room Table: bq_categories(category, total, share, window_start, window_end, updated_at)
+- Purpose: Store latest 30-day snapshot of category stats for offline availability and minimal audit trail (updated_at).
+- TTL (Repository): If data is fresh, skip remote fetch.
+
+---
+
+## Kotlin — Caching
+
+- Read-through cache using Room:
+  - Refresh from Supabase → persist in local Room DB.
+  - If no internet, latest stored data is served.
+  - Ensures consistency with backend VIEW and avoids RPC spam.
+
+---
+
+## How to Reproduce (TA Checklist)
+
+### Supabase (backend)
+
+1. Execute the SQL for the VIEW and RPC above.
+2. Go to SQL Editor → Chart, run:
+   select * from v_top_categories_30d;
+   Save as a chart.
+
+
+### Android App
+
+1. Launch HomeActivity on a real device.
+2. Check logs for BqRefreshWorker running (on launch and reconnection).
+3. Disconnect and reconnect internet → refresh should auto-trigger (ECn).
+4. Check Room DB is updated (log output from BqRepository / Worker).
+
 # Fluter app
 
 

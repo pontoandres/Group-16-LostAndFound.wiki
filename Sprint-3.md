@@ -163,6 +163,11 @@ File: `data/repository/LostItemsRepositoryImpl.kt`
 - Retries: Uses exponential backoff via WorkRequest.
 - Functionality: BQ syncing is best-effort and transparent to users; app works using cached data if offline.
 
+#### Andrés Reyes
+* ConnectivityReceiver class constantly checks for network connectivity updates
+* Logs when the device is offline for ease of debugging
+* When back online, tries uploading the Pending Claims that are stored locally in the device
+
 ---
 
 ### Kotlin — Local Storage

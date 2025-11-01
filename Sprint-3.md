@@ -51,7 +51,7 @@ A new screen, `PasswordChangesByFacultyPage`, was added under `lib/presentation/
 The screen listens to connectivity via `connectivity_plus`. When offline, it shows a banner and falls back to a small local cache (`password_changes_cache` + `password_changes_cache_date` in `SharedPreferences`) so the last computed ranking remains visible until the device reconnects.
 
 
-- Screens by Laura Ceron: 
+- Screens by Laura Ceron: forgotPassword / Statistics PasswordChangesByFacultyPage
 - Screens by Manolo  Hernandez:LostReport/ catgory statistics
 - Screens by Camilo Rey: Login/Register/claim/statistics
 

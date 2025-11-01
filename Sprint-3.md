@@ -364,4 +364,9 @@ This strategy improves user experience by providing offline continuity and tempo
 ## Pipeline diagram
 <img width="768" height="512" alt="PIPELINE2" src="https://github.com/user-attachments/assets/53405f6d-3d63-4b32-af81-c6ca0746b575" />
 
+## APK flutter
+[app-release.zip](https://github.com/user-attachments/files/23280978/app-release.zip)
+
+
+
 ## Ethics video

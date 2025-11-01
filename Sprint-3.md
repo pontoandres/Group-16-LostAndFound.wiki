@@ -90,6 +90,10 @@ Besides this, description generation was improved through a new `generateDetaile
 
 (Implemented by Juan Andrés Reyes 202210295 — Android/Kotlin)
 
+With this feature, various strategies are being used. Firstly, up to 10 lost items that the user has clicked on will be saved in the app's cache. This allows for offline browsing of items of interest. The user can access freely to both the detail and claim item screens. The latter one being where the user can write a claim for the specific item, which will be saved in the Room database (pending_claims specifically). This covers the side of local storage. Lastly, once the user regains internet connection, the claim request will be automatically uploaded to the Supabase DB.
+
+This feature greatly incentivizes users to open the detail of items that seem similar to them. This is because the offline browsability covers the basic steps of creating a claim request.
+
 
 ### Concurrency / Multithreading (4 Required Techniques)
 

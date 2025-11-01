@@ -147,7 +147,7 @@ Local persistence was added using SharedPreferences to save the information of t
 - LostReportPage 
 Local persistence was implemented using SharedPreferences to temporarily store unsent report data (lost_report_draft), including the title, description, category, location, date, and image (in base64 format). When the user reopens the screen, the unfinished report is automatically restored, enabling continuation of the report even after losing the internet connection or closing the app. Once the report is successfully submitted to Supabase, the locally stored draft is cleared. (implemented by Manolo Hernández)
 
--ForgotPasswordPage 
+- ForgotPasswordPage 
 Implemented with SharedPreferences to cache the last entered email (last_logged_email). On screen load, the email is prefilled via a FutureBuilder. While typing, the app auto-saves the email (debounced 600 ms). After a successful recovery request, the cached value is updated. This improves UX and works even when offline because the prefill does not require network. (implemented by Laura Cerón)
 
 ## Caching

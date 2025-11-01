@@ -1,6 +1,8 @@
 # Kotlin app
 
-## Kotlin — Business Question 1 (BQ-K1): Which item categories are reported most frequently in the last 30 days?
+### Implemented Business Questions
+
+### BQ1 -  Which item categories are reported most frequently in the last 30 days?
 
 (Implemented by Ponto Andrés Moreno 202224525 — Android/Kotlin)
 
@@ -71,7 +73,17 @@ grant execute on function reports_per_category(timestamptz,timestamptz,int) to a
 
 ---
 
-## Kotlin — Concurrency / Multithreading (4 Required Techniques)
+### BQ2 – How can we automatically generate detailed, searchable descriptions from images to improve item discoverability? (Implemented by Esteban Orjuela)
+
+Users often write minimal or generic descriptions when reporting lost items, which reduces searchability and matching. Because of this, manually creating detailed descriptions is time-consuming and can miss important visual details. Taking this into account, we implemented the "Smart Description Generation" feature under the AI smart feature on our Kotlin app ImageAnalysisService, which automatically extracts visual attributes from item photos and generates natural language descriptions and titles.
+
+The service analyzes captured images using pixel-level processing to identify dominant color (e.g., "Black", "Light Blue", "Dark Grey") by sampling RGB values across the image and matching them to color names using distance calculations. On the other hand, condition assessment evaluates image brightness variance and contrast to categorize items as "New/Excellent", "Good", "Fair", or "Used". Also, size estimation is based on image dimensions relative to detected objects. And finally, distinctive features are detected through color variation analysis, identifying patterns such as solid colors vs. multi-colored items and brightness characteristics.
+
+Taking this into account, the title generation was enhanced to include visual attributes, so instead of generic labels like "Phone", titles now incorporate color and condition, producing results such as "Black Smartphone (Good condition)" or "Blue Backpack - Large". This uses a new generateEnhancedTitle() method that combines the detected color, normalized item label, condition assessment, and size information into a descriptive title format.
+
+Besides this, description generation was improved through a new generateDetailedCaption() method that creates natural language captions, in which these descriptions start with item identification ("A Smartphone in Black"), include condition and size information, list distinctive visual features, and add category-specific context. For example, a generated description might read: "A Smartphone in Black (Good condition) - Medium size with Solid color, Bright appearance. An electronic device that may require verification of serial numbers or unique identifiers."
+
+### Concurrency / Multithreading (4 Required Techniques)
 
 1. Callbacks (Lambdas) → ConnectivityManager.NetworkCallback
    - File: data/remote/ConnectivityMonitor.kt
@@ -139,13 +151,8 @@ grant execute on function reports_per_category(timestamptz,timestamptz,int) to a
 3. Disconnect and reconnect internet → refresh should auto-trigger (ECn).
 4. Check Room DB is updated (log output from BqRepository / Worker).
 
+
 # Fluter app
-
-
-
-### Pipeline diagram
-
-<img width="768" height="512" alt="PIPELINE2" src="https://github.com/user-attachments/assets/53405f6d-3d63-4b32-af81-c6ca0746b575" />
 
 ### Implemented Business Questions
 ### BQ1 – Which faculty has reported the most lost objects at the UniversidaddelosAndes?   (implemented by camilo Rey)
@@ -313,4 +320,8 @@ Implemented with SharedPreferences to cache the last entered email (last_logged_
 A caching mechanism was implemented in the LostReportViewModel using SharedPreferences to locally store unsent report data and maintain application state between sessions. This approach ensures that user input (such as title, description, category, location, image, and date) is preserved even when the app is closed or when there is no internet connection.
 Once connectivity is restored and the report is successfully submitted, the cached data is automatically cleared, preventing redundant uploads.
 This strategy improves user experience by providing offline continuity and temporary local data caching for pending reports. (implemented by Manolo Hernández)
+
+## Pipeline diagram
+<img width="768" height="512" alt="PIPELINE2" src="https://github.com/user-attachments/assets/53405f6d-3d63-4b32-af81-c6ca0746b575" />
+
 ## Ethics video

@@ -1,8 +1,7 @@
 # Kotlin app
 
-## Kotlin — Business Question (BQ-K1)
+## Kotlin — Business Question 1 (BQ-K1): Which item categories are reported most frequently in the last 30 days?
 
-Which item categories are reported most frequently in the last 30 days?
 (Implemented by Ponto Andrés Moreno 202224525 — Android/Kotlin)
 
 Scope. Analytics is backend-only (no UI screen). The app syncs aggregated results in the background and caches them locally. The chart is displayed in Supabase Studio.

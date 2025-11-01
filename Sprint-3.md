@@ -2,6 +2,8 @@
 
 ### Implemented Business Questions
 
+---
+
 ### BQ1 -  Which item categories are reported most frequently in the last 30 days?
 
 (Implemented by Ponto Andrés Moreno 202224525 — Android/Kotlin)

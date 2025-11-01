@@ -164,7 +164,7 @@ File: `data/repository/LostItemsRepositoryImpl.kt`
 - Functionality: BQ syncing is best-effort and transparent to users; app works using cached data if offline.
 
 #### Andrés Reyes
-* ConnectivityReceiver class constantly checks for network connectivity updates
+* `ConnectivityReceiver.kt` class constantly checks for network connectivity updates
 * Logs when the device is offline for ease of debugging
 * When back online, tries uploading the Pending Claims that are stored locally in the device
 
@@ -176,6 +176,13 @@ File: `data/repository/LostItemsRepositoryImpl.kt`
 - Purpose: Store latest 30-day snapshot of category stats for offline availability and minimal audit trail (updated_at).
 - TTL (Repository): If data is fresh, skip remote fetch.
 
+#### Andrés Reyes
+* `AppDatabase.kt`
+* `PendingClaimOff.kt`
+* `PendingClaim.kt`
+* `PendingClaimDao.kt`
+* `ClaimObjectActivity.kt`
+
 ---
 
 ### Kotlin — Caching
@@ -184,6 +191,8 @@ File: `data/repository/LostItemsRepositoryImpl.kt`
   - Refresh from Supabase → persist in local Room DB.
   - If no internet, latest stored data is served.
   - Ensures consistency with backend VIEW and avoids RPC spam.
+
+#### Andrés Reyes
 
 ---
 

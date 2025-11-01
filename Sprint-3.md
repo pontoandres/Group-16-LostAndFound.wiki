@@ -375,3 +375,4 @@ This strategy improves user experience by providing offline continuity and tempo
 [Solutions with eventual connectvity](https://github.com/pontoandres/Group-16-LostAndFound/wiki/(class-activity)-Aspects-to-be-considered-when-designing-the-connectivity-strategy)
 
 ## Ethics video
+[Ethics video](https://youtu.be/nSTEiTtvl3k)

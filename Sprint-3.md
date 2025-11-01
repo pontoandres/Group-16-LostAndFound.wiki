@@ -129,7 +129,7 @@ Files:
 * `Dispatchers.IO` for file I/O
 * `Dispatchers.Default` for CPU work (image processing, attributes)
 * `async()` for parallel ML Kit analyses (labeling + object detection)
-* `withContext()` to switch dispatchers
+* `withContext()` to switch dispatchers<br>
    Prevents UI blocking and uses appropriate dispatchers for I/O, CPU, and UI.
 
 3. Flow (Kotlin Coroutines Flow)<br><br>

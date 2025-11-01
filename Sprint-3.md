@@ -86,6 +86,10 @@ Taking this into account, the title generation was enhanced to include visual at
 Besides this, description generation was improved through a new `generateDetailedCaption()` method that creates natural language captions, in which these descriptions start with item identification ("A Smartphone in Black"), include condition and size information, list distinctive visual features, and add category-specific context. For example, a generated description might read: "A Smartphone in Black (Good condition) - Medium size with Solid color, Bright appearance. An electronic device that may require verification of serial numbers or unique identifiers."
 
 ---
+### BQ3 -  thinking atm?
+
+(Implemented by Juan Andrés Reyes 202210295 — Android/Kotlin)
+
 
 ### Concurrency / Multithreading (4 Required Techniques)
 

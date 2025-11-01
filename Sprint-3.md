@@ -139,7 +139,7 @@ File: `services/ImageAnalysisService.kt`
 * Emits `Loading, AttributesExtracted, Complete, Error states`.
 * Enables reactive UI updates and progress indicators.
 
-4. RxJava / RxKotlin
+4. RxJava / RxKotlin<br>
 File: `data/repository/LostItemsRepositoryImpl.kt`
 * `uploadImageWithRxJava()` uses RxJava `Single<String>` for image uploads.
 * `subscribeOn(Schedulers.io())` for work

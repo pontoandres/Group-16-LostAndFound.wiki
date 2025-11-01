@@ -58,6 +58,22 @@ The screen listens to connectivity via `connectivity_plus`. When offline, it sho
 ## Concurrency tactics
 ## LostReport Concurrency
 
+###Technique 1 
+
+In ForgotPasswordViewModel.recover(), the async/await pattern is used to sequence the whole flow: connectivity check → Supabase password-reset call → local write to SharedPreferences → (best-effort) audit insert. While these operations run, the ViewModel toggles isLoading so the button disables and a loader is shown, keeping the UI responsive and avoiding main-thread stalls. This cleanly encapsulates asynchronous network I/O and side-effects behind a single awaitable action. (Implemented by Laura Cerón)
+
+###Technique 2 
+
+The email field is pre-filled with a FutureBuilder that listens to prefillEmailFuture (which reads last_logged_email from SharedPreferences). The screen builds immediately, then rebuilds when the future completes—showing the cached email without blocking the first frame. This improves perceived performance and supports offline use because the pre-fill doesn’t rely on the network. (Implemented by Laura Cerón)
+
+###Technique 3 
+
+A StreamBuilder subscribes to offlineStream (derived from Connectivity().onConnectivityChanged). When the device loses or regains connectivity, the stream emits and the UI reacts in real time: a MaterialBanner warns the user and the action button gets effectively disabled via isLoading/guards. No manual refresh is needed; the view stays consistent with the device’s state. (Implemented by Laura Cerón)
+
+###Technique 4 
+
+Before sending the request, email validation runs inside a background isolate using compute(_validateEmailIsolate, …). Moving the regex parsing and normalization off the main thread prevents micro-jank on low-end devices and keeps typing and scrolling smooth, even if validation grows more complex later. This shows true parallel concurrency in Flutter by offloading CPU work away from the UI isolate. (Implemented by Laura Cerón)
+
 ### Technique 1
 In the ReportLostItemPage, the async/await concurrency technique was used to execute asynchronous operations when uploading images and sending the lost item report to Supabase.
 This allows the submit() method inside the LostReportViewModel to wait for the database and storage responses without freezing the UI.

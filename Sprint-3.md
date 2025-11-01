@@ -10,7 +10,7 @@ Scope. Analytics is backend-only (no UI screen). The app syncs aggregated result
 ### Backend (Supabase) artifacts
 
 VIEW (for charting in Studio):
-
+```sql
 create or replace view v_top_categories_30d as
 with counts as (
   select coalesce(category,'Uncategorized') as category, count(*)::bigint as total
@@ -25,6 +25,7 @@ select c.category,
 from counts c cross join grand g
 order by c.total desc, c.category
 limit 10;
+```
 
 Chart: Bar  — X axis: categories | Y axis: total
 Screenshot: 
@@ -34,7 +35,7 @@ Screenshot:
 ---
 
 RPC (used by the app to sync):
-
+```sql
 create or replace function reports_per_category(
   p_start timestamptz, p_end timestamptz, p_limit int default 10
 )
@@ -53,7 +54,7 @@ language sql as $$
   limit p_limit;
 $$;
 grant execute on function reports_per_category(timestamptz,timestamptz,int) to anon, authenticated;
-
+```
 ---
 
 ### Android-side logic (no UI for this BQ — runs in background + caching)

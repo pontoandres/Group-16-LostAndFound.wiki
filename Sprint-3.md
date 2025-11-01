@@ -114,6 +114,31 @@ Besides this, description generation was improved through a new `generateDetaile
 
 #### Esteban Orjuela
 
+1. Callbacks (Lambdas) → ImageAnalysisService.extractAttributesWithCallback
+* File: `services/ImageAnalysisService.kt`
+* - Wraps image attribute extraction into a callback API. 
+* - Executor runs pixel analysis on a background thread.
+* - Handler posts results to the main thread via callback.
+
+2. Kotlin Coroutines (suspend / launch / async)
+* Files:
+* - `services/ImageAnalysisService.kt` (analyzeImage)
+* - `ui/report/ReportLostItemViewModel.kt` (submitLostItem)
+
+Uses explicit dispatchers:
+* `Dispatchers.IO` for file I/O
+* `Dispatchers.Default` for CPU work (image processing, attributes)
+* `async()` for parallel ML Kit analyses (labeling + object detection)
+* `withContext()` to switch dispatchers
+Prevents UI blocking and uses appropriate dispatchers for I/O, CPU, and UI.
+
+Flow (Kotlin Coroutines Flow)
+File: services/ImageAnalysisService.kt
+analyzeImageWithFlow() returns Flow<AnalysisProgress> streaming real-time analysis progress. Uses flowOn(Dispatchers.Default) for the producer. Emits Loading, AttributesExtracted, Complete, Error states. Enables reactive UI updates and progress indicators.
+RxJava / RxKotlin
+File: data/repository/LostItemsRepositoryImpl.kt
+uploadImageWithRxJava() uses RxJava Single<String> for image uploads. subscribeOn(Schedulers.io()) for work, observeOn(AndroidSchedulers.mainThread()) for results. Demonstrates RxJava for async file uploads with explicit threading control.
+
 ---
 
 ### Kotlin — Eventual Connectivity (ECn)

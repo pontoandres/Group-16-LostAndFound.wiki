@@ -123,7 +123,7 @@ File: `services/ImageAnalysisService.kt`
 2. Kotlin Coroutines (suspend / launch / async)<br><br>
 Files:
 * `services/ImageAnalysisService.kt` (analyzeImage)
-* `ui/report/ReportLostItemViewModel.kt` (submitLostItem)
+* `ui/report/ReportLostItemViewModel.kt` (submitLostItem)<br>
 
    Uses explicit dispatchers:
 * `Dispatchers.IO` for file I/O

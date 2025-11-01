@@ -95,7 +95,7 @@ With this feature, various strategies are being used. Firstly, up to 10 lost ite
 This feature greatly incentivizes users to open the detail of items that seem similar to them. This is because the offline browsability covers the basic steps of creating a claim request.
 
 <img width="1193" height="94" alt="{169213A4-2B77-4932-8AC9-5956D7C15DEA}" src="https://github.com/user-attachments/assets/814e479d-54f7-4c7e-80b8-0cf1ba691e13" />
-##### Visualization of a Claim uploaded via Eventual Connectivity with usage of Cache and Local Storage 
+#### Visualization of a Claim uploaded via Eventual Connectivity with usage of Cache and Local Storage 
 
 
 

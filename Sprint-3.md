@@ -196,7 +196,8 @@ File: `data/repository/LostItemsRepositoryImpl.kt`
   - Ensures consistency with backend VIEW and avoids RPC spam.
 
 #### Andrés Reyes
-
+`ItemDetailActivity.kt` Handles the cache saving of clicked Lost Items. Ensures enough data is saved for usage of other functionalities.
+`HomeActivity.kt` Cached items are loaded upon a failure to load the Lost Items in the database. It is also important the values sent through Intent, since these are of high relevance for the detail screen to be able to save.
 ---
 
 ### How to Reproduce (TA Checklist)

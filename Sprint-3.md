@@ -367,6 +367,7 @@ This strategy improves user experience by providing offline continuity and tempo
 ## APK flutter
 [app-release.zip](https://github.com/user-attachments/files/23280978/app-release.zip)
 
-
+## Design solutions with eventual connectivity 
+[Solutions with eventual connectvity](https://github.com/pontoandres/Group-16-LostAndFound/wiki/(class-activity)-Aspects-to-be-considered-when-designing-the-connectivity-strategy)
 
 ## Ethics video

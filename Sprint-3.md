@@ -85,7 +85,11 @@ Taking this into account, the title generation was enhanced to include visual at
 
 Besides this, description generation was improved through a new generateDetailedCaption() method that creates natural language captions, in which these descriptions start with item identification ("A Smartphone in Black"), include condition and size information, list distinctive visual features, and add category-specific context. For example, a generated description might read: "A Smartphone in Black (Good condition) - Medium size with Solid color, Bright appearance. An electronic device that may require verification of serial numbers or unique identifiers."
 
+---
+
 ### Concurrency / Multithreading (4 Required Techniques)
+
+## Ponto Andres
 
 1. Callbacks (Lambdas) → ConnectivityManager.NetworkCallback
    - File: data/remote/ConnectivityMonitor.kt
@@ -107,6 +111,8 @@ Besides this, description generation was improved through a new generateDetailed
      edtSearch.textChanges().debounce(300ms)
    - Allows non-blocking feed filtering.
    - Demonstrates Rx integration at UI level.
+
+## Esteban Orjuela
 
 ---
 

@@ -89,7 +89,7 @@ Besides this, description generation was improved through a new generateDetailed
 
 ### Concurrency / Multithreading (4 Required Techniques)
 
-## Ponto Andres
+#### Ponto Andres
 
 1. Callbacks (Lambdas) → ConnectivityManager.NetworkCallback
    - File: data/remote/ConnectivityMonitor.kt
@@ -112,11 +112,11 @@ Besides this, description generation was improved through a new generateDetailed
    - Allows non-blocking feed filtering.
    - Demonstrates Rx integration at UI level.
 
-## Esteban Orjuela
+#### Esteban Orjuela
 
 ---
 
-## Kotlin — Eventual Connectivity (ECn)
+### Kotlin — Eventual Connectivity (ECn)
 
 - Detection: ConnectivityMonitor emits Available / Unavailable.
 - Deferred execution: BqRefreshWorker uses Constraints(NetworkType.CONNECTED); if offline, the job stays queued and runs when connection is restored.
@@ -125,7 +125,7 @@ Besides this, description generation was improved through a new generateDetailed
 
 ---
 
-## Kotlin — Local Storage
+### Kotlin — Local Storage
 
 - Room Table: bq_categories(category, total, share, window_start, window_end, updated_at)
 - Purpose: Store latest 30-day snapshot of category stats for offline availability and minimal audit trail (updated_at).
@@ -133,7 +133,7 @@ Besides this, description generation was improved through a new generateDetailed
 
 ---
 
-## Kotlin — Caching
+### Kotlin — Caching
 
 - Read-through cache using Room:
   - Refresh from Supabase → persist in local Room DB.
@@ -142,7 +142,7 @@ Besides this, description generation was improved through a new generateDetailed
 
 ---
 
-## How to Reproduce (TA Checklist)
+### How to Reproduce (TA Checklist)
 
 ### Supabase (backend)
 

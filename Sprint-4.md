@@ -149,7 +149,7 @@ These behaviors increased composition and rasterization times, generating the sl
 
 The performance increase is achieved through two direct modifications to the module.
 
-### 1. Replacing `Image.network` with `CachedNetworkImage`
+### 1. Replacing Image.networK with CachedNetworkImage
 
 This modification allows:
 
@@ -183,7 +183,7 @@ leading: it.imageUrl != null
     : const Icon(Icons.search),
 ```
 
-### 2. Using `context.select()` to Limit Rebuilds
+### 2. Using context.select() to Limit Rebuilds
 
 The full ViewModel read was replaced with specific selectors designed to examine only the fields that affect the view. This avoids unnecessary rebuilds of the widget tree.
 

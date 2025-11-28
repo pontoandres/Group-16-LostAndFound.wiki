@@ -128,6 +128,7 @@ Future<void> load() async {
 }
 ```
 
+<img width="1365" height="226" alt="image" src="https://github.com/user-attachments/assets/6b291cdf-5965-404b-8327-2055ecf063b0" />
 
 # New functionalities (including multithreading, local storage, caching, connectivity).
 

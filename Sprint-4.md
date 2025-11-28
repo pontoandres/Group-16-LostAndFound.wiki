@@ -197,6 +197,32 @@ final error = context.select<FeedViewModel, String?>((vm) => vm.error);
 
 This ensures that each widget is rebuilt only when the value it observes changes, reducing the load on the main thread and improving rendering stability.
 
+### Performance Comparison
+<img width="1365" height="565" alt="Captura de pantalla 2025-11-28 045933" src="https://github.com/user-attachments/assets/d57b2c34-06d0-4dd2-867f-40da351489dd" />
+[dart_devtools_2025-11-28_04_29_01.846.json](https://github.com/user-attachments/files/23821316/dart_devtools_2025-11-28_04_29_01.846.json)
+
+
+The initial execution profile shows a total duration of 5.91 seconds, with a total of 16,393 CPU samples. In contrast, the post-optimization profile shows a significant reduction, with a duration of 4.12 seconds and 9,884 samples. This decrease in the number of samples indicates a direct reduction in the amount of work performed by the main thread and the rendering engine.
+
+Furthermore, the sampling period stabilizes, dropping from 361 microseconds to 319 microseconds. Although both values ​​remain within expected parameters, the reduction reflects greater temporal consistency in event capture, which coincides with the decrease in intensive workloads within the rendering cycle.
+
+Regarding graphics performance, the improvement is evident. The initial profile shows multiple rasterization spikes that consistently exceed the 12-14 millisecond threshold per frame, even reaching values ​​of 18 milliseconds. These values ​​exceeded the critical 16.6 millisecond window required to maintain 60 FPS, resulting in noticeable frame drops while scrolling through the feed list. After optimization, these spikes almost completely disappeared, and rasterization ranged between 5 and 7 milliseconds per frame, well below the threshold perceptible to the user.
+
+### CPU Load Assessment
+
+During initial execution, the application rebuilt entire sections of the widget tree in response to state changes because `notifyListeners()` invalidated the entire view associated with the provider. This behavior caused a significant increase in layout, composition, and painting operations within the main list. Furthermore, the use of `Image.network` meant that each image was downloaded and decoded during scrolling, generating a considerable workload on the main thread and forcing the system to handle heavy tasks like `RenderBox.hitTest` and `SliverMultiBoxAdapter` at very short intervals.
+
+In the subsequent profiling, reconstructions are limited only to elements whose observed values ​​change, thanks to the use of `context.select`. This substantially reduces the number of operations in the build cycle and prevents the entire FeedBody widget from being regenerated due to variations in irrelevant fields. Simultaneously, the addition of `CachedNetworkImage` mitigates the need to decode images in real time, as they are served from memory or disk storage during subsequent scrolls. The combined effect results in a reduction of approximately 40% in the number of events captured by the profiler.
+
+### Graphics and GPU Performance Evaluation
+
+In the initial version, the graphics engine was forced to repaint high-frequency images every time the user scrolled through the list. Due to the lack of buffering mechanisms, the GPU had to repeatedly execute complex rasterization processes, causing severe fluctuations in compositing time. This condition manifested in the timeline as a succession of slow frames and jank spikes, producing a significant sense of latency in the interface.
+
+In the optimized version, the use of CachedNetworkImage completely eliminates the need to process images during scrolling, as they are delivered already decoded. Consequently, rasterization becomes lightweight, uniform, and consistent, reducing variability in compositing times and keeping values ​​within the optimal range. This reduction in graphics load results in an effective increase in the frame rate, which rises from an average of 40–50 FPS (with visible drops to 30 FPS) to a sustained range of 55–60 FPS.
+
+### Timeline Timing Analysis
+
+The timeExtentMicros parameter also demonstrates the overall improvement. In the unoptimized profile, 5,917,873 microseconds of activity are recorded, while in the improved profile, this figure drops to 4,122,441 microseconds. The difference confirms that the total execution time associated with intensive operations was reduced after the intervention, decreasing both overall latency and the overhead of the main isolate. Furthermore, the stackDepth value remained constant, indicating that the reduction in workload did not result from shallow execution but rather from an objective decrease in the number of operations evaluated.
 # New functionalities (including multithreading, local storage, caching, connectivity).
 
 # New views.

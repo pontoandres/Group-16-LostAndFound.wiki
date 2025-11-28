@@ -199,6 +199,7 @@ This ensures that each widget is rebuilt only when the value it observes changes
 
 ### Performance Comparison
 <img width="1365" height="565" alt="Captura de pantalla 2025-11-28 045933" src="https://github.com/user-attachments/assets/d57b2c34-06d0-4dd2-867f-40da351489dd" />
+
 [dart_devtools_2025-11-28_04_29_01.846.json](https://github.com/user-attachments/files/23821316/dart_devtools_2025-11-28_04_29_01.846.json)
 
 

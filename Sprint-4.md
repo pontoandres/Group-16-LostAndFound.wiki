@@ -260,6 +260,10 @@ the main isolate.
 
 The initial performance capture of the LostReport module reveals multiple slow frames (red bars), especially during fast text input and when triggering synchronous operations such as draft saving and smart-title generation. The presence of jank indicates that the main thread is being overloaded by frequent widget rebuilds, synchronous disk I/O, and blocking computation executed on the UI isolate. The average frame rate of 48 FPS confirms that interaction within the form is not fully smooth before applying micro-optimizations.
 
+## Stats after micro-optimization
+<img width="2047" height="240" alt="image" src="https://github.com/user-attachments/assets/c80c7c53-1ec0-446d-9518-11ae249db80e" />
+
+After the micro-optimizations were applied, the performance timeline of the LostReportScreen shows a clear reduction in jank and frame-time spikes. The slow frames (red bars) that previously appeared during text input and draft saving are now isolated events instead of frequent interruptions, indicating that the main thread is no longer overloaded. The debounce on draft writes, the use of a StreamBuilder for localized rebuilds, and the offloading of smart-title generation to an isolate significantly stabilized both UI and Raster times. Although the average FPS remains similar, the frame distribution is much smoother, confirming a noticeably more consistent and responsive user experience.
 
 These behaviors caused noticeable slow frames and degraded user experience during text
 input or when triggering the smart title suggestion.

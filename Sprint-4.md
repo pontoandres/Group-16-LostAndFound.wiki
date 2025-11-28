@@ -4,9 +4,9 @@
 
 # ---------------------  App flutter
 
-## Previous functionalities fixed.
+## List of implemented features.
 
-## Micro-optimizations with profiling before/after.
+# Micro-optimizations with profiling before/after.
 ## Micro-optimization in the Feed (Camilo Rey)
 ![Imagen de WhatsApp 2025-11-27 a las 21 34 13_e8eac5ee](https://github.com/user-attachments/assets/87a3efae-6e27-48b5-b67e-2426b7dd7410)
 
@@ -224,6 +224,7 @@ In the optimized version, the use of CachedNetworkImage completely eliminates th
 ### Timeline Timing Analysis
 
 The timeExtentMicros parameter also demonstrates the overall improvement. In the unoptimized profile, 5,917,873 microseconds of activity are recorded, while in the improved profile, this figure drops to 4,122,441 microseconds. The difference confirms that the total execution time associated with intensive operations was reduced after the intervention, decreasing both overall latency and the overhead of the main isolate. Furthermore, the stackDepth value remained constant, indicating that the reduction in workload did not result from shallow execution but rather from an objective decrease in the number of operations evaluated.
+
 # New functionalities (including multithreading, local storage, caching, connectivity).
 
 # New views.

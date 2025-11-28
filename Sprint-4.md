@@ -145,25 +145,25 @@ Direct loading of images from the network using Image.network, which forced the 
 Complete widget tree reconstructions, as notifyListeners() regenerated the entire FeedBody without discriminating between changes.
 
 These behaviors increased composition and rasterization times, generating the slow frames reported in the profiler.
+## Implemented Optimization
 
-Optimización implementada
+The performance increase is achieved through two direct modifications to the module.
 
-El incremento en el rendimiento se obtiene a partir de dos intervenciones directas en el módulo.
+### 1. Replacing `Image.network` with `CachedNetworkImage`
 
-1. Sustitución de Image.network por CachedNetworkImage
+This modification allows:
 
-Esta modificación permite:
+- Avoiding repeated image downloads.
 
-Evitar descargas repetidas de imágenes.
+- Reusing previously decoded versions from memory or disk.
 
-Reutilizar versiones ya decodificadas desde memoria o disco.
+- Reducing rasterization workload during scrolling.
 
-Reducir el trabajo de rasterización durante el desplazamiento.
+- Keeping image loading outside the rendering hot path.
 
-Mantener la carga de imágenes fuera del hot path de renderizado.
+The following snippet corresponds to the optimized implementation:
 
-El siguiente fragmento corresponde a la implementación optimizada:
-
+```dart
 leading: it.imageUrl != null
     ? ClipRRect(
         borderRadius: BorderRadius.circular(6),
@@ -181,19 +181,21 @@ leading: it.imageUrl != null
         ),
       )
     : const Icon(Icons.search),
+```
 
-2. Uso de context.select() para limitar reconstrucciones
+### 2. Using `context.select()` to Limit Rebuilds
 
-Se reemplazó la lectura global del ViewModel por selectores específicos, con el fin de evitar reconstrucciones completas del árbol de widgets ante cambios no relacionados.
+The full ViewModel read was replaced with specific selectors designed to examine only the fields that affect the view. This avoids unnecessary rebuilds of the widget tree.
 
-Los selectores utilizados fueron:
+The selectors used were:
 
+```dart
 final items = context.select<FeedViewModel, List<FeedItem>>((vm) => vm.items);
 final isLoading = context.select<FeedViewModel, bool>((vm) => vm.isLoading);
 final error = context.select<FeedViewModel, String?>((vm) => vm.error);
+```
 
-
-Esto garantiza que cada widget solo se reconstruya cuando cambia exactamente el valor que observa, reduciendo así el trabajo en el hilo principal y mejorando la estabilidad del renderizado.
+This ensures that each widget is rebuilt only when the value it observes changes, reducing the load on the main thread and improving rendering stability.
 
 # New functionalities (including multithreading, local storage, caching, connectivity).
 

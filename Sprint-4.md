@@ -7,7 +7,9 @@
 ## Previous functionalities fixed.
 
 ## Micro-optimizations with profiling before/after.
-# Micro-optimization in the Feed (Camilo Rey)
+## Micro-optimization in the Feed (Camilo Rey)
+![Imagen de WhatsApp 2025-11-27 a las 21 34 13_e8eac5ee](https://github.com/user-attachments/assets/87a3efae-6e27-48b5-b67e-2426b7dd7410)
+
 
 ## Initial frame performance analysis
 
@@ -56,6 +58,9 @@ return ListView.separated(
 
 
 ## GPU/Rasterization performance observations
+![Imagen de WhatsApp 2025-11-27 a las 21 37 55_aae740ac](https://github.com/user-attachments/assets/eb897f47-0e8b-4ae5-8ad2-86ac263b71f0)
+[dart_devtools_2025-11-27_21_36_59.093.json](https://github.com/user-attachments/files/23819647/dart_devtools_2025-11-27_21_36_59.093.json)
+
 The rasterization time measurement reveals multiple spikes exceeding the recommended limits for maintaining a smooth experience. This behavior indicates that the rendering engine is performing additional work to compose each list item, increasing the time required by the GPU to rasterize the scene.
 
 This situation arises primarily from the unoptimized loading of remote images into the ListView, forcing the rasterizer to process each raw image during scrolling. Because the images are downloaded and decoded in real time, the rasterization becomes inconsistent, resulting in noticeable delays in the form of janks.

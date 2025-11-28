@@ -225,6 +225,37 @@ In the optimized version, the use of CachedNetworkImage completely eliminates th
 
 The timeExtentMicros parameter also demonstrates the overall improvement. In the unoptimized profile, 5,917,873 microseconds of activity are recorded, while in the improved profile, this figure drops to 4,122,441 microseconds. The difference confirms that the total execution time associated with intensive operations was reduced after the intervention, decreasing both overall latency and the overhead of the main isolate. Furthermore, the stackDepth value remained constant, indicating that the reduction in workload did not result from shallow execution but rather from an objective decrease in the number of operations evaluated.
 
+## Micro-optimization Lost Report (Manolo Hernandez)
+The initial profiling of the Report Lost Item module showed frequent spikes in the UI
+Frame Time and CPU activity while the user typed in any of the text fields. The timeline
+revealed multiple frame overruns associated with excessive widget rebuilds triggered by
+notifyListeners() and continuous serialization to SharedPreferences on every keystroke.
+
+Additionally, generating the smart title synchronously produced jank spikes visible as
+red bars in the Performance Timeline, due to the text-processing algorithm running on
+the main isolate.
+
+## Implemented Opotimization
+### **1. Debounced draft saving (400ms)**
+- Prevents `SharedPreferences` writes on every keystroke  
+- Reduces CPU load and I/O operations  
+- Eliminates frame drops during fast typing  
+
+### **2. Stream-based description counter**
+- Only the counter text widget rebuilds  
+- Massive reduction in layout and rebuild operations  
+- Lower UI frame cost per keystroke  
+
+### **3. Isolate-based smart title generation (`compute()`)**
+- Moves string processing off the UI thread  
+- Eliminates jank spikes when generating the title  
+- Keeps the UI responsive even with long descriptions  
+
+
+
+These behaviors caused noticeable slow frames and degraded user experience during text
+input or when triggering the smart title suggestion.
+
 # New functionalities (including multithreading, local storage, caching, connectivity).
 
 # New views.

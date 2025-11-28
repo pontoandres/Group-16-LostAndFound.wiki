@@ -2,7 +2,9 @@
 
 # Value proposition.
 
-# App flutter
+# Kotlin App
+
+# Flutter App
 
 ## List of implemented features.
 

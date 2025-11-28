@@ -2,7 +2,7 @@
 
 # Value proposition.
 
-# ---------------------  App flutter
+# App flutter
 
 ## List of implemented features.
 
@@ -231,7 +231,7 @@ The timeExtentMicros parameter also demonstrates the overall improvement. In the
 
 # New Business Questions.
 
-### What are the most reported lost items during what times of day?
+### What are the most reported lost items during what times of day? (Camilo Rey) 
 
 - The purpose of this question is to identify the times of day when users report the most lost items. Analyze the `created_at` column of the `lost_items` table, grouping the reports by time of day.
 

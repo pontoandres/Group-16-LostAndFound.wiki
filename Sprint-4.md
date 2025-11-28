@@ -1,8 +1,12 @@
-# Previous functionalities fixed.
+
 
 # Value proposition.
 
-# Micro-optimizations with profiling before/after.
+# ---------------------  App flutter
+## Previous functionalities fixed.
+
+## Micro-optimizations with profiling before/after.
+## Micro-optimization in the feed (Camilo Rey
 
 # New functionalities (including multithreading, local storage, caching, connectivity).
 

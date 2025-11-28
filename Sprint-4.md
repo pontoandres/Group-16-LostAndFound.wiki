@@ -56,12 +56,11 @@ return ListView.separated(
 
 
 ## GPU/Rasterization performance observations
+The rasterization time measurement reveals multiple spikes exceeding the recommended limits for maintaining a smooth experience. This behavior indicates that the rendering engine is performing additional work to compose each list item, increasing the time required by the GPU to rasterize the scene.
 
-The rasterization timeline displays repeated peaks exceeding the threshold required for smooth rendering. These spikes indicate that the GPU is performing additional work to composite and paint each list element.
+This situation arises primarily from the unoptimized loading of remote images into the ListView, forcing the rasterizer to process each raw image during scrolling. Because the images are downloaded and decoded in real time, the rasterization becomes inconsistent, resulting in noticeable delays in the form of janks.
 
-The primary contributor to this behavior is the unoptimized loading of remote images inside a scrolling list. Because each image is fetched, decoded, and drawn during scroll operations, raster workload increases significantly, resulting in observable jank.
-
-The following fragment illustrates the source of GPU overload:
+The code snippet associated with this additional GPU workload is shown below:
 
 ```dart
 child: Image.network(
@@ -75,30 +74,53 @@ child: Image.network(
 ```
 
 
-## State update and rebuild overhead
+Analysis of the FeedViewModel module reveals that each state update triggers a complete page rebuild, since the notifyListeners() method impacts the entire widget tree associated with the ChangeNotifierProvider.
 
-The analysis of the `FeedViewModel` shows that multiple consecutive calls to `notifyListeners()` trigger full widget-tree rebuilds. Combined with synchronous JSON decoding and list replacement, this increases CPU usage and contributes to the rebuild costs detected in the profiler.
+The load() function executes cache reads, connectivity checks, Supabase requests, and data decoding operations, all on the main thread. This behavior significantly increases CPU usage during the state update phase and contributes to the costly rebuilds identified in the profiler.
 
-Relevant fragment:
+The snippet responsible for the increased CPU usage is as follows:
 
 ```dart
-isLoading = true;
-notifyListeners();   // Full rebuild
+Future<void> load() async {
+  isLoading = true;
+  error = null;
+  notifyListeners();   // Triggers a full rebuild
+  
+  final prefs = await SharedPreferences.getInstance();
+  final cached = prefs.getString('feed_cache');
+  if (cached != null) {
+    try {
+      final decoded = json.decode(cached) as List;
+      items
+        ..clear()
+        ..addAll(decoded.map((e) => FeedItem.fromJson(e)));
+      notifyListeners();   // Second immediate rebuild
+    } catch (_) {}
+  }
 
-final cached = prefs.getString('feed_cache');
-if (cached != null) {
-  final decoded = json.decode(cached) as List;
-  items
-    ..clear()
-    ..addAll(decoded.map((e) => FeedItem.fromJson(e)));
-  notifyListeners();  // Second rebuild
+  final connectivity = await Connectivity().checkConnectivity();
+  if (connectivity == ConnectivityResult.none) {
+    isLoading = false;
+    notifyListeners();     // Third rebuild
+    return;
+  }
+
+  try {
+    final res = await Supabase.instance.client
+        .from('lost_items')
+        .select(...)
+        .order('created_at', ascending: false);
+
+    items
+      ..clear()
+      ..addAll((res as List).map((e) => FeedItem.fromJson(e)));
+
+    await prefs.setString('feed_cache', ...);
+  } finally {
+    isLoading = false;
+    notifyListeners();     // Fourth rebuild
+  }
 }
-
-// Network load
-items
-  ..clear()
-  ..addAll((res as List).map((e) => FeedItem.fromJson(e)));
-notifyListeners();    // Third rebuild
 ```
 
 

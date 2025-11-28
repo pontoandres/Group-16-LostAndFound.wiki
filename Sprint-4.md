@@ -237,6 +237,15 @@ Additionally, generating the smart title synchronously produced jank spikes visi
 red bars in the Performance Timeline, due to the text-processing algorithm running on
 the main isolate.
 
+## GPU / Rasterization Observations
+
+Raster time presented inconsistent spikes during typing or when the smart-title was generated.
+- Because SharedPreferences writes are synchronous, the UI isolate stalled until the write completed.
+- notifyListeners() rebuilt the entire screen regardless of which element changed.
+
+- Frame composition had unpredictable delays, producing visible jank.
+
+- These issues created a fluctuating rendering workload that directly impacted smoothness.
 ## Implemented Opotimization
 ### **1. Debounced draft saving (400ms)**
 - Prevents `SharedPreferences` writes on every keystroke  

@@ -276,6 +276,8 @@ After the micro-optimizations were applied, the performance timeline of the Lost
 
 These behaviors caused noticeable slow frames and degraded user experience during text
 input or when triggering the smart title suggestion.
+## comparison between the two runs
+The comparison between the pre-optimization and post-optimization profiles shows a clear reduction in slow frames and overall rendering instability. In the initial capture, the LostReportScreen produced frequent jank events during typing and draft saving, with UI and Raster spikes regularly exceeding the 16ms threshold. After applying the micro-optimizations—debounced draft writes, isolate-based smart title generation, and stream-based rebuild isolation—the timeline became significantly smoother, with slow frames appearing only as isolated events instead of continuous clusters. Although the average FPS remains similar, the frame-time variance decreased substantially, confirming that the main thread is now performing less work per frame and that user interactions are noticeably more flui
 
 # New functionalities (including multithreading, local storage, caching, connectivity).
 

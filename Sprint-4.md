@@ -237,6 +237,7 @@ Additionally, generating the smart title synchronously produced jank spikes visi
 red bars in the Performance Timeline, due to the text-processing algorithm running on
 the main isolate.
 ## Snippet implementation:
+```dart
 // -----------------------------
 // 1. Debounce para auto-guardado del borrador
 // -----------------------------
@@ -298,7 +299,11 @@ Future<void> suggestSmartTitle() async {
     },
   );
 
-  titleCt
+  titleCtrl.text = result;
+  _saveDraftLocally();
+  notifyListeners();
+}
+```
 
 ## GPU / Rasterization Observations
 

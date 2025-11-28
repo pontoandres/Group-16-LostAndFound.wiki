@@ -11,11 +11,12 @@
 
 ## Initial frame performance analysis
 
-The initial evaluation of the Performance Timeline shows a recurring presence of red bars (jank) and elevated frame times in both the **UI Frame Time** and **Raster Time**. This pattern indicates delays during widget construction and scene rasterization, suggesting an overload of the main thread.
+The initial analysis of the Performance Timeline reveals a recurring presence of red boxes (jank) and bars with high times in both the UI Frame Time and Raster Time. These patterns indicate that the interface is experiencing delays in the widget construction and rasterization phases, suggesting an overload on the main thread.
 
-This behavior occurs primarily during the rendering of the main list in the *FeedPage* module. Each list item includes text, an image, and additional layout logic. The complete reconstruction of the list—together with direct network image loading—leads to an increased computational cost per frame, which is reflected in the spikes visible in the performance timeline.
+This degradation occurs during the rendering of the main list in the FeedPage module, where each item includes an image, text, and additional logic. Specifically, the complete reconstruction of the list and the direct loading of images from the network generate a significant increase in computational cost per frame, which is reflected in the spikes observed in the timeline.
 
-The following code snippet is responsible for most of the identified cost:
+The code snippet responsible for most of the identified cost is shown below:
+
 
 ```dart
 return ListView.separated(
@@ -42,10 +43,10 @@ return ListView.separated(
         title: Text(it.title),
         subtitle: Text([
           if (it.location != null && it.location!.isNotEmpty)
-            '📍 ${it.location}',
+            ' ${it.location}',
           if (it.category != null && it.category!.isNotEmpty)
-            '🏷️ ${it.category}',
-          '🕒 ${it.createdAt.toLocal()}',
+            ' ${it.category}',
+          ' ${it.createdAt.toLocal()}',
         ].where((e) => e.isNotEmpty).join(' · ')),
       ),
     );
@@ -53,7 +54,6 @@ return ListView.separated(
 );
 ```
 
----
 
 ## GPU/Rasterization performance observations
 
@@ -74,7 +74,6 @@ child: Image.network(
 ),
 ```
 
----
 
 ## State update and rebuild overhead
 

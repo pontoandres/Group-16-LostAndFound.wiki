@@ -1,6 +1,6 @@
 
 
-# Value proposition.
+# Value proposition
 
 # Kotlin App
 

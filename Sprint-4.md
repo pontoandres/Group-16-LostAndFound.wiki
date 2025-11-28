@@ -231,5 +231,9 @@ The timeExtentMicros parameter also demonstrates the overall improvement. In the
 
 # New Business Questions.
 
+### What are the most reported lost items during what times of day?
+
+- The purpose of this question is to identify the times of day when users report the most lost items. Analyze the `created_at` column of the `lost_items` table, grouping the reports by time of day.
+
 
 

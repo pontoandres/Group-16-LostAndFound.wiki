@@ -287,8 +287,18 @@ as $$
   order by hour_of_day;
 $$;
 
--- Permisos
 grant execute on function get_reports_by_hour() to anon, authenticated;
 ```
+
+The `get_reports_by_hour()` function analyzes the `created_at` column of the `lost_items` table, which records the exact date and time a user generates a report within the application.
+
+The function uses `extract(hour from created_at)` to obtain the time of day (values ​​between 0 and 23) for each record, groups all reports according to that time frame, and calculates the total number of reports generated in each frame. This way, the system builds a complete distribution of activity by hour, allowing the identification of patterns such as usage peaks, critical times, or times of day when more items tend to be lost.
+
+The result is returned as a table containing two columns:
+
+`hour_of_day`: the time of day (0–23) when items were reported.
+
+`total_reports`: the total number of reports created during that hour.
+Finally, execution permissions are granted to the anon and authenticated roles, allowing both authenticated users and client applications to query this information from the mobile interface.
 
 

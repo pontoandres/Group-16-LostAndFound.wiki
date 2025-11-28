@@ -236,6 +236,69 @@ notifyListeners() and continuous serialization to SharedPreferences on every key
 Additionally, generating the smart title synchronously produced jank spikes visible as
 red bars in the Performance Timeline, due to the text-processing algorithm running on
 the main isolate.
+## Snippet implementation:
+// -----------------------------
+// 1. Debounce para auto-guardado del borrador
+// -----------------------------
+Timer? _draftTimer;
+
+void _onFieldChanged() {
+  _draftTimer?.cancel();
+  _draftTimer = Timer(const Duration(milliseconds: 300), () {
+    _saveDraftLocally();   // evita escribir a disco en cada tecla
+  });
+}
+
+void _attachListeners() {
+  for (final c in [titleCtrl, descriptionCtrl, locationCtrl, categoryCtrl]) {
+    c.addListener(_onFieldChanged);
+  }
+}
+
+// -----------------------------
+// 2. StreamController para aislar el rebuild del contador
+// -----------------------------
+final _descRemainingCtrl = StreamController<int>.broadcast();
+Stream<int> get descRemainingStream => _descRemainingCtrl.stream;
+
+void _onDescriptionChanged() {
+  final remaining = 300 - descriptionCtrl.text.length;
+  _descRemainingCtrl.add(remaining);  // solo se reconstruye ese widget
+}
+
+// -----------------------------
+// 3. Smart title usando isolate (compute)
+// -----------------------------
+static String _smartTitleIsolate(Map<String, String> data) {
+  final desc = data['description'] ?? '';
+  final loc = data['location'] ?? '';
+
+  final words = desc
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^a-z0-9áéíóúñ\s]'), ' ')
+      .split(RegExp(r'\s+'))
+      .where((w) => w.length >= 4)
+      .toList()
+    ..sort((a, b) => b.length.compareTo(a.length));
+
+  final base = words.take(3).join(' ').trim();
+  return base.isEmpty 
+      ? 'Lost item'
+      : loc.isEmpty 
+          ? base[0].toUpperCase() + base.substring(1)
+          : '${base[0].toUpperCase()}${base.substring(1)} at $loc';
+}
+
+Future<void> suggestSmartTitle() async {
+  final result = await compute(
+    _smartTitleIsolate,
+    {
+      'description': descriptionCtrl.text,
+      'location': locationCtrl.text,
+    },
+  );
+
+  titleCt
 
 ## GPU / Rasterization Observations
 

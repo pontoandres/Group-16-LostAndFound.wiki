@@ -265,6 +265,24 @@ input or when triggering the smart title suggestion.
 ### What are the most reported lost items during what times of day? (Camilo Rey) 
 
 - The purpose of this question is to identify the times of day when users report the most lost items. Analyze the `created_at` column of the `lost_items` table, grouping the reports by time of day.
+''' create or replace function get_reports_by_hour()
+returns table (
+  hour_of_day int,
+  total_reports bigint
+)
+language sql
+as $$
+  select 
+    extract(hour from created_at)::int as hour_of_day,
+    count(*)::bigint as total_reports
+  from public.lost_items
+  where created_at is not null
+  group by extract(hour from created_at)
+  order by hour_of_day;
+$$;
 
+-- Permisos
+grant execute on function get_reports_by_hour() to anon, authenticated;
+'''
 
 

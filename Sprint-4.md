@@ -146,6 +146,54 @@ Complete widget tree reconstructions, as notifyListeners() regenerated the entir
 
 These behaviors increased composition and rasterization times, generating the slow frames reported in the profiler.
 
+Optimización implementada
+
+El incremento en el rendimiento se obtiene a partir de dos intervenciones directas en el módulo.
+
+1. Sustitución de Image.network por CachedNetworkImage
+
+Esta modificación permite:
+
+Evitar descargas repetidas de imágenes.
+
+Reutilizar versiones ya decodificadas desde memoria o disco.
+
+Reducir el trabajo de rasterización durante el desplazamiento.
+
+Mantener la carga de imágenes fuera del hot path de renderizado.
+
+El siguiente fragmento corresponde a la implementación optimizada:
+
+leading: it.imageUrl != null
+    ? ClipRRect(
+        borderRadius: BorderRadius.circular(6),
+        child: CachedNetworkImage(
+          imageUrl: it.imageUrl!,
+          width: 56,
+          height: 56,
+          fit: BoxFit.cover,
+          placeholder: (_, __) => const SizedBox(
+            width: 24,
+            height: 24,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+          errorWidget: (_, __, ___) => const Icon(Icons.broken_image),
+        ),
+      )
+    : const Icon(Icons.search),
+
+2. Uso de context.select() para limitar reconstrucciones
+
+Se reemplazó la lectura global del ViewModel por selectores específicos, con el fin de evitar reconstrucciones completas del árbol de widgets ante cambios no relacionados.
+
+Los selectores utilizados fueron:
+
+final items = context.select<FeedViewModel, List<FeedItem>>((vm) => vm.items);
+final isLoading = context.select<FeedViewModel, bool>((vm) => vm.isLoading);
+final error = context.select<FeedViewModel, String?>((vm) => vm.error);
+
+
+Esto garantiza que cada widget solo se reconstruya cuando cambia exactamente el valor que observa, reduciendo así el trabajo en el hilo principal y mejorando la estabilidad del renderizado.
 
 # New functionalities (including multithreading, local storage, caching, connectivity).
 

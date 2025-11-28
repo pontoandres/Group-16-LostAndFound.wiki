@@ -15,7 +15,8 @@ This degradation occurs during the rendering of the main list in the FeedPage mo
 
 The code snippet responsible for most of the identified cost is shown below:
 
-`return ListView.separated(
+```dart
+return ListView.separated(
   padding: const EdgeInsets.all(12),
   itemCount: vm.items.length,
   separatorBuilder: (_, __) => const SizedBox(height: 10),
@@ -27,27 +28,28 @@ The code snippet responsible for most of the identified cost is shown below:
             ? ClipRRect(
                 borderRadius: BorderRadius.circular(6),
                 child: Image.network(
-                  it.imageUrl!,      // Carga directa de imagen en cada frame
+                  it.imageUrl!,          // Direct network image load per frame
                   width: 56,
                   height: 56,
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => const Icon(Icons.broken_image),
+                  errorBuilder: (_, __, ___) =>
+                      const Icon(Icons.broken_image),
                 ),
               )
             : const Icon(Icons.search),
         title: Text(it.title),
         subtitle: Text([
-          if (it.location != null && it.location!.isNotEmpty) ' ${it.location}',
-          if (it.category != null && it.category!.isNotEmpty) ' ${it.category}',
+          if (it.location != null && it.location!.isNotEmpty)
+            ' ${it.location}',
+          if (it.category != null && it.category!.isNotEmpty)
+            ' ${it.category}',
           ' ${it.createdAt.toLocal()}',
         ].where((e) => e.isNotEmpty).join(' · ')),
       ),
     );
   },
 );
-
-`
-# New functionalities (including multithreading, local storage, caching, connectivity).
+```# New functionalities (including multithreading, local storage, caching, connectivity).
 
 # New views.
 

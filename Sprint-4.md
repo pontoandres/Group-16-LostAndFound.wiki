@@ -15,7 +15,7 @@ This degradation occurs during the rendering of the main list in the FeedPage mo
 
 The code snippet responsible for most of the identified cost is shown below:
 
-return ListView.separated(
+`return ListView.separated(
   padding: const EdgeInsets.all(12),
   itemCount: vm.items.length,
   separatorBuilder: (_, __) => const SizedBox(height: 10),
@@ -46,7 +46,7 @@ return ListView.separated(
   },
 );
 
-
+`
 # New functionalities (including multithreading, local storage, caching, connectivity).
 
 # New views.

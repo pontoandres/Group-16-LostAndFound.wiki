@@ -128,7 +128,24 @@ Future<void> load() async {
 }
 ```
 
-<img width="1365" height="226" alt="image" src="https://github.com/user-attachments/assets/6b291cdf-5965-404b-8327-2055ecf063b0" />
+
+Performance Impact Analysis
+![Imagen de WhatsApp 2025-11-28 a las 04 37 42_ed07079b](https://github.com/user-attachments/assets/5e1baab5-6ebb-4b27-a618-c45c6c13974a)
+
+Comparing the metrics captured before and after micro-optimization reveals a significant reduction in jank and UI Frame and Raster Frame times. The previous log showed multiple spikes exceeding the 13 ms threshold and consistent red bars, indicating that the interface was overloaded during list reconstruction and remote image processing.
+
+After applying the optimization, the graph shows a stable pattern with considerably lower values, no critical spikes, and the elimination of slow frames. This corresponds to a decrease in the work performed on the main thread during scrolling and widget construction.
+
+Technical Cause of the Initial Problem
+
+The performance degradation was associated with two main factors:
+
+Direct loading of images from the network using Image.network, which forced the rasterizer to decode images in real time for each visible element.
+
+Complete widget tree reconstructions, as notifyListeners() regenerated the entire FeedBody without discriminating between changes.
+
+These behaviors increased composition and rasterization times, generating the slow frames reported in the profiler.
+
 
 # New functionalities (including multithreading, local storage, caching, connectivity).
 

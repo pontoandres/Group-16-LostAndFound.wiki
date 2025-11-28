@@ -252,6 +252,12 @@ the main isolate.
 - Keeps the UI responsive even with long descriptions  
 
 
+## Stats Before optimization
+<img width="2048" height="285" alt="image" src="https://github.com/user-attachments/assets/1ac621a5-a175-4d9e-9f3e-75e7bb3e6f82" />
+
+
+The initial performance capture of the LostReport module reveals multiple slow frames (red bars), especially during fast text input and when triggering synchronous operations such as draft saving and smart-title generation. The presence of jank indicates that the main thread is being overloaded by frequent widget rebuilds, synchronous disk I/O, and blocking computation executed on the UI isolate. The average frame rate of 48 FPS confirms that interaction within the form is not fully smooth before applying micro-optimizations.
+
 
 These behaviors caused noticeable slow frames and degraded user experience during text
 input or when triggering the smart title suggestion.

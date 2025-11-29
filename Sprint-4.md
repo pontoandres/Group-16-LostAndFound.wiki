@@ -17,6 +17,47 @@ Overall, the application offers a structured reporting and recovery process, sup
 # Kotlin App
 
 ## Micro-optimizations
+### Home Screen Micro-optimization (Ponto Andrés Moreno)
+
+This micro-optimization focuses on improving CPU usage and main-thread stability in the Home screen, specifically during the data-loading sequence for the feed of lost items. The original implementation performed all operations (network fetch, profile fetch, and item–profile merging) on the same coroutine context, causing noticeable CPU spikes and increased thread activity during navigation.
+
+The optimized version introduces explicit dispatcher separation using `Dispatchers.IO`, `Dispatchers.Default`, and `Dispatchers.Main`.  
+This allows:
+- Network operations to be isolated on IO threads  
+- CPU-heavy merging logic to be executed on a background thread  
+- The main thread to remain free for UI updates  
+
+This significantly reduces CPU jitter and thread spikes, as observed in the before/after Live Telemetry captures.
+
+**Before optimization:**  
+[insert telemetry screenshot BEFORE here]
+
+**After optimization:**  
+[insert telemetry screenshot AFTER here]
+
+```kotlin
+val lostItems = withContext(Dispatchers.IO) {
+    SupabaseProvider.client.postgrest["lost_items"].select().decodeList<LostItem>()
+}
+
+val profiles = withContext(Dispatchers.IO) {
+    SupabaseProvider.client.postgrest["profiles"].select().decodeList<Profile>()
+}
+
+val mergedItems = withContext(Dispatchers.Default) {
+    lostItems.map { item ->
+        val user = profiles.find { it.id == item.userId }
+        item.copy(legacyPostedBy = user?.name ?: "Unknown")
+    }
+}
+
+withContext(Dispatchers.Main) {
+    adapter.submitList(mergedItems)
+}
+```
+This reorganization lowers main-thread pressure during navigation and results in smoother transitions between Home, Notifications, History, and Favorites.
+
+
 
 ### Item Detail Micro-optimization (Esteban Orjuela)
 

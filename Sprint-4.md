@@ -957,6 +957,22 @@ The new “Recently Viewed Items” screen introduces a fully offline-capable fe
 
 The new Recently Viewed Items screen provides users with a dedicated space to quickly revisit the posts they have interacted with the most. Inspired by the “recent activity” pattern seen in modern apps, this view displays a clean, chronologically ordered list of items the user has opened, even if those items no longer appear in the main feed. The screen reads its data directly from the local cache—ensuring instant loading—and automatically refreshes itself using updated information retrieved from Supabase whenever connectivity becomes available. Each item includes its image, title, category, location, and timestamp, and tapping on an entry navigates the user back to the detailed post. This view enhances usability by allowing users to recover previously accessed information without manually searching again, making it a valuable addition to the navigation flow and overall user experience.
 
+# New Functionalities: Concurrency and Eventual Connectivity (Laura Valentina Cerón)
+
+The new “My Reports” functionality introduces a concurrency-enhanced and fully resilient data-loading pipeline designed to operate reliably under both online and offline conditions. The feature begins by leveraging asynchronous operations to fetch the user’s list of reported items without blocking the main thread, ensuring smooth UI performance at all times. Additionally, heavy JSON parsing tasks are offloaded to a background isolate using the compute() function. This multithreading approach prevents expensive decoding work from executing on the UI thread, contributing to reduced jank and improved frame stability.
+
+To guarantee robustness in unstable network environments, the functionality incorporates an eventual connectivity strategy. When connectivity is unavailable, the screen remains operational by displaying previously available data and informing the user about offline mode. Once network access becomes available again, the module automatically synchronizes with Supabase, transparently updating the list of reports without interrupting the user’s workflow.
+
+This combination of asynchronous task management, background parallelism, and automatic online recovery satisfies the sprint requirements for multithreading/concurrency and eventual connectivity, delivering a responsive and resilient user experience.
+
+# New View: My Reports Screen (Laura Valentina Cerón)
+
+The new My Reports screen provides users with a centralized place to review all the items they have reported in the GoatFound application. The view presents a clean, chronologically ordered list containing each report’s title, timestamp, and image. Users can tap any entry to navigate back to the corresponding Match Detail view.
+
+From a technical perspective, this view is powered by the concurrency and connectivity mechanisms implemented in its ViewModel. Asynchronous operations ensure that loading the user’s content does not freeze the interface, while isolate-based JSON decoding prevents heavy parsing from affecting rendering performance. Meanwhile, the eventual connectivity pipeline allows the screen to operate even when offline and seamlessly refresh itself once the device reconnects.
+
+This results in a smooth, stable, and user-friendly experience that remains fully functional regardless of network conditions, making the My Reports view a valuable addition to GoatFound’s navigation flow and fulfilling the sprint requirements for concurrency and connectivity.
+
 # New Business Questions.
 
 ### What are the most reported lost items during what times of day? (Camilo Rey) 

@@ -324,7 +324,7 @@ From a technical perspective, this view is powered by **Kotlin Flow** (multithre
 
 ### Technical Implementation
 
-### 1. Reactive Data Flow with Kotlin Flow
+#### 1. Reactive Data Flow with Kotlin Flow
 
 **Shows that the screen loads data using reactive streams and does not block the UI thread:**
 
@@ -350,7 +350,7 @@ val userItems: StateFlow<List<LostItem>> = flow {
 
 The ViewModel uses **Kotlin Flow** to observe user items reactively. When the local Room database changes, the UI automatically updates without manual refresh. The `stateIn` operator converts the Flow to a `StateFlow`, which provides efficient state management and prevents unnecessary recompositions.
 
-### 2. Eventual Connectivity Pattern
+#### 2. Eventual Connectivity Pattern
 
 **Demonstrates the app's ability to continue functioning without network access and inform the user:**
 
@@ -388,7 +388,7 @@ lifecycleScope.launch {
 
 The screen monitors connectivity state using `ConnectivityMonitor` and displays a user-friendly notification when offline. The offline-first approach ensures that cached data from Room database is immediately available, providing a seamless experience regardless of network conditions.
 
-### 3. Automatic Refresh on Connection Restore
+#### 3. Automatic Refresh on Connection Restore
 
 **Shows automatic synchronization when connectivity is restored:**
 
@@ -412,7 +412,9 @@ init {
 
 When the device reconnects to the network, the ViewModel automatically attempts to refresh data from Supabase, ensuring users always have the most up-to-date information without manual intervention.
 
-This results in a smooth, stable, and user-friendly experience that remains fully functional regardless of network conditions, making the My Reports view a valuable addition to the Lost and Found application's navigation flow and fulfilling the sprint requirements for concurrency (Kotlin Flow), connectivity (eventual connectivity pattern), and user experience (offline-first approach).
+This results in a smooth, stable, and user-friendly experience that remains fully functional regardless of network conditions, making the My Reports view a valuable addition to the Lost and Found application's navigation flow and fulfilling the sprint requirements for concurrency (Kotlin Flow), connectivity (eventual connectivity pattern), and user experience (offline-first approach). The view of this feature can be see below:
+
+![Screenshot_20251129-010101_LostAndFound](https://github.com/user-attachments/assets/7b238d72-2e7f-4490-9b91-353c0cea18f3)
 
 ### List of Implemented Features (Ponto – Andrés Moreno)
 
@@ -504,9 +506,7 @@ order by favorites_count desc;
 
 <img width="1219" height="820" alt="Screenshot 2025-11-29 002502" src="https://github.com/user-attachments/assets/db4e9eb8-537f-409c-a4cb-29391ecf7e87" />
 
-
 ## BQ
-
 
 ### Top Favorited Categories (Last 30 Days) (Ponto – Andrés Moreno)
 
@@ -567,8 +567,6 @@ If the device is offline but a valid cached profile exists, the app:
 - Schedules sync when connectivity returns
 
 This completes the sprint requirement for caching + eventual connectivity.
-
-
 
 # Flutter App
 

@@ -1046,7 +1046,7 @@ This business question focuses on identifying the weekdays in which a particular
 My Weekly Loss Pattern Screen
 
 A dedicated screen that displays, for the currently authenticated user, how many lost-item reports have been created on each weekday. The view presents a list of days from Monday to Sunday, each accompanied by a count of reports and a visual bar indicating its relative frequency. This allows the user to quickly see which days of the week are most “critical” in terms of personal item loss.
-<img width="654" height="1504" alt="image" src="https://github.com/user-attachments/assets/9ceb8286-12b8-4d42-9c6c-c0ea90c285e4" />
+<img width="300" height="665" alt="image" src="https://github.com/user-attachments/assets/9ceb8286-12b8-4d42-9c6c-c0ea90c285e4" />
 
 
 ### Value and Purpose

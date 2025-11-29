@@ -952,10 +952,13 @@ Overall, the optimization aligns the Match Detail page with Flutter’s best per
 
 The new “Recently Viewed Items” screen introduces a fully offline-capable feature built around a local-storage–first architecture combined with an eventual-connectivity strategy. Every time a user opens an item, a lightweight record is immediately written to local storage using SharedPreferences, allowing the app to persist a history of recently viewed posts without requiring network access. When the screen is opened, this locally stored list is displayed instantly, guaranteeing fast loading times even in offline scenarios. In parallel, the feature leverages an eventual connectivity mechanism: after showing the cached list, the app asynchronously checks for network availability and, if connected, retrieves the latest versions of those items from Supabase. Once fresh data is fetched, the cache is automatically updated in the background, ensuring the user always receives the most up-to-date information without experiencing delays or interruptions. This approach provides a smooth, resilient user experience that remains functional both online and offline, fully addressing the sprint requirements for local storage and eventual connectivity.
 
+
 # New views.
 ## Recently Viewed Items Screen (Manolo Hernandez)
 
 The new Recently Viewed Items screen provides users with a dedicated space to quickly revisit the posts they have interacted with the most. Inspired by the “recent activity” pattern seen in modern apps, this view displays a clean, chronologically ordered list of items the user has opened, even if those items no longer appear in the main feed. The screen reads its data directly from the local cache—ensuring instant loading—and automatically refreshes itself using updated information retrieved from Supabase whenever connectivity becomes available. Each item includes its image, title, category, location, and timestamp, and tapping on an entry navigates the user back to the detailed post. This view enhances usability by allowing users to recover previously accessed information without manually searching again, making it a valuable addition to the navigation flow and overall user experience.
+<img width="375" height="445" alt="Captura de pantalla 2025-11-28 a la(s) 10 22 52 p m" src="https://github.com/user-attachments/assets/85f475d1-b116-4d1e-ae58-2ab32b041287" />
+
 
 ## New Functionalities: Concurrency and Eventual Connectivity (Laura Valentina Cerón)
 

@@ -916,8 +916,8 @@ If the device is offline but a valid cached profile exists, the app:
 
 This completes the sprint requirement for caching + eventual connectivity.
 
-<h1><strong>BQ3 – How can the system provide a reliable notifications experience across offline sessions? (Juan Andres Reyes)</strong></h1>
-<h2><strong>Business Need</strong></h2>
+### BQ3 – How can the system provide a reliable notifications experience across offline sessions? (Juan Andres Reyes)
+#### Business Need ####
 <p>Users need a consistent way to receive and review account-related notifications (claims, security alerts, system messages, etc.) even when offline.<br>
 The challenge is ensuring that:</p>
 <ul>

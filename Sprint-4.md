@@ -13,7 +13,14 @@ The application collects information such as metadata on lost items, timestamps,
 From a revenue perspective, the project adopts a dual model defined in Sprint 1. The first line considers institutional support as part of student services, while the second proposes non-intrusive advertising from campus-related businesses. Both models are consistent with the application's usage context and do not disrupt the reporting workflow for users. Continuous data collection allows for the potential refinement of both models using usage metrics derived from the implemented Business Questions.
 
 Overall, the application offers a structured reporting and recovery process, supported by verification, analysis, and cross-platform availability. Its value lies in providing a predictable workflow for lost item interactions, improving access to information, and generating campus-level insights from data collected during normal operations.
+
 # Kotlin App
+
+## Microoptimizations.
+
+
+## List of implemented features.
+## BQ.
 
 # Flutter App
 

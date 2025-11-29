@@ -1100,40 +1100,39 @@ features:
     - Persistence using SharedPreferences
     - Open detail screen when tapping on an item
 
--caching
-      Allows access to favorite items even without an internet connection.
-    implementation: 
+- caching: Allows access to favorite items even without an internet connection.
+
+   
 
 ```
-      final cached = prefs.getString('feed_cache');
-      if (cached != null) {
-        final decoded = json.decode(cached) as List;
-        final fromCache = decoded.map((e) => FeedItem.fromJson(e)).toList();
-        likedItems = fromCache.where((item) => likedIds.contains(item.id)).toList();
-     }
+ final cached = prefs.getString('feed_cache');
+   if (cached != null) {
+      final decoded = json.decode(cached) as List;
+      final fromCache = decoded.map((e) => FeedItem.fromJson(e)).toList();
+      likedItems = fromCache.where((item) => likedIds.contains(item.id)).toList();
+ }
 ```
 
--eventual_connectivity:
+- eventual_connectivity:
    
       Ensures the screen works even when there's no internet.
       If feed data is not available, it uses the cached data instead.
     
 ```
-      if (allItems.isNotEmpty) {
-        likedItems = allItems.where((item) => likedIds.contains(item.id)).toList();
-      } else {
-        // Offline mode
-        final cached = prefs.getString('feed_cache');
-        ...
-      }
+  if (allItems.isNotEmpty) {
+     likedItems = allItems.where((item) => likedIds.contains(item.id)).toList();
+     } else {
+       // Offline mode
+      final cached = prefs.getString('feed_cache');
+      ...
+ }
 ```
 - navigation
    
 Opens the detail screen for the lost item that was marked as "Like".
-    implementation: 
 
 ```
-      Navigator.pushNamed(context, '/match_detail', arguments: item);
+Navigator.pushNamed(context, '/match_detail', arguments: item);
 ```
 
 

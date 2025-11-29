@@ -408,6 +408,69 @@ order by favorites_count desc;
 
 ## BQ
 
+
+### Top Favorited Categories (Last 30 Days) (Ponto – Andrés Moreno)
+
+#### Business Need
+Analyze which types of items students mark as favorites more frequently — useful for understanding demand patterns and optimizing the recovery process.
+
+#### Technical Implementation
+
+- **SQL view:** `v_top_favorited_categories_30d`
+- **Background worker** for automatic refresh
+- **Fallback mechanism** on connectivity loss
+- **Data visualization** shown in Supabase Studio using auto-generated charts
+
+#### Worker Enqueue:
+```kotlin
+enqueueBqRefreshTopFavoritedCategories(applicationContext)
+```
+This is triggered:
+
+- On app launch
+- On connectivity regained
+- During `HomeActivity` initialization
+
+---
+
+# Session, Caching, and Logout Fixes (Ponto – Andrés Moreno)
+
+Sprint 3 includes a full repair of Supabase session handling on Android.
+
+#### Session Persistence
+The system now restores the authenticated session automatically on app startup using the persisted Supabase session token.
+
+#### Logout Cleanup
+Logout previously left stale state in local storage.  
+This was corrected by adding:
+```kotlin
+SupabaseProvider.client.auth.signOut()
+```
+and manually clearing cached profile information.
+
+#### Caching the last logged-in user
+```kotlin
+prefs.edit().putString("last_email", email).apply()
+```
+
+Used for:
+
+- Pre-filling login fields
+- Offline login fallback
+- Faster authentication UX
+
+#### Offline Login Behavior
+
+If the device is offline but a valid cached profile exists, the app:
+
+- Allows offline entry
+- Loads cached feed and favorites
+- Schedules sync when connectivity returns
+
+This completes the sprint requirement for caching + eventual connectivity.
+
+
+
 # Flutter App
 
 ## List of implemented features.

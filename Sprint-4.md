@@ -671,7 +671,7 @@ In the optimized version, the use of CachedNetworkImage completely eliminates th
 
 The timeExtentMicros parameter also demonstrates the overall improvement. In the unoptimized profile, 5,917,873 microseconds of activity are recorded, while in the improved profile, this figure drops to 4,122,441 microseconds. The difference confirms that the total execution time associated with intensive operations was reduced after the intervention, decreasing both overall latency and the overhead of the main isolate. Furthermore, the stackDepth value remained constant, indicating that the reduction in workload did not result from shallow execution but rather from an objective decrease in the number of operations evaluated.
 
-### New View Implemented
+## New View Implemented
 
 **liked_items_screen** (Camilo Rey)
 

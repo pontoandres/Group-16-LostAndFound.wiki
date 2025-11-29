@@ -508,7 +508,19 @@ order by favorites_count desc;
 
 ## BQ
 
-### Top Favorited Categories (Last 30 Days) (Ponto – Andrés Moreno)
+### BQ1 – How can users view and manage their own reported lost items? (Esteban Orjuela)
+
+The "My Reports" screen was implemented in Kotlin (MyReportsActivity), allowing users to view all lost items they have reported, filtered by their user ID. This screen provides a personalized view of their submissions with offline support and automatic synchronization.
+
+The screen was implemented using MVVM architecture with MyReportsViewModel using Kotlin Flow (multithreading strategy #3) for reactive UI updates. The ViewModel uses StateFlow to automatically update the UI when local database changes occur, and integrates with ConnectivityMonitor for eventual connectivity pattern, automatically refreshing data when connection is restored.
+
+In the repository layer, the LostItemsRepository interface was extended with observeUserItems(userId) method returning Flow<List<LostItem>> and refreshUserItems(userId) method to sync user's items from Supabase. The implementation filters by user_id using Supabase PostgREST .eq("user_id", userId) filter and uses an offline-first approach where data is fetched from Room database first, then synced from remote when online.
+
+The local storage layer was extended by adding observeByUserId(userId) and getByUserId(userId) methods to LostItemDao, using the existing Room database (lost_items_cache table) for local caching with TTL (Time-To-Live) mechanism for data freshness.
+
+Finally, "My Reports" menu item was added to the drawer navigation menu (drawer_menu.xml), and navigation handler was integrated in BaseActivity to route to MyReportsActivity. The activity was registered in AndroidManifest.xml. The feature implements eventual connectivity with offline-first pattern, showing cached data immediately and automatically syncing when online, while displaying user-friendly offline notifications.
+
+### BQ2- Top Favorited Categories (Last 30 Days) (Ponto – Andrés Moreno)
 
 #### Business Need
 Analyze which types of items students mark as favorites more frequently — useful for understanding demand patterns and optimizing the recovery process.
@@ -1746,6 +1758,7 @@ counters[weekday] = (counters[weekday] ?? 0) + 1;
 
 * Visualization: The view displays each weekday with its corresponding number of reports, along with a LinearProgressIndicator that visually compares the relative frequency of losses across the week.
 
-
-## Pipeline diagram
+# Pipeline diagram
 <img width="768" height="512" alt="PIPELINE2" src="https://github.com/user-attachments/assets/53405f6d-3d63-4b32-af81-c6ca0746b575" />
+
+# Ethics video

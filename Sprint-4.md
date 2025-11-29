@@ -442,7 +442,7 @@ This reorganization lowers main-thread pressure during navigation and results in
 
 ### List of Implemented Features (Esteban Orjuela)
 
-### 1. My Reports view and feature (Concurrency + Eventual connectivity)
+### 1. My Reports view and feature (Multi-threading + Eventual connectivity)
 
 The new **My Reports** screen provides users with a centralized place to review all the items they have reported in the Lost and Found application. The view presents a clean, grid-based layout (2 columns) containing each report's title, image, and metadata. Users can tap any entry to navigate to the corresponding Item Detail view, where they can manage their reports, view details, and mark items as favorites.
 
@@ -538,7 +538,7 @@ init {
 
 When the device reconnects to the network, the ViewModel automatically attempts to refresh data from Supabase, ensuring users always have the most up-to-date information without manual intervention.
 
-This results in a smooth, stable, and user-friendly experience that remains fully functional regardless of network conditions, making the My Reports view a valuable addition to the Lost and Found application's navigation flow and fulfilling the sprint requirements for concurrency (Kotlin Flow), connectivity (eventual connectivity pattern), and user experience (offline-first approach). The view of this feature can be see below:
+This results in a smooth, stable, and user-friendly experience that remains fully functional regardless of network conditions, making the My Reports view a valuable addition to the Lost and Found application's navigation flow and fulfilling the sprint requirements for concurrency (Kotlin Flow), connectivity (eventual connectivity pattern), and user experience (offline-first approach). The new view implemented for this feature can be see below after accessing it through the side menu of the app:
 
 <img width="415" height="827" alt="image" src="https://github.com/user-attachments/assets/80497fc1-d831-4de9-bcfe-ee39f3c39154" />
 
@@ -646,7 +646,7 @@ The local storage layer was extended by adding observeByUserId(userId) and getBy
 
 Finally, "My Reports" menu item was added to the drawer navigation menu (drawer_menu.xml), and navigation handler was integrated in BaseActivity to route to MyReportsActivity. The activity was registered in AndroidManifest.xml. The feature implements eventual connectivity with offline-first pattern, showing cached data immediately and automatically syncing when online, while displaying user-friendly offline notifications.
 
-### BQ2- Top Favorited Categories (Last 30 Days) (Ponto – Andrés Moreno)
+### BQ2 – Top Favorited Categories (Last 30 Days) (Ponto – Andrés Moreno)
 
 #### Business Need
 Analyze which types of items students mark as favorites more frequently — useful for understanding demand patterns and optimizing the recovery process.

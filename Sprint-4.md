@@ -632,7 +632,7 @@ order by favorites_count desc;
 
 <img width="1219" height="820" alt="Screenshot 2025-11-29 002502" src="https://github.com/user-attachments/assets/db4e9eb8-537f-409c-a4cb-29391ecf7e87" />
 
-### List of Implemented Features (Reyes, Juan Andres)
+### List of Implemented Features (Juan Andres Reyes)
 
 <hr>
 <h2><strong>1. Recently Viewed Feature (Cache + Expiry + UI)</strong></h2>

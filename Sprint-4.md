@@ -361,18 +361,18 @@ Cleans up timers and real-time channels on widget destruction to prevent memory 
 
  ```dart
    final data = await supabase.rpc('get_reports_by_hour');
-    ```
+ ```
 
 **Offline fallback using SharedPreferences (local storage)**
    
  This feature enables the page to show analytics even without internet.
       
-        ```dart
+      ```dart
         final cached = prefs.getString(_cacheKey);
         if (cached != null) {
           return List<Map<String, dynamic>>.from(json.decode(cached));
         }
-        ```
+      ```
 
 **Cache update after successful RPC call**
 

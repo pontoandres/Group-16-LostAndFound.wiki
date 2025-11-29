@@ -273,15 +273,79 @@ The performance improvements demonstrate a clear reduction in the memory allocat
 
 ## Home Screen Micro-optimization (Ponto Andrés Moreno)
 
-This micro-optimization focuses on improving CPU usage and main-thread stability in the Home screen, specifically during the data-loading sequence for the feed of lost items. The original implementation performed all operations (network fetch, profile fetch, and item–profile merging) on the same coroutine context, causing noticeable CPU spikes and increased thread activity during navigation.
+This micro-optimization targets the mapping step in the Home screen, where each lost item is enriched with the corresponding user profile (`legacyPostedBy`).  
 
-The optimized version introduces explicit dispatcher separation using `Dispatchers.IO`, `Dispatchers.Default`, and `Dispatchers.Main`.  
-This allows:
-- Network operations to be isolated on IO threads  
-- CPU-heavy merging logic to be executed on a background thread  
-- The main thread to remain free for UI updates  
+Originally, for every `LostItem` we performed a linear search over the entire list of `Profile` objects using `profiles.find { it.id == item.userId }`.  
+If we denote:
 
-This significantly reduces CPU jitter and thread spikes, as observed in the before/after Live Telemetry captures.
+- `L` = number of lost items  
+- `P` = number of profiles  
+
+then the original algorithm is **O(L × P)**, because each item performs an O(P) scan over the profiles list.
+
+The optimized version builds a hash map **once** (`profilesById`) in **O(P)** and then does constant-time lookups for each item in **O(1)**.  
+The total complexity becomes **O(P + L)**, which is a strict improvement over O(L × P) when the lists grow.
+
+In both versions we also keep the dispatcher separation (`IO` → `Default` → `Main`) to avoid doing network or CPU work on the main thread.
+
+---
+
+### Before optimization — O(L × P) with linear search per item
+
+```kotlin
+// ===== TECHNIQUE #2: Enhanced Coroutines with explicit Dispatchers =====
+private fun loadLostItems() {
+    lifecycleScope.launch {
+        try {
+            // Switch to IO dispatcher for network operations (Supabase calls)
+            val lostItems = withContext(Dispatchers.IO) {
+                SupabaseProvider.client.postgrest["lost_items"].select().decodeList<LostItem>()
+            }
+            val profiles = withContext(Dispatchers.IO) {
+                SupabaseProvider.client.postgrest["profiles"].select().decodeList<Profile>()
+            }
+
+            // Process data on Default dispatcher (CPU work for mapping)
+            val mergedItems = withContext(Dispatchers.Default) {
+                lostItems.map { item ->
+                    // O(P) linear search for each LostItem
+                    val user = profiles.find { it.id == item.userId }
+                    item.copy(legacyPostedBy = user?.name ?: "Unknown")
+                }
+            }
+
+            // Back on Main dispatcher for UI updates
+            adapter.submitList(mergedItems)
+        } catch (e: Exception) {
+            val cached = com.example.lostandfound.data.ItemCache.loadAll(this@HomeActivity)
+            if (cached.isNotEmpty()) {
+                adapter.submitList(cached)
+                Toast.makeText(
+                    applicationContext,
+                    "Loaded cached items (offline mode)",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                Toast.makeText(
+                    applicationContext,
+                    "No cached items available",
+                    Toast.LENGTH_SHORT
+                ).show()
+                android.util.Log.e("HomeActivity", "Error loading lost items", e)
+                Toast.makeText(
+                    this@HomeActivity,
+                    "Error loading items: ${e.message}",
+                    Toast.LENGTH_SHORT
+                ).show()
+                e.printStackTrace()
+            }
+        }
+    }
+}
+```
+In this version, the mapping step has quadratic behavior in the worst case (L items × P profiles per search), and this work runs on the Default dispatcher but still shows up as CPU spikes in the profiler.
+
+### After optimization — O(P + L) using a hash map
 
 **Before optimization:**  
 <img width="1805" height="889" alt="Screenshot 2025-11-29 015008" src="https://github.com/user-attachments/assets/2fab61c7-2190-4fe9-b568-98ca2650fa6f" />

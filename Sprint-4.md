@@ -602,6 +602,15 @@ Reducing the complexity of the widget tree and avoiding unnecessary re-renders.
 Interpretation of the graph:
 Blue bars are short and uniform (normal frames), and red bars are nearly absent, indicating a smooth navigation and detail rendering pipeline.
 
+## Conclusion
+
+The micro-optimization applied to the Match Detail page effectively eliminates unnecessary computational overhead that previously occurred during navigation and widget reconstruction. By resolving the FeedItem before building the screen, marking static UI components as const, and precomputing stable values, the detail view becomes dramatically lighter to render.
+
+The performance traces demonstrate a clear reduction in UI and Raster frame times, with jank spikes almost entirely removed. Navigation into the detail screen remains consistently smooth, even under repeated push/pop operations. This confirms that small, targeted optimizations—when applied to frequently accessed views—can yield substantial improvements in both responsiveness and rendering stability.
+
+Overall, the optimization aligns the Match Detail page with Flutter’s best performance practices and contributes to a more fluid user experience across the entire GoatFound application.
+
+
 # New functionalities (including multithreading, local storage, caching, connectivity).
 
 # New views.

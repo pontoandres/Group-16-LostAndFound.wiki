@@ -1029,7 +1029,7 @@ A dedicated screen that displays items sorted by how long they have been unclaim
 - Navigation option added in the Drawer using the `AppRoutes.longUnclaimedItems` route.  
 - View displays each item with its title, location, description, and the number of days it has remained unclaimed.
 
-# Weekly Loss Pattern per User (Laura Valentina Cerón)
+## Weekly Loss Pattern per User (Laura Valentina Cerón)
 
 ### BQ: On which days of the week does a specific user lose the most items?
 

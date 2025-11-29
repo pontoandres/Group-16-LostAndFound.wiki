@@ -1092,6 +1092,50 @@ A dedicated screen that displays items sorted by how long they have been unclaim
 This business question focuses on identifying the weekdays in which a particular user is more prone to losing objects. By analyzing the distribution of lost reports across the days of the week (using lost_at, lost_date, and created_at), the system can uncover personal behavioral patterns, such as whether the user tends to lose items more frequently on Mondays, during mid-week, or near the weekend. This information is useful both for user feedback and for understanding temporal trends in usage of the GoatFound platform.
 
 ### New View Implemented
+**liked_items_screen** (Camilo Rey)
+Screen that displays the items marked as “Like” by the user. It connects to the general feed data and filters those storedin liked_items. Supports offline mode (eventual connectivity) and local caching.
+
+features:
+    - Display items marked as "Like"
+    - Persistence using SharedPreferences
+    - Open detail screen when tapping on an item
+
+-caching
+      Allows access to favorite items even without an internet connection.
+    implementation: 
+
+```
+      final cached = prefs.getString('feed_cache');
+      if (cached != null) {
+        final decoded = json.decode(cached) as List;
+        final fromCache = decoded.map((e) => FeedItem.fromJson(e)).toList();
+        likedItems = fromCache.where((item) => likedIds.contains(item.id)).toList();
+     }
+```
+
+-eventual_connectivity:
+   
+      Ensures the screen works even when there's no internet.
+      If feed data is not available, it uses the cached data instead.
+    
+```
+      if (allItems.isNotEmpty) {
+        likedItems = allItems.where((item) => likedIds.contains(item.id)).toList();
+      } else {
+        // Offline mode
+        final cached = prefs.getString('feed_cache');
+        ...
+      }
+```
+- navigation
+   
+Opens the detail screen for the lost item that was marked as "Like".
+    implementation: 
+
+```
+      Navigator.pushNamed(context, '/match_detail', arguments: item);
+```
+
 
 My Weekly Loss Pattern Screen
 

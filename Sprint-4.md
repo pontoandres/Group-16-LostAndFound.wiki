@@ -633,169 +633,214 @@ order by favorites_count desc;
 <img width="1219" height="820" alt="Screenshot 2025-11-29 002502" src="https://github.com/user-attachments/assets/db4e9eb8-537f-409c-a4cb-29391ecf7e87" />
 
 ### List of Implemented Features (Reyes, Juan Andres)
-#### 1. Offline Claims System (Local Queue + Automatic Sync)
 
-A full offline-first workflow was implemented for the Claim feature.
-
-Local Persistence
-
-New Room table: pending_claims
-
-Stores claims that failed to upload when offline
-
-Automatically assigned fields:
-
-upload_type = "offline"
-
-verification_code
-
-created_at
-
-Automatic Sync
-
-Implemented a ConnectivityReceiver BroadcastReceiver
-
-Detects when the device reconnects
-
-Uploads all pending claims to Supabase
-
-Deletes each claim from Room after successful upload
-
-Serialisation + DTO Layer
-
-Added ClaimUploadOff DTO with @Serializable
-
-Ensures column mapping to Supabase (verification_code, upload_type, etc.)
-
-Concurrency Mechanisms Demonstrated
-
-Coroutines (IO dispatcher) for uploading and deleting
-
-BroadcastReceiver callback used for connectivity change
-
-Flow indirectly (connectivity system in Home)
-
-#### 2. Recently Viewed Feature (Cache + Expiry + UI)
-
-A complete Recently Viewed system was implemented.
-
-Local Cache
-
-Stored using Android DataStore (Preferences)
-
-Entry saved every time the user opens ItemDetail screen
-
-Always maintains maximum of 10 items
-
-Automatic Expiry
-
-Each entry stores a timestamp
-
-Items older than 14 days are removed when loading the cache
-
-New UI Screen
-
-New screen: RecentlyViewedActivity
-
-New RecyclerView + Adapter to display cached items
-
-Fully integrated into navigation drawer
-
-Concurrency Demonstrated
-
-Coroutines (IO + Main) for reading/writing DataStore
-
-Debounced search available in Home shows RxJava integration
-
-#### 3. Offline-Aware Home Feed (Banner + Worker Requeue)
-Offline Banner
-
-When Supabase fetch fails:
-
-Shows a visible offline banner
-
-Hides main feed UI
-
-Prevents fallback to cached items (keeps caching exclusive to Recently Viewed)
-
-Connectivity-Linked Background Jobs
-
-When internet returns, Home:
-
-Re-enqueues two background workers:
-
-enqueueBqRefreshLast30Days()
-
-enqueueBqRefreshTopFavoritedCategories()
-
-Concurrency Demonstrated
-
-Flow via ConnectivityMonitor.observe()
-
-Coroutines for feed loading
-
-RxJava for search
-
-#### 4. Notifications Module (Remote + Local Cache + Offline Pull)
-
-A complete pull-based notification system was added.
-
-Remote Notifications Table (Supabase)
-
-Columns:
-| id | user_id | title | message | highlight | is_read | created_at |
-
-Local Notification Cache (Room)
-
-New Room entity: NotificationEntity
-
-New DAO for storing 1:1 mapped remote notifications
-
-Cache cleared+rewritten on each refresh
-
-Offline Pull Queue
-
-New Room table: pending_notification_fetch
-
-When opening Notification screen offline:
-
-A fetch request is saved
-
-Shown a banner instead of list
-
-Refresh Pattern
-
-Pull-to-refresh implemented via SwipeRefreshLayout
-
-When refresh pressed:
-
-If offline → show banner + load cached
-
-If online → fetch remote → update cache → update UI
-
-Connectivity Integration
-
-When connectivity is restored, deferred fetch can run (future-proofed)
-
-DTO Layer
-
-NotificationRemote (Supabase → app)
-
-NotificationUi (UI model)
-
-Extension converters added:
-
-NotificationRemote.toUi()
-
-NotificationEntity.toUi()
-
-Concurrency Demonstrated
-
-Coroutines for fetching + caching
-
-Room for local storage
-
-BroadcastReceiver for handling pending fetches
+<hr>
+<h2><strong>1. Recently Viewed Feature (Cache + Expiry + UI)</strong></h2>
+<p>A complete Recently Viewed system was implemented.</p>
+<h3><strong>Local Cache</strong></h3>
+<ul>
+<li>
+<p>Stored using <strong>Android DataStore (Preferences)</strong></p>
+</li>
+<li>
+<p>Entry saved every time the user opens <strong>ItemDetail</strong></p>
+</li>
+<li>
+<p>Keeps a maximum of <strong>10 items</strong></p>
+</li>
+</ul>
+<h3><strong>Automatic Expiry</strong></h3>
+<ul>
+<li>
+<p>Each stored entry contains a timestamp</p>
+</li>
+<li>
+<p>Items older than <strong>14 days</strong> are removed automatically when loading the cache</p>
+</li>
+</ul>
+<h3><strong>New UI Screen</strong></h3>
+<ul>
+<li>
+<p>New screen: <strong>RecentlyViewedActivity</strong></p>
+</li>
+<li>
+<p>Custom RecyclerView + Adapter</p>
+</li>
+<li>
+<p>Integrated into the <strong>navigation drawer</strong></p>
+</li>
+</ul>
+<h3><strong>Concurrency Demonstrated</strong></h3>
+<ul>
+<li>
+<p><strong>Coroutines</strong> (IO + Main) for save/load operations</p>
+</li>
+<li>
+<p><strong>RxJava debounce</strong> (search in Home) as part of cross-module patterns</p>
+</li>
+</ul>
+<hr>
+<h2><strong>2. Offline-Aware Home Feed (Banner + Worker Requeue)</strong></h2>
+<h3><strong>Offline Banner</strong></h3>
+<p>When the Supabase fetch fails:</p>
+<ul>
+<li>
+<p>Offline banner becomes visible</p>
+</li>
+<li>
+<p>Main feed UI is hidden</p>
+</li>
+<li>
+<p>Cached items are <em>not</em> shown here (kept exclusive to Recently Viewed)</p>
+</li>
+</ul>
+<h3><strong>Connectivity-Linked Background Jobs</strong></h3>
+<p>When the device reconnects:</p>
+<ul>
+<li>
+<p>Re-enqueues:</p>
+<ul>
+<li>
+<p><code>enqueueBqRefreshLast30Days()</code></p>
+</li>
+<li>
+<p><code>enqueueBqRefreshTopFavoritedCategories()</code></p>
+</li>
+</ul>
+</li>
+</ul>
+<h3><strong>Concurrency Demonstrated</strong></h3>
+<ul>
+<li>
+<p><strong>Flow</strong> via <code>ConnectivityMonitor.observe()</code></p>
+</li>
+<li>
+<p><strong>Coroutines</strong> for feed loading (IO → Default → Main separation)</p>
+</li>
+<li>
+<p><strong>RxJava</strong> for search debounce</p>
+</li>
+</ul>
+<hr>
+<h2><strong>3. Notifications Module (Remote + Local Cache + Offline Pull)</strong></h2>
+<p>A complete pull-based notification system was added.</p>
+<hr>
+<h3><strong>Remote Notifications Table (Supabase)</strong></h3>
+
+Column | Type
+-- | --
+id | uuid
+user_id | uuid
+title | text
+message | text
+highlight | boolean
+is_read | boolean
+created_at | timestamptz
+
+
+<hr>
+<h3><strong>Local Notification Cache (Room)</strong></h3>
+<ul>
+<li>
+<p>New Room entity: <strong>NotificationEntity</strong></p>
+</li>
+<li>
+<p>New DAO for local storage</p>
+</li>
+<li>
+<p>Cache is cleared and fully rewritten on every successful refresh</p>
+</li>
+</ul>
+<hr>
+<h3><strong>Offline Pull Queue</strong></h3>
+<ul>
+<li>
+<p>New Room table: <strong>pending_notification_fetch</strong></p>
+</li>
+<li>
+<p>When opening Notifications offline:</p>
+<ul>
+<li>
+<p>A fetch request is stored in Room</p>
+</li>
+<li>
+<p>UI shows an offline banner instead of a list</p>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3><strong>Refresh Pattern</strong></h3>
+<p>Implemented using <strong>SwipeRefreshLayout</strong>:</p>
+<ul>
+<li>
+<p><strong>If offline</strong></p>
+<ul>
+<li>
+<p>show offline banner</p>
+</li>
+<li>
+<p>load cached notifications</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>If online</strong></p>
+<ul>
+<li>
+<p>fetch from Supabase</p>
+</li>
+<li>
+<p>update local cache</p>
+</li>
+<li>
+<p>update UI</p>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3><strong>Connectivity Integration</strong></h3>
+<ul>
+<li>
+<p>When connectivity returns, pending fetches can be executed (future-proofing the system)</p>
+</li>
+</ul>
+<hr>
+<h3><strong>DTO Layer</strong></h3>
+<ul>
+<li>
+<p><code>NotificationRemote</code> — Representation of Supabase data</p>
+</li>
+<li>
+<p><code>NotificationUi</code> — Representation for UI</p>
+</li>
+<li>
+<p>Converters:</p>
+<ul>
+<li>
+<p><code>NotificationRemote.toUi()</code></p>
+</li>
+<li>
+<p><code>NotificationEntity.toUi()</code></p>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3><strong>Concurrency Demonstrated</strong></h3>
+<ul>
+<li>
+<p><strong>Coroutines</strong> for remote fetching, mapping, and caching</p>
+</li>
+<li>
+<p><strong>Room</strong> for local storage and offline support</p>
+</li>
+<li>
+<p><strong>BroadcastReceiver</strong> for detecting connectivity and handling deferred fetch requests</p>
+</li>
+</ul>
+<hr>
 
 ## BQ
 

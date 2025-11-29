@@ -126,6 +126,228 @@ return ListView.separated(
 This feature efficiently constructs list items using lazy building and cached resources, minimizing per-frame workload.
 
 
+### LoginPage
+
+This screen handles user authentication, with support for offline access, persistent storage of the last used email, asynchronous operations, and error messaging through the UI.
+
+**Offline login with stored credentials (local storage + eventual connectivity)**
+
+```dart
+final savedUser = prefs.getString('user_email');
+if (connectivity == ConnectivityResult.none && savedUser != null) {
+  if (context.mounted) {
+    Navigator.pushReplacementNamed(context, '/feed');
+  }
+}
+```
+
+If no network is available, the app checks for a previously saved email and allows login based on local data.
+
+**Preserve last logged-in email (local storage)**
+
+```dart
+final lastEmail = prefs.getString('last_logged_email');
+if (lastEmail != null && mounted) {
+  setState(() => context.read<LoginViewModel>().emailController.text = lastEmail);
+}
+```
+
+This stores and restores the user's last email input using shared preferences.
+
+**Asynchronous authentication with server fallback**
+
+```dart
+final success = await viewModel.login();
+if (success && context.mounted) {
+  await prefs.setString('user_email', viewModel.emailController.text.trim());
+  await prefs.setString('last_logged_email', viewModel.emailController.text.trim());
+  Navigator.pushReplacementNamed(context, '/feed');
+}
+```
+
+This non-blocking call performs login and stores credentials upon success.
+
+**Error feedback with asynchronous UI message**
+
+```dart
+if (viewModel.errorMessage != null && context.mounted) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(viewModel.errorMessage!)),
+  );
+}
+```
+
+Error messages from failed login attempts are asynchronously shown to the user.
+
+**Navigate to registration and password recovery**
+
+```dart
+TextButton(
+  onPressed: () => Navigator.pushNamed(context, '/register'),
+  child: const Text("Are you not registered yet?"),
+);
+
+TextButton(
+  onPressed: () => Navigator.pushNamed(context, '/forgot_password'),
+  child: const Text("Forgot your password?"),
+);
+```
+
+Provides quick access to registration and password recovery screens.
+
+### RegisterPage
+
+This screen implements deferred registration with offline support, local caching of form data, and background retry logic. It also stores the last successful registration and uses asynchronous operations throughout the flow.
+
+**Deferred registration using local storage and retry logic (eventual connectivity)**
+
+```dart
+if (connectivity == ConnectivityResult.none) {
+  await prefs.setStringList('pending_registration', [
+    vm.emailController.text.trim(),
+    vm.passwordController.text.trim(),
+    vm.nameController.text.trim(),
+    vm.uniIdController.text.trim(),
+    vm.facultyController.text.trim(),
+  ]);
+}
+```
+
+This saves the registration form locally when no network is available, allowing for a retry once the user regains connectivity.
+
+**Automatic retry of pending registration (eventual connectivity)**
+
+```dart
+final data = prefs.getStringList('pending_registration');
+if (data != null && data.length == 5) {
+  vm.emailController.text = data[0];
+  vm.passwordController.text = data[1];
+  vm.nameController.text = data[2];
+  vm.uniIdController.text = data[3];
+  vm.facultyController.text = data[4];
+  await vm.register();
+  await prefs.remove('pending_registration');
+}
+```
+
+When the app detects a previously failed registration and restored network, it retries the operation automatically.
+
+**Restore last successfully registered user (local storage)**
+
+```dart
+final data = prefs.getStringList('last_registered_user');
+if (data != null && data.length == 4) {
+  vm.emailController.text = data[0];
+  vm.nameController.text = data[1];
+  vm.uniIdController.text = data[2];
+  vm.facultyController.text = data[3];
+}
+```
+
+This feature loads the last successful registration into the form fields for convenience.
+
+**Asynchronous registration with feedback and cleanup**
+
+```dart
+final success = await vm.register();
+if (success && context.mounted) {
+  await prefs.remove('pending_registration');
+  await prefs.setStringList('last_registered_user', [
+    vm.emailController.text.trim(),
+    vm.nameController.text.trim(),
+    vm.uniIdController.text.trim(),
+    vm.facultyController.text.trim(),
+  ]);
+}
+```
+
+This handles server-side registration and updates the local cache depending on the result.
+
+**Snackbar feedback for both success and errors**
+
+```dart
+ScaffoldMessenger.of(context).showSnackBar(
+  SnackBar(content: Text("Account created. Check your email.")),
+);
+
+if (vm.errorMessage != null) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(vm.errorMessage!)),
+  );
+}
+```
+
+These non-blocking UI messages communicate registration outcome to the user.
+
+### CategoryStatisticsPage
+
+This screen retrieves item statistics grouped by category through an RPC call. It implements caching, eventual connectivity, real-time updates using Supabase channels, and polling. The logic ensures continuous synchronization, including offline fallbacks.
+
+**RPC-based analytics loading**
+
+```dart
+final resp = await _client.rpc('get_reports_by_category');
+final list = List<Map<String, dynamic>>.from(resp ?? []);
+```
+
+Fetches category-based item statistics via a Supabase function and parses the result as a list of maps.
+
+**Caching with offline fallback (eventual connectivity)**
+
+```dart
+await prefs.setString(_cacheKey, json.encode(list));
+await prefs.setString(_cacheDateKey, DateTime.now().toIso8601String());
+```
+
+Caches the fetched data and timestamp locally. In case of no connectivity, the app falls back to this cached version.
+
+**Offline restoration logic**
+
+```dart
+if (conn == ConnectivityResult.none) {
+  final cached = prefs.getString(_cacheKey);
+  if (cached != null && mounted) {
+    setState(() => _rows = List<Map<String, dynamic>>.from(json.decode(cached)));
+  }
+  return;
+}
+```
+
+When offline, this condition restores the last known category statistics from local storage.
+
+**Real-time update subscription via Supabase channel**
+
+```dart
+_ch = _client
+  .channel('public:lost_items_category_stats')
+  .onPostgresChanges(event: PostgresChangeEvent.insert, ...)
+  .onPostgresChanges(event: PostgresChangeEvent.update, ...)
+  .onPostgresChanges(event: PostgresChangeEvent.delete, ...)
+  .subscribe();
+```
+
+Registers a real-time listener for insert, update, and delete events on the `lost_items` table. On change, it triggers a refresh.
+
+**Periodic polling (redundant synchronization)**
+
+```dart
+_poll = Timer.periodic(const Duration(seconds: 15), (_) => _refresh());
+```
+
+Ensures updated stats every 15 seconds even if no Supabase events are triggered.
+
+**Graceful disposal of resources**
+
+```dart
+@override
+void dispose() {
+  _poll?.cancel();
+  if (_ch != null) _client.removeChannel(_ch!);
+  super.dispose();
+}
+```
+
+Cleans up timers and real-time channels on widget destruction to prevent memory leaks.
 
 
 

@@ -1028,6 +1028,7 @@ A dedicated screen that displays items sorted by how long they have been unclaim
 - New UI created under `presentation/statistics/long_unclaimed_items_page.dart`.  
 - Navigation option added in the Drawer using the `AppRoutes.longUnclaimedItems` route.  
 - View displays each item with its title, location, description, and the number of days it has remained unclaimed.
+<img width="720" height="1448" alt="image" src="https://github.com/user-attachments/assets/62312a66-f7d5-4310-ad48-4f23fa9df380" />
 
 ## Weekly Loss Pattern per User (Laura Valentina Cerón)
 

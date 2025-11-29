@@ -962,6 +962,19 @@ notifyListeners();
 await _service.overwriteCache(fresh);
 ```
 ### Eventual conectivity
+```dart
+final online = await _hasInternet();
+if (!online) return;
+
+// Only fetch fresh data if the device is online
+final ids = items.map((e) => e['id']).toList();
+final fresh = await _service.fetchFreshByIds(ids);
+
+// Update UI and cache when connectivity is restored
+items = fresh;
+await _service.overwriteCache(fresh);
+notifyListeners();
+```
 
 ## New Functionalities: Concurrency and Eventual Connectivity (Laura Valentina Cerón)
 

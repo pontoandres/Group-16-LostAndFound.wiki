@@ -19,7 +19,7 @@ Overall, the application offers a structured reporting and recovery process, sup
 
 ## List of implemented features.
 
-### FeedPage
+### FeedPage (Camilo Rey)
 
 This screen implements asynchronous data loading, selective UI rebuilds, image caching, contextual time-based prompts, pull-to-refresh behavior, and structured navigation. These mechanisms ensure efficient interaction with the feed without blocking the main thread.
 
@@ -126,7 +126,7 @@ return ListView.separated(
 This feature efficiently constructs list items using lazy building and cached resources, minimizing per-frame workload.
 
 
-### LoginPage
+### LoginPage (Camilo Rey)
 
 This screen handles user authentication, with support for offline access, persistent storage of the last used email, asynchronous operations, and error messaging through the UI.
 
@@ -195,7 +195,7 @@ TextButton(
 
 Provides quick access to registration and password recovery screens.
 
-### RegisterPage
+### RegisterPage (Camilo Rey) 
 
 This screen implements deferred registration with offline support, local caching of form data, and background retry logic. It also stores the last successful registration and uses asynchronous operations throughout the flow.
 
@@ -279,7 +279,7 @@ if (vm.errorMessage != null) {
 
 These non-blocking UI messages communicate registration outcome to the user.
 
-### CategoryStatisticsPage
+### CategoryStatisticsPage (Camilo Rey) 
 
 This screen retrieves item statistics grouped by category through an RPC call. It implements caching, eventual connectivity, real-time updates using Supabase channels, and polling. The logic ensures continuous synchronization, including offline fallbacks.
 
@@ -349,22 +349,22 @@ void dispose() {
 
 Cleans up timers and real-time channels on widget destruction to prevent memory leaks.
 
-ReportsByHourPage:
-  description: |
+ReportsByHourPage (Camilo Rey) 
+
     This screen implements asynchronous analytics retrieval, offline caching using local storage, 
     connectivity checks with fallback, and FutureBuilder-based rendering.
 
-  features:
-    - ### RPC-based hourly analytics retrieval
+  
+   ### RPC-based hourly analytics retrieval
       description: This feature loads aggregated hourly report counts from the backend.
-      code: |
+     
         ```dart
         final data = await supabase.rpc('get_reports_by_hour');
         ```
     
-    - ### Offline fallback using SharedPreferences (local storage)
+    ### Offline fallback using SharedPreferences (local storage)
       description: This feature enables the page to show analytics even without internet.
-      code: |
+      
         ```dart
         final cached = prefs.getString(_cacheKey);
         if (cached != null) {
@@ -372,26 +372,24 @@ ReportsByHourPage:
         }
         ```
     
-    - ### Cache update after successful RPC call
+    ### Cache update after successful RPC call
       description: This stores the latest data locally to support offline use.
-      code: |
+      
         ```dart
         await prefs.setString(_cacheKey, json.encode(list));
         ```
     
-    - ### Connectivity check before loading data
-      description: This determines whether to fetch from Supabase or fallback to cached data.
-      code: |
+    ### Connectivity check before loading data
+      
         ```dart
         final connectivity = await Connectivity().checkConnectivity();
         if (connectivity == ConnectivityResult.none) {
           ...
         }
         ```
-    
-    - ### Asynchronous UI rendering with FutureBuilder
+    ### Asynchronous UI rendering with FutureBuilder
       description: This ensures smooth UI transitions between loading, successful load, and error states.
-      code: |
+  
         ```dart
         body: FutureBuilder(
           future: _loadData(),
@@ -401,9 +399,8 @@ ReportsByHourPage:
         )
         ```
     
-    - ### Lazy list rendering of hourly entries
-      description: This produces UI elements only as they enter the viewport, reducing rendering cost and improving performance.
-      code: |
+    ### Lazy list rendering of hourly entries
+       This produces UI elements only as they enter the viewport, reducing rendering cost and improving performance.
         ```dart
         ListView.builder(
           itemCount: data.length,
@@ -421,10 +418,9 @@ ReportsByHourPage:
           },
         );
         ```
-    
-    - ### Complete _loadData logic including caching and fallback
-      description: This encapsulates full support for online, offline, fallback, and data persistence conditions.
-      code: |
+  ### Complete _loadData logic including caching and fallback
+       This encapsulates full support for online, offline, fallback, and data persistence conditions.
+      
         ```dart
         Future<List<Map<String, dynamic>>> _loadData() async {
           final prefs = await SharedPreferences.getInstance();

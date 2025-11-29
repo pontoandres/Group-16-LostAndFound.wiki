@@ -957,7 +957,7 @@ The new “Recently Viewed Items” screen introduces a fully offline-capable fe
 
 The new Recently Viewed Items screen provides users with a dedicated space to quickly revisit the posts they have interacted with the most. Inspired by the “recent activity” pattern seen in modern apps, this view displays a clean, chronologically ordered list of items the user has opened, even if those items no longer appear in the main feed. The screen reads its data directly from the local cache—ensuring instant loading—and automatically refreshes itself using updated information retrieved from Supabase whenever connectivity becomes available. Each item includes its image, title, category, location, and timestamp, and tapping on an entry navigates the user back to the detailed post. This view enhances usability by allowing users to recover previously accessed information without manually searching again, making it a valuable addition to the navigation flow and overall user experience.
 
-# New Functionalities: Concurrency and Eventual Connectivity (Laura Valentina Cerón)
+## New Functionalities: Concurrency and Eventual Connectivity (Laura Valentina Cerón)
 
 The new “My Reports” functionality introduces a concurrency-enhanced and fully resilient data-loading pipeline designed to operate reliably under both online and offline conditions. The feature begins by leveraging asynchronous operations to fetch the user’s list of reported items without blocking the main thread, ensuring smooth UI performance at all times. Additionally, heavy JSON parsing tasks are offloaded to a background isolate using the compute() function. This multithreading approach prevents expensive decoding work from executing on the UI thread, contributing to reduced jank and improved frame stability.
 
@@ -965,7 +965,7 @@ To guarantee robustness in unstable network environments, the functionality inco
 
 This combination of asynchronous task management, background parallelism, and automatic online recovery satisfies the sprint requirements for multithreading/concurrency and eventual connectivity, delivering a responsive and resilient user experience.
 
-# New View: My Reports Screen (Laura Valentina Cerón)
+## New View: My Reports Screen (Laura Valentina Cerón)
 
 The new My Reports screen provides users with a centralized place to review all the items they have reported in the GoatFound application. The view presents a clean, chronologically ordered list containing each report’s title, timestamp, and image. Users can tap any entry to navigate back to the corresponding Match Detail view.
 

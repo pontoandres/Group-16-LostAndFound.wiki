@@ -1,7 +1,19 @@
 
 
 # Value proposition
+Value Proposition
 
+The application provides a centralized digital mechanism for reporting, searching for, and recovering lost items at the University of the Andes. Its value lies in replacing a manual and fragmented recovery process with a platform that consolidates the registration, verification, and tracking of items into a single interface. The system reduces operational uncertainty for users by offering structured reporting flows, evidence-based verification steps, and consistent methods for coordination between those who lose and find items.
+
+The implemented features support this purpose. The application allows users to create lost item reports with images, descriptions, category selection, and location metadata, while complementary flows allow them to register found items and initiate claims. The claim process incorporates verification through security questions, identity verification, and validation screens, contributing to a more predictable resolution flow. Additional features such as the authentication module, password recovery, profile management, notifications, history view, and detailed view structure the user's interaction with the system in a consistent manner. The new views introduced during Sprints 2, 3, and 4 extend this structure with reporting tools, faculty-based statistics, category analysis, and time-based analysis, providing aggregated information derived from previously collected data.
+
+The Business Questions implemented during the sprints also contribute to the value generated. The frequency of weekly reports, category distribution, faculty-level patterns, password change statistics, loading delays, and the temporal grouping of missing article reports reveal usage behaviors and operational trends within the university community. The new questions introduced in Sprint 4 extend this analytical layer by connecting application activity with time-based patterns. These analytical results are based on RPC functions and structured queries executed in Supabase and inform future improvements in usability and operational configuration.
+
+The application collects information such as metadata on lost items, timestamps, categories, faculty affiliations, claim actions, password change events, and cached usage logs, which supports the aforementioned functionalities. This information enables automated matching, verification workflows, and analytical views. The architecture also supports asynchronous operation, local storage, and intermittent connectivity, allowing recovery processes to function even under intermittent network conditions.
+
+From a revenue perspective, the project adopts a dual model defined in Sprint 1. The first line considers institutional support as part of student services, while the second proposes non-intrusive advertising from campus-related businesses. Both models are consistent with the application's usage context and do not disrupt the reporting workflow for users. Continuous data collection allows for the potential refinement of both models using usage metrics derived from the implemented Business Questions.
+
+Overall, the application offers a structured reporting and recovery process, supported by verification, analysis, and cross-platform availability. Its value lies in providing a predictable workflow for lost item interactions, improving access to information, and generating campus-level insights from data collected during normal operations.
 # Kotlin App
 
 # Flutter App

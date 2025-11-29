@@ -252,14 +252,14 @@ class ItemDetailActivity : AppCompatActivity() {
 - **String allocations**: 3-4 new String objects per onCreate
 - **Intent lookups**: 7 separate method calls
 - **Memory allocations**: Multiple temporary objects during string operations
-- **Graphics memory: High UI memory usage in the shown performance
+- **Graphics memory**: High UI memory usage in the shown performance
 
 ### After Optimization
 
 **Profiling Results (Android Studio Profiler):**
 <img width="1793" height="412" alt="image" src="https://github.com/user-attachments/assets/c7cc4ef5-aabb-4317-981f-91f71db30e94" />
 
-- **Slightly lower memory footprint
+- **Memory usage**: Slightly lower memory footprint
 - **Much lower GPU load. This means fewer bitmaps, textures, or UI elements being recreated unnecessarily.
 - **String allocations**: 1 pre-computed string (reduced allocations)
 - **Intent lookups**: 1 bundle extraction (reduced method calls)

@@ -1,7 +1,6 @@
 
 
 # Value proposition
-Value Proposition
 
 The application provides a centralized digital mechanism for reporting, searching for, and recovering lost items at the University of the Andes. Its value lies in replacing a manual and fragmented recovery process with a platform that consolidates the registration, verification, and tracking of items into a single interface. The system reduces operational uncertainty for users by offering structured reporting flows, evidence-based verification steps, and consistent methods for coordination between those who lose and find items.
 
@@ -19,6 +18,103 @@ Overall, the application offers a structured reporting and recovery process, sup
 # Flutter App
 
 ## List of implemented features.
+FeedPage
+
+This screen implements several mechanisms: asynchronous data loading, reactive UI updates through selective rebuilds, image caching, contextual time-based warnings, pull-to-refresh behavior, and structured navigation. These functionalities ensure that item retrieval, rendering, and interaction with analytical views operate without blocking the UI thread.
+
+Selective rebuilds via reactive state observation
+
+final items = context.select<FeedViewModel, List<FeedItem>>((vm) => vm.items);
+final isLoading = context.select<FeedViewModel, bool>((vm) => vm.isLoading);
+final error = context.select<FeedViewModel, String?>((vm) => vm.error);
+
+
+This feature limits widget reconstruction to only the fields that change, reducing CPU work and improving scroll stability.
+
+Image caching for reduced network and GPU load
+
+CachedNetworkImage(
+  imageUrl: it.imageUrl!,
+  width: 56,
+  height: 56,
+  fit: BoxFit.cover,
+  placeholder: (_, __) => const CircularProgressIndicator(strokeWidth: 2),
+  errorWidget: (_, __, ___) => const Icon(Icons.broken_image),
+);
+
+
+This feature retrieves images from cache when available, lowering decoding cost and preventing jank during scrolling.
+
+Post-frame asynchronous contextual warning
+
+WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowNightWarning());
+
+
+This feature schedules a night-time warning after the first frame is rendered, avoiding delays during initial paint.
+
+Time-based evaluation for contextual prompts
+
+if (now.hour >= 18) {
+  messenger.showMaterialBanner(...);
+}
+
+
+This feature evaluates device time to display a non-blocking contextual message.
+
+Pull-to-refresh asynchronous data reload
+
+RefreshIndicator(
+  onRefresh: () => context.read<FeedViewModel>().load(),
+);
+
+
+This feature updates the feed through an asynchronous data load operation without halting the UI thread.
+
+Navigation to the reporting screen with post-return reload
+
+Navigator.pushNamed(context, AppRoutes.lostReport)
+  .then((_) => context.read<FeedViewModel>().load());
+
+
+This feature triggers a new data fetch after returning from the reporting page.
+
+Navigation to analytics modules
+
+ListTile(
+  leading: const Icon(Icons.access_time),
+  title: const Text('Reports by Hour'),
+  onTap: () {
+    Navigator.pop(context);
+    Navigator.pushNamed(context, AppRoutes.reportsByHour);
+  },
+);
+
+
+This feature provides structured access to analytical screens without interrupting ongoing feed processes.
+
+Asynchronous list rendering with cached components
+
+return ListView.separated(
+  padding: const EdgeInsets.all(12),
+  itemCount: items.length,
+  itemBuilder: (_, i) {
+    final it = items[i];
+    return Card(
+      child: ListTile(
+        leading: CachedNetworkImage(...),
+        title: Text(it.title),
+        subtitle: Text([
+          it.location,
+          it.category,
+          it.createdAt.toLocal().toString(),
+        ].where((e) => e != null && e.isNotEmpty).join(' · ')),
+      ),
+    );
+  },
+);
+
+
+This feature efficiently constructs list items using lazy building and cached resources, minimizing per-frame workload.
 
 # Micro-optimizations with profiling before/after.
 ## Micro-optimization in the Feed (Camilo Rey)

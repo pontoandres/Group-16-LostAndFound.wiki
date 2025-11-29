@@ -355,13 +355,15 @@ Cleans up timers and real-time channels on widget destruction to prevent memory 
     connectivity checks with fallback, and FutureBuilder-based rendering.
 
   
-### RPC-based hourly analytics retrieval
+**RPC-based hourly analytics retrieval**
       
  This feature loads aggregated hourly report counts from the backend.
+
  ```dart
    final data = await supabase.rpc('get_reports_by_hour');
     ```
-### Offline fallback using SharedPreferences (local storage)
+
+**Offline fallback using SharedPreferences (local storage)**
    
  This feature enables the page to show analytics even without internet.
       
@@ -371,14 +373,16 @@ Cleans up timers and real-time channels on widget destruction to prevent memory 
           return List<Map<String, dynamic>>.from(json.decode(cached));
         }
         ```
-### Cache update after successful RPC call
+
+**Cache update after successful RPC call**
+
    This stores the latest data locally to support offline use.
       
         ```dart
         await prefs.setString(_cacheKey, json.encode(list));
         ```
     
-### Connectivity check before loading data
+**Connectivity check before loading data**
       
         ```dart
         final connectivity = await Connectivity().checkConnectivity();
@@ -386,7 +390,8 @@ Cleans up timers and real-time channels on widget destruction to prevent memory 
           ...
         }
         ```
-### Asynchronous UI rendering with FutureBuilder
+
+**Asynchronous UI rendering with FutureBuilder**
 
        This ensures smooth UI transitions between loading, successful load, and error states.
   
@@ -399,8 +404,10 @@ Cleans up timers and real-time channels on widget destruction to prevent memory 
         )
         ```
     
-### Lazy list rendering of hourly entries
+**Lazy list rendering of hourly entries**
+
        This produces UI elements only as they enter the viewport, reducing rendering cost and improving performance.
+
         ```dart
         ListView.builder(
           itemCount: data.length,
@@ -418,7 +425,9 @@ Cleans up timers and real-time channels on widget destruction to prevent memory 
           },
         );
         ```
-### Complete _loadData logic including caching and fallback
+
+**Complete _loadData logic including caching and fallback**
+
        This encapsulates full support for online, offline, fallback, and data persistence conditions.
       
         ```dart

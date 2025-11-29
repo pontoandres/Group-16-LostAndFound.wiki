@@ -16,11 +16,13 @@ Overall, the application offers a structured reporting and recovery process, sup
 
 # Kotlin App
 
-## Microoptimizations.
+## Micro-optimizations
+
+### Item Detail Micro-optimization (Esteban Orjuela)
 
 
-## List of implemented features.
-## BQ.
+## List of implemented features
+## BQ
 
 # Flutter App
 

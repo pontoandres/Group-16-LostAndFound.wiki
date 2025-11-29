@@ -311,10 +311,107 @@ withContext(Dispatchers.Main) {
 ```
 This reorganization lowers main-thread pressure during navigation and results in smoother transitions between Home, Notifications, History, and Favorites.
 
-
-
-
 ## List of implemented features
+
+### List of Implemented Features (Esteban Orjuela)
+
+### 1. My Reports view and feature (Concurrency + Eventual connectivity)
+
+The new **My Reports** screen provides users with a centralized place to review all the items they have reported in the Lost and Found application. The view presents a clean, grid-based layout (2 columns) containing each report's title, image, and metadata. Users can tap any entry to navigate to the corresponding Item Detail view, where they can manage their reports, view details, and mark items as favorites.
+
+From a technical perspective, this view is powered by **Kotlin Flow** (multithreading strategy #3) and eventual connectivity mechanisms implemented in its ViewModel. Asynchronous operations ensure that loading the user's content does not freeze the interface, while Flow-based reactive updates prevent unnecessary UI rebuilds. Meanwhile, the eventual connectivity pipeline allows the screen to operate even when offline and seamlessly refresh itself once the device reconnects.
+
+### Technical Implementation
+
+### 1. Reactive Data Flow with Kotlin Flow
+
+**Shows that the screen loads data using reactive streams and does not block the UI thread:**
+
+```kotlin
+// MyReportsViewModel.kt
+val userItems: StateFlow<List<LostItem>> = flow {
+    val userId = currentUserId
+    if (userId != null) {
+        // Emit items from repository Flow
+        repository.observeUserItems(userId).collect { items ->
+            emit(items)
+        }
+    } else {
+        emit(emptyList())
+    }
+}
+    .stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000L),
+        initialValue = emptyList()
+    )
+```
+
+The ViewModel uses **Kotlin Flow** to observe user items reactively. When the local Room database changes, the UI automatically updates without manual refresh. The `stateIn` operator converts the Flow to a `StateFlow`, which provides efficient state management and prevents unnecessary recompositions.
+
+### 2. Eventual Connectivity Pattern
+
+**Demonstrates the app's ability to continue functioning without network access and inform the user:**
+
+```kotlin
+// MyReportsViewModel.kt
+val connectionState: StateFlow<ConnectionState> = ConnectivityMonitor
+    .observe(context)
+    .stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000L),
+        initialValue = ConnectionState.Available
+    )
+
+val isOffline: StateFlow<Boolean> = connectionState
+    .map { it == ConnectionState.Unavailable }
+    .stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000L),
+        initialValue = false
+    )
+
+// MyReportsActivity.kt
+lifecycleScope.launch {
+    viewModel.isOffline.collect { offline ->
+        if (offline) {
+            Toast.makeText(
+                this@MyReportsActivity,
+                "You are offline. Showing cached reports.",
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+}
+```
+
+The screen monitors connectivity state using `ConnectivityMonitor` and displays a user-friendly notification when offline. The offline-first approach ensures that cached data from Room database is immediately available, providing a seamless experience regardless of network conditions.
+
+### 3. Automatic Refresh on Connection Restore
+
+**Shows automatic synchronization when connectivity is restored:**
+
+```kotlin
+// MyReportsViewModel.kt
+init {
+    // Load initial data
+    loadUserItems()
+    
+    // Monitor connectivity and refresh when online
+    viewModelScope.launch {
+        connectionState.collect { state ->
+            if (state == ConnectionState.Available) {
+                Log.d(TAG, "Connection restored, refreshing user items")
+                refreshUserItems()
+            }
+        }
+    }
+}
+```
+
+When the device reconnects to the network, the ViewModel automatically attempts to refresh data from Supabase, ensuring users always have the most up-to-date information without manual intervention.
+
+This results in a smooth, stable, and user-friendly experience that remains fully functional regardless of network conditions, making the My Reports view a valuable addition to the Lost and Found application's navigation flow and fulfilling the sprint requirements for concurrency (Kotlin Flow), connectivity (eventual connectivity pattern), and user experience (offline-first approach).
 
 ### List of Implemented Features (Ponto – Andrés Moreno)
 

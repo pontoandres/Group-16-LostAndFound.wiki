@@ -1066,4 +1066,5 @@ A dedicated screen that displays, for the currently authenticated user, how many
 * Visualization: The view displays each weekday with its corresponding number of reports, along with a LinearProgressIndicator that visually compares the relative frequency of losses across the week.
 
 
-
+## Pipeline diagram
+<img width="768" height="512" alt="PIPELINE2" src="https://github.com/user-attachments/assets/53405f6d-3d63-4b32-af81-c6ca0746b575" />

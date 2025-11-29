@@ -349,21 +349,21 @@ void dispose() {
 
 Cleans up timers and real-time channels on widget destruction to prevent memory leaks.
 
-ReportsByHourPage (Camilo Rey) 
+### ReportsByHourPage (Camilo Rey) 
 
     This screen implements asynchronous analytics retrieval, offline caching using local storage, 
     connectivity checks with fallback, and FutureBuilder-based rendering.
 
   
-   ### RPC-based hourly analytics retrieval
-      description: This feature loads aggregated hourly report counts from the backend.
-     
-        ```dart
-        final data = await supabase.rpc('get_reports_by_hour');
-        ```
-    
-    ### Offline fallback using SharedPreferences (local storage)
-      description: This feature enables the page to show analytics even without internet.
+### RPC-based hourly analytics retrieval
+      
+ This feature loads aggregated hourly report counts from the backend.
+ ```dart
+   final data = await supabase.rpc('get_reports_by_hour');
+    ```
+### Offline fallback using SharedPreferences (local storage)
+   
+ This feature enables the page to show analytics even without internet.
       
         ```dart
         final cached = prefs.getString(_cacheKey);
@@ -371,15 +371,14 @@ ReportsByHourPage (Camilo Rey)
           return List<Map<String, dynamic>>.from(json.decode(cached));
         }
         ```
-    
-    ### Cache update after successful RPC call
-      description: This stores the latest data locally to support offline use.
+### Cache update after successful RPC call
+   This stores the latest data locally to support offline use.
       
         ```dart
         await prefs.setString(_cacheKey, json.encode(list));
         ```
     
-    ### Connectivity check before loading data
+### Connectivity check before loading data
       
         ```dart
         final connectivity = await Connectivity().checkConnectivity();
@@ -387,8 +386,9 @@ ReportsByHourPage (Camilo Rey)
           ...
         }
         ```
-    ### Asynchronous UI rendering with FutureBuilder
-      description: This ensures smooth UI transitions between loading, successful load, and error states.
+### Asynchronous UI rendering with FutureBuilder
+
+       This ensures smooth UI transitions between loading, successful load, and error states.
   
         ```dart
         body: FutureBuilder(
@@ -399,7 +399,7 @@ ReportsByHourPage (Camilo Rey)
         )
         ```
     
-    ### Lazy list rendering of hourly entries
+### Lazy list rendering of hourly entries
        This produces UI elements only as they enter the viewport, reducing rendering cost and improving performance.
         ```dart
         ListView.builder(
@@ -418,7 +418,7 @@ ReportsByHourPage (Camilo Rey)
           },
         );
         ```
-  ### Complete _loadData logic including caching and fallback
+### Complete _loadData logic including caching and fallback
        This encapsulates full support for online, offline, fallback, and data persistence conditions.
       
         ```dart

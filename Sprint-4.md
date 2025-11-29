@@ -1093,12 +1093,13 @@ This business question focuses on identifying the weekdays in which a particular
 
 ### New View Implemented
 **liked_items_screen** (Camilo Rey)
-Screen that displays the items marked as “Like” by the user. It connects to the general feed data and filters those storedin liked_items. Supports offline mode (eventual connectivity) and local caching.
 
-features:
-    - Display items marked as "Like"
-    - Persistence using SharedPreferences
-    - Open detail screen when tapping on an item
+- Screen that displays the items marked as “Like” by the user. It connects to the general feed data and filters those storedin liked_items. Supports offline mode (eventual connectivity) and local caching.
+
+- features:
+*      Display items marked as "Like"
+*      Persistence using SharedPreferences
+*      Open detail screen when tapping on an item
 
 - caching: Allows access to favorite items even without an internet connection.
 

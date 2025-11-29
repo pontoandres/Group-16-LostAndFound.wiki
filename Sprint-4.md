@@ -18,7 +18,7 @@ Overall, the application offers a structured reporting and recovery process, sup
 
 ## Micro-optimizations
 
-### Item Detail Micro-optimization (Esteban Orjuela)
+## Item Detail Micro-optimization (Esteban Orjuela)
 
 The Item Detail Activity is responsible for rendering the full information of a selected lost item after the user taps on it in the main feed or My Reports screen. Although the screen only displays a single item, the initial implementation performed redundant computations and string operations during navigation, adding unnecessary work to the main thread.
 
@@ -260,20 +260,18 @@ class ItemDetailActivity : AppCompatActivity() {
 <img width="1793" height="412" alt="image" src="https://github.com/user-attachments/assets/c7cc4ef5-aabb-4317-981f-91f71db30e94" />
 
 - **Memory usage**: Slightly lower memory footprint
-- **Much lower GPU load. This means fewer bitmaps, textures, or UI elements being recreated unnecessarily.
+- **Much lower GPU load**: Fewer bitmaps, textures, or UI elements being recreated unnecessarily.
 - **String allocations**: 1 pre-computed string (reduced allocations)
 - **Intent lookups**: 1 bundle extraction (reduced method calls)
 - **Memory allocations**: 50% reduction, a clear improvement as lower “Others” means the app is releasing memory correctly.
 
-## Conclusion
+### Conclusion
 
 The micro-optimizations applied to the Item Detail Activity effectively eliminate unnecessary computational overhead that previously occurred during navigation and view initialization. By pre-computing strings, reducing Intent lookups, and optimizing object creation, the detail view becomes significantly lighter to render.
 
-The performance improvements demonstrate a clear reduction in onCreate execution time and memory allocations, with frame drops eliminated during navigation. This confirms that small, targeted optimizations—when applied to frequently accessed views—can yield substantial improvements in both responsiveness and rendering stability.
+The performance improvements demonstrate a clear reduction in the memory allocations, especially Graphics and Others memory, with frame drops eliminated during navigation. This confirms that this small targeted optimization can yield substantial improvements in both responsiveness and rendering stability.
 
-Overall, the optimization aligns the Item Detail Activity with Android's best performance practices and contributes to a more fluid user experience across the entire Lost and Found application.
-
-### Home Screen Micro-optimization (Ponto Andrés Moreno)
+## Home Screen Micro-optimization (Ponto Andrés Moreno)
 
 This micro-optimization focuses on improving CPU usage and main-thread stability in the Home screen, specifically during the data-loading sequence for the feed of lost items. The original implementation performed all operations (network fetch, profile fetch, and item–profile merging) on the same coroutine context, causing noticeable CPU spikes and increased thread activity during navigation.
 

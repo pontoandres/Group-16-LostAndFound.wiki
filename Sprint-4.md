@@ -367,48 +367,48 @@ Cleans up timers and real-time channels on widget destruction to prevent memory 
    
  This feature enables the page to show analytics even without internet.
       
-      ```dart
-        final cached = prefs.getString(_cacheKey);
-        if (cached != null) {
-          return List<Map<String, dynamic>>.from(json.decode(cached));
-        }
-      ```
+```dart
+   final cached = prefs.getString(_cacheKey);
+   if (cached != null) {
+      return List<Map<String, dynamic>>.from(json.decode(cached));
+     }
+```
 
 **Cache update after successful RPC call**
 
    This stores the latest data locally to support offline use.
       
-        ```dart
-        await prefs.setString(_cacheKey, json.encode(list));
-        ```
+```dart
+   await prefs.setString(_cacheKey, json.encode(list));
+```
     
 **Connectivity check before loading data**
       
-        ```dart
-        final connectivity = await Connectivity().checkConnectivity();
-        if (connectivity == ConnectivityResult.none) {
-          ...
-        }
-        ```
+```dart
+   final connectivity = await Connectivity().checkConnectivity();
+   if (connectivity == ConnectivityResult.none) {
+      ...
+     }
+```
 
 **Asynchronous UI rendering with FutureBuilder**
 
-       This ensures smooth UI transitions between loading, successful load, and error states.
+This ensures smooth UI transitions between loading, successful load, and error states.
   
-        ```dart
+```dart
         body: FutureBuilder(
           future: _loadData(),
           builder: (context, snapshot) {
             ...
           },
         )
-        ```
+```
     
 **Lazy list rendering of hourly entries**
 
-       This produces UI elements only as they enter the viewport, reducing rendering cost and improving performance.
+This produces UI elements only as they enter the viewport, reducing rendering cost and improving performance.
 
-        ```dart
+```dart
         ListView.builder(
           itemCount: data.length,
           itemBuilder: (context, index) {
@@ -424,13 +424,13 @@ Cleans up timers and real-time channels on widget destruction to prevent memory 
             );
           },
         );
-        ```
+```
 
 **Complete _loadData logic including caching and fallback**
 
-       This encapsulates full support for online, offline, fallback, and data persistence conditions.
+This encapsulates full support for online, offline, fallback, and data persistence conditions.
       
-        ```dart
+```dart
         Future<List<Map<String, dynamic>>> _loadData() async {
           final prefs = await SharedPreferences.getInstance();
           final connectivity = await Connectivity().checkConnectivity();
@@ -449,7 +449,7 @@ Cleans up timers and real-time channels on widget destruction to prevent memory 
           await prefs.setString(_cacheKey, json.encode(list));
           return list;
         }
-        ```
+```
 
 
 # Micro-optimizations with profiling before/after.

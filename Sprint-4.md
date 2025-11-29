@@ -632,6 +632,171 @@ order by favorites_count desc;
 
 <img width="1219" height="820" alt="Screenshot 2025-11-29 002502" src="https://github.com/user-attachments/assets/db4e9eb8-537f-409c-a4cb-29391ecf7e87" />
 
+### List of Implemented Features (Reyes, Juan Andres)
+#### 1. Offline Claims System (Local Queue + Automatic Sync)
+
+A full offline-first workflow was implemented for the Claim feature.
+
+Local Persistence
+
+New Room table: pending_claims
+
+Stores claims that failed to upload when offline
+
+Automatically assigned fields:
+
+upload_type = "offline"
+
+verification_code
+
+created_at
+
+Automatic Sync
+
+Implemented a ConnectivityReceiver BroadcastReceiver
+
+Detects when the device reconnects
+
+Uploads all pending claims to Supabase
+
+Deletes each claim from Room after successful upload
+
+Serialisation + DTO Layer
+
+Added ClaimUploadOff DTO with @Serializable
+
+Ensures column mapping to Supabase (verification_code, upload_type, etc.)
+
+Concurrency Mechanisms Demonstrated
+
+Coroutines (IO dispatcher) for uploading and deleting
+
+BroadcastReceiver callback used for connectivity change
+
+Flow indirectly (connectivity system in Home)
+
+#### 2. Recently Viewed Feature (Cache + Expiry + UI)
+
+A complete Recently Viewed system was implemented.
+
+Local Cache
+
+Stored using Android DataStore (Preferences)
+
+Entry saved every time the user opens ItemDetail screen
+
+Always maintains maximum of 10 items
+
+Automatic Expiry
+
+Each entry stores a timestamp
+
+Items older than 14 days are removed when loading the cache
+
+New UI Screen
+
+New screen: RecentlyViewedActivity
+
+New RecyclerView + Adapter to display cached items
+
+Fully integrated into navigation drawer
+
+Concurrency Demonstrated
+
+Coroutines (IO + Main) for reading/writing DataStore
+
+Debounced search available in Home shows RxJava integration
+
+#### 3. Offline-Aware Home Feed (Banner + Worker Requeue)
+Offline Banner
+
+When Supabase fetch fails:
+
+Shows a visible offline banner
+
+Hides main feed UI
+
+Prevents fallback to cached items (keeps caching exclusive to Recently Viewed)
+
+Connectivity-Linked Background Jobs
+
+When internet returns, Home:
+
+Re-enqueues two background workers:
+
+enqueueBqRefreshLast30Days()
+
+enqueueBqRefreshTopFavoritedCategories()
+
+Concurrency Demonstrated
+
+Flow via ConnectivityMonitor.observe()
+
+Coroutines for feed loading
+
+RxJava for search
+
+#### 4. Notifications Module (Remote + Local Cache + Offline Pull)
+
+A complete pull-based notification system was added.
+
+Remote Notifications Table (Supabase)
+
+Columns:
+| id | user_id | title | message | highlight | is_read | created_at |
+
+Local Notification Cache (Room)
+
+New Room entity: NotificationEntity
+
+New DAO for storing 1:1 mapped remote notifications
+
+Cache cleared+rewritten on each refresh
+
+Offline Pull Queue
+
+New Room table: pending_notification_fetch
+
+When opening Notification screen offline:
+
+A fetch request is saved
+
+Shown a banner instead of list
+
+Refresh Pattern
+
+Pull-to-refresh implemented via SwipeRefreshLayout
+
+When refresh pressed:
+
+If offline → show banner + load cached
+
+If online → fetch remote → update cache → update UI
+
+Connectivity Integration
+
+When connectivity is restored, deferred fetch can run (future-proofed)
+
+DTO Layer
+
+NotificationRemote (Supabase → app)
+
+NotificationUi (UI model)
+
+Extension converters added:
+
+NotificationRemote.toUi()
+
+NotificationEntity.toUi()
+
+Concurrency Demonstrated
+
+Coroutines for fetching + caching
+
+Room for local storage
+
+BroadcastReceiver for handling pending fetches
+
 ## BQ
 
 ### BQ1 – How can users view and manage their own reported lost items? (Esteban Orjuela)

@@ -1008,4 +1008,26 @@ The result is returned as a table containing two columns:
 `total_reports`: the total number of reports created during that hour.
 Finally, execution permissions are granted to the anon and authenticated roles, allowing both authenticated users and client applications to query this information from the mobile interface.
 
+### Longest Unclaimed Items (Manolo Hernandez)
+
+### BQ: Which lost items have remained unclaimed for the longest time?  
+This business question aims to identify all items that have been reported but have not been claimed after an extended period. Understanding which objects remain unclaimed for the longest time allows administrators to make informed decisions, such as planning cleaning cycles, notifying users about forgotten belongings, and increasing campus awareness regarding responsible item recovery.
+
+### New View Implemented  
+**Long-Unclaimed Items Screen**  
+A dedicated screen that displays items sorted by how long they have been unclaimed, using the `created_at` timestamp to determine the age of each record.
+
+### Value and Purpose  
+- Operational efficiency: Helps campus staff identify items that may need relocation, archival, or disposal.  
+- User awareness: Encourages students to check the lost-and-found inventory before replacing items.  
+- Sustainability: Reduces waste by increasing the likelihood that lost belongings are recovered.  
+- Data transparency: Provides visibility into system backlog and trends in retrieval times.
+
+### Technical Implementation Summary  
+- Query implemented using Supabase, sorting items by `created_at` in ascending order.  
+- New UI created under `presentation/statistics/long_unclaimed_items_page.dart`.  
+- Navigation option added in the Drawer using the `AppRoutes.longUnclaimedItems` route.  
+- View displays each item with its title, location, description, and the number of days it has remained unclaimed.
+
+
 

@@ -18,126 +18,113 @@ Overall, the application offers a structured reporting and recovery process, sup
 # Flutter App
 
 ## List of implemented features.
+
 ### FeedPage
 
-This screen implements asynchronous data loading, selective UI rebuilds, image caching, time-based contextual prompts, pull-to-refresh behavior, and structured navigation. These mechanisms ensure efficient interaction with the feed without blocking the main thread.
+This screen implements asynchronous data loading, selective UI rebuilds, image caching, contextual time-based prompts, pull-to-refresh behavior, and structured navigation. These mechanisms ensure efficient interaction with the feed without blocking the main thread.
 
-Selective Rebuilds Using Reactive State Observation
+**Selective rebuilds via reactive state observation**
 
-``dart
+```dart
 final items = context.select<FeedViewModel, List<FeedItem>>((vm) => vm.items);
 final isLoading = context.select<FeedViewModel, bool>((vm) => vm.isLoading);
 final error = context.select<FeedViewModel, String?>((vm) => vm.error);
+```
 
-``
+This feature limits widget reconstruction to only the fields that change, reducing CPU work and improving scroll stability.
 
-This function limits widget rebuilds to only the fields that change, reducing CPU usage and improving scroll stability.
+**Image caching for reduced network and GPU load**
 
-
-` ... Image caching to reduce network and GPU load
-
-``dart
+```dart
 CachedNetworkImage(
-imageUrl: it.imageUrl!,
-width: 56,
-height: 56,
-fit: BoxFit.cover,
-placeholder: (_, __) => const CircularProgressIndicator(strokeWidth: 2),
-errorWidget: (_, __, ___) => const Icon(Icons.broken_image),
+  imageUrl: it.imageUrl!,
+  width: 56,
+  height: 56,
+  fit: BoxFit.cover,
+  placeholder: (_, __) => const CircularProgressIndicator(strokeWidth: 2),
+  errorWidget: (_, __, ___) => const Icon(Icons.broken_image),
 );
-``
+```
 
-This function retrieves images from the cache when they are available, reducing decoding costs and preventing freezes during scrolling.
+This feature retrieves images from cache when available, lowering decoding cost and preventing jank during scrolling.
 
-Asynchronous post-frame contextual warning
+**Post-frame asynchronous contextual warning**
 
-``dart
+```dart
 WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowNightWarning());
+```
 
-` ...
+This feature schedules a night-time warning after the first frame is rendered, avoiding delays during initial paint.
 
-```````````````````````````
+**Time-based evaluation for contextual prompts**
 
-``````````````````````
-
-```````````````````
-
-````````````` ```
-
-This function schedules a nightly warning after rendering the first frame, preventing delays during the initial painting.
-
-Time-based evaluation for contextual messages
-
-``dart
+```dart
 if (now.hour >= 18) {
-messenger.showMaterialBanner(...);
-
+  messenger.showMaterialBanner(...);
 }
 ```
 
-This function evaluates the device's time to display a non-blocking contextual message.
+This feature evaluates device time to display a non-blocking contextual message.
 
-Asynchronous data reloading with pull-to-refresh function
+**Pull-to-refresh asynchronous data reload**
 
-``dart
+```dart
 RefreshIndicator(
-onRefresh: () => context.read<FeedViewModel>().load(),
+  onRefresh: () => context.read<FeedViewModel>().load(),
 );
-``
+```
 
-This function updates the feed using an asynchronous data load operation without stopping the UI thread.
+This feature updates the feed through an asynchronous data load operation without halting the UI thread.
 
+**Navigation to the reporting screen with post-return reload**
 
-` ... Navigation to the Reports Screen with Reload After Return
-
-``dart
+```dart
 Navigator.pushNamed(context, AppRoutes.lostReport)
-.then((_) => context.read<FeedViewModel>().load());
+  .then((_) => context.read<FeedViewModel>().load());
+```
 
-``
+This feature triggers a new data fetch after returning from the reporting page.
 
-This function triggers a new data retrieval after returning from the reports page.
+**Navigation to analytics modules**
 
-Navigation to Analytics Modules
-
-``dart
+```dart
 ListTile(
-leading: const Icon(Icons.access_time),
-title: const Text('Hourly Reports'),
-onTap: () {
-Navigator.pop(context);
-Navigator.pushNamed(context, AppRoutes.reportsByHour);
-},
+  leading: const Icon(Icons.access_time),
+  title: const Text('Reports by Hour'),
+  onTap: () {
+    Navigator.pop(context);
+    Navigator.pushNamed(context, AppRoutes.reportsByHour);
+  },
 );
+```
 
-``
+This feature provides structured access to analytical screens without interrupting ongoing feed processes.
 
-This function allows access to analytics screens without interrupting ongoing feed processes.
+**Asynchronous list rendering with cached components**
 
-Asynchronous List Representation with Cached Components
-
-``dart
+```dart
 return ListView.separated(
-padding: const EdgeInsets.all(12),
-itemCount: items.length,
-itemBuilder: (_, i) {
-final it = items[i];
-return Card(
-child: ListTile(
-leading: CachedNetworkImage(...),
-title: Text(it.title),
-subtitle: Text([
-it.location,
-it.category,
-it.createdAt.toLocal().toString(),
-].where((e) => e != null && e.isNotEmpty).join(' · ')),
-),
+  padding: const EdgeInsets.all(12),
+  itemCount: items.length,
+  itemBuilder: (_, i) {
+    final it = items[i];
+    return Card(
+      child: ListTile(
+        leading: CachedNetworkImage(...),
+        title: Text(it.title),
+        subtitle: Text([
+          it.location,
+          it.category,
+          it.createdAt.toLocal().toString(),
+        ].where((e) => e != null && e.isNotEmpty).join(' · ')),
+      ),
+    );
+  },
 );
-},
-);
-``
+```
 
-This function constructs list items using deferred construction and caching, minimizing the workload per frame.
+This feature efficiently constructs list items using lazy building and cached resources, minimizing per-frame workload.
+
 
 
 

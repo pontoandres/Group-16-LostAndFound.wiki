@@ -997,6 +997,32 @@ The new My Reports screen provides users with a centralized place to review all 
 
 From a technical perspective, this view is powered by the concurrency and connectivity mechanisms implemented in its ViewModel. Asynchronous operations ensure that loading the user’s content does not freeze the interface, while isolate-based JSON decoding prevents heavy parsing from affecting rendering performance. Meanwhile, the eventual connectivity pipeline allows the screen to operate even when offline and seamlessly refresh itself once the device reconnects.
 
+Shows that the screen loads data using async operations and does not block the UI thread
+```dart
+create: (_) => MyReportsViewModel(
+  client: Supabase.instance.client,
+  connectivity: Connectivity(),
+)..load(),
+```
+
+Demonstrates the app’s ability to continue functioning without network access and inform the user.
+```dart
+if (isOffline)
+  Container(
+    width: double.infinity,
+    color: Colors.orange.shade200,
+    padding: const EdgeInsets.all(8),
+    child: const Text(
+      'You are offline. Showing cached reports.',
+      textAlign: TextAlign.center,
+    ),
+  ),
+```
+This shows micro-optimization to avoid unnecessary rebuilds when only part of the ViewModel changes.
+```dart
+final items =
+    context.select<MyReportsViewModel, List<FeedItem>>((vm) => vm.items);
+```
 This results in a smooth, stable, and user-friendly experience that remains fully functional regardless of network conditions, making the My Reports view a valuable addition to GoatFound’s navigation flow and fulfilling the sprint requirements for concurrency and connectivity.
 <img width="300" height="665" alt="image" src="https://github.com/user-attachments/assets/ece847ff-bc46-4894-80ce-2acca90406f0" />
 
@@ -1072,6 +1098,19 @@ My Weekly Loss Pattern Screen
 A dedicated screen that displays, for the currently authenticated user, how many lost-item reports have been created on each weekday. The view presents a list of days from Monday to Sunday, each accompanied by a count of reports and a visual bar indicating its relative frequency. This allows the user to quickly see which days of the week are most “critical” in terms of personal item loss.
 <img width="300" height="665" alt="image" src="https://github.com/user-attachments/assets/9ceb8286-12b8-4d42-9c6c-c0ea90c285e4" />
 
+Asynchronous loading and concurrency using compute()
+```dart
+final response = await client
+    .from('lost_items')
+    .select('lost_at, lost_date, created_at')
+    .eq('user_id', userId);
+
+final rawStats = await compute(
+  _computeWeekdayCounts,
+  jsonEncode(response),
+);
+```
+
 
 ### Value and Purpose
 
@@ -1082,6 +1121,12 @@ A dedicated screen that displays, for the currently authenticated user, how many
 * UX and notification strategy: Can be leveraged to design smarter reminders or tips (for example, sending gentle notifications on the user’s historically “riskier” days).
 
 * Data-driven storytelling: Provides a clear, user-centric visualization that makes the app feel smarter and more personalized.
+
+Weekday aggregation logic executed inside the isolate
+```dart
+final weekday = dateTime.weekday; // 1 = Monday ... 7 = Sunday
+counters[weekday] = (counters[weekday] ?? 0) + 1;
+```
 
 ### Technical Implementation Summary
 

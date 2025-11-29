@@ -951,6 +951,17 @@ Overall, the optimization aligns the Match Detail page with Flutter’s best per
 ## New Functionalities: Local Storage and Eventual Connectivity (Manolo Hernandez)
 
 The new “Recently Viewed Items” screen introduces a fully offline-capable feature built around a local-storage–first architecture combined with an eventual-connectivity strategy. Every time a user opens an item, a lightweight record is immediately written to local storage using SharedPreferences, allowing the app to persist a history of recently viewed posts without requiring network access. When the screen is opened, this locally stored list is displayed instantly, guaranteeing fast loading times even in offline scenarios. In parallel, the feature leverages an eventual connectivity mechanism: after showing the cached list, the app asynchronously checks for network availability and, if connected, retrieves the latest versions of those items from Supabase. Once fresh data is fetched, the cache is automatically updated in the background, ensuring the user always receives the most up-to-date information without experiencing delays or interruptions. This approach provides a smooth, resilient user experience that remains functional both online and offline, fully addressing the sprint requirements for local storage and eventual connectivity.
+## Snippets
+### Local Storage
+```dart
+// Load cached items stored locally in SharedPreferences
+items = await _service.loadCached();
+notifyListeners();
+
+// After receiving fresh data from Supabase, update the local cache
+await _service.overwriteCache(fresh);
+```
+### Eventual conectivity
 
 ## New Functionalities: Concurrency and Eventual Connectivity (Laura Valentina Cerón)
 

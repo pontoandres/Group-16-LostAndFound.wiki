@@ -1029,5 +1029,41 @@ A dedicated screen that displays items sorted by how long they have been unclaim
 - Navigation option added in the Drawer using the `AppRoutes.longUnclaimedItems` route.  
 - View displays each item with its title, location, description, and the number of days it has remained unclaimed.
 
+# Weekly Loss Pattern per User (Laura Valentina Cerón)
+
+### BQ: On which days of the week does a specific user lose the most items?
+
+This business question focuses on identifying the weekdays in which a particular user is more prone to losing objects. By analyzing the distribution of lost reports across the days of the week (using lost_at, lost_date, and created_at), the system can uncover personal behavioral patterns, such as whether the user tends to lose items more frequently on Mondays, during mid-week, or near the weekend. This information is useful both for user feedback and for understanding temporal trends in usage of the GoatFound platform.
+
+### New View Implemented
+
+My Weekly Loss Pattern Screen
+
+A dedicated screen that displays, for the currently authenticated user, how many lost-item reports have been created on each weekday. The view presents a list of days from Monday to Sunday, each accompanied by a count of reports and a visual bar indicating its relative frequency. This allows the user to quickly see which days of the week are most “critical” in terms of personal item loss.
+
+### Value and Purpose
+
+* Personal awareness: Helps users understand on which days they are more likely to lose items, encouraging more careful behavior during those periods.
+
+* Behavioral insight: Reveals temporal patterns in individual loss activity (e.g., peaks on exam days or specific weekdays).
+
+* UX and notification strategy: Can be leveraged to design smarter reminders or tips (for example, sending gentle notifications on the user’s historically “riskier” days).
+
+* Data-driven storytelling: Provides a clear, user-centric visualization that makes the app feel smarter and more personalized.
+
+### Technical Implementation Summary
+
+* Supabase query filters records from the lost_items table by user_id and selects the fields lost_at, lost_date, and created_at to derive the weekday for each report.
+
+* Concurrency: The weekday aggregation logic is executed in a background isolate using compute() in MyLossWeekPatternViewModel, preventing heavy JSON parsing and counting from blocking the UI thread.
+
+* New UI created under presentation/my_loss_week_pattern/my_loss_week_pattern_page.dart.
+
+* Routing: A new route constant AppRoutes.myLossWeekPattern was added to AppRoutes, and the screen is registered in the routes map.
+
+* Navigation: A menu option was added in the Drawer to open the My Weekly Loss Pattern screen via Navigator.pushNamed(context, AppRoutes.myLossWeekPattern).
+
+* Visualization: The view displays each weekday with its corresponding number of reports, along with a LinearProgressIndicator that visually compares the relative frequency of losses across the week.
+
 
 

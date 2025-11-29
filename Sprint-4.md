@@ -380,7 +380,30 @@ This required:
 - A chart visualization in Supabase Studio  
 
 #### SQL – Favorites Table
+```sql
+create table if not exists favorites (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  item_id uuid not null references public.lost_items(id) on delete cascade,
+  created_at timestamptz default now()
+);
+```
 
+#### SQL – Aggregation View
+```sql
+create or replace view v_top_favorited_categories_30d as
+select
+  coalesce(li.category, 'Uncategorized') as category,
+  count(*)::bigint as favorites_count
+from favorites f
+join lost_items li on li.id = f.item_id
+where f.created_at >= now() - interval '30 days'
+group by coalesce(li.category, 'Uncategorized')
+order by favorites_count desc;
+
+```
+#### Chart example:
+[insert screenshot of BQ bar chart here]
 
 
 ## BQ

@@ -284,10 +284,11 @@ This allows:
 This significantly reduces CPU jitter and thread spikes, as observed in the before/after Live Telemetry captures.
 
 **Before optimization:**  
-[insert telemetry screenshot BEFORE here]
+<img width="1805" height="889" alt="Screenshot 2025-11-29 015008" src="https://github.com/user-attachments/assets/2fab61c7-2190-4fe9-b568-98ca2650fa6f" />
 
 **After optimization:**  
-[insert telemetry screenshot AFTER here]
+<img width="1789" height="878" alt="Screenshot 2025-11-29 015228" src="https://github.com/user-attachments/assets/9ee6b159-5078-47b0-9737-372fbda4754d" />
+
 
 ```kotlin
 val lostItems = withContext(Dispatchers.IO) {
@@ -500,7 +501,8 @@ order by favorites_count desc;
 
 ```
 #### Chart example:
-[insert screenshot of BQ bar chart here]
+
+<img width="1219" height="820" alt="Screenshot 2025-11-29 002502" src="https://github.com/user-attachments/assets/db4e9eb8-537f-409c-a4cb-29391ecf7e87" />
 
 
 ## BQ

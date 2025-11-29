@@ -671,6 +671,57 @@ In the optimized version, the use of CachedNetworkImage completely eliminates th
 
 The timeExtentMicros parameter also demonstrates the overall improvement. In the unoptimized profile, 5,917,873 microseconds of activity are recorded, while in the improved profile, this figure drops to 4,122,441 microseconds. The difference confirms that the total execution time associated with intensive operations was reduced after the intervention, decreasing both overall latency and the overhead of the main isolate. Furthermore, the stackDepth value remained constant, indicating that the reduction in workload did not result from shallow execution but rather from an objective decrease in the number of operations evaluated.
 
+### New View Implemented
+
+**liked_items_screen** (Camilo Rey)
+
+![Imagen de WhatsApp 2025-11-28 a las 23 10 52_38688226](https://github.com/user-attachments/assets/becdecbc-e2b2-4237-8941-416450ecd9f9)
+
+The "Items I Like" screen was implemented by retrieving a list of item IDs previously stored in local storage (SharedPreferences) with the key like_items. When the screen initializes, these IDs are cross-referenced with the in-memory list of feed items provided by the FeedViewModel. If the view model is empty, due to lack of connectivity or missing data, the screen falls back to a locally cached copy of the feed, which is deserialized and filtered. This ensures that the UI can display the items I like even without an active internet connection. The process avoids unnecessary network calls, leverages local JSON decoding to reconstruct FeedItem objects, and keeps the UI responsive through state updates in setState. Navigation to the item details screen is handled by a named path using Navigator.pushNamed.
+
+
+ Screen that displays the items marked as “Like” by the user. It connects to the general feed data and filters those storedin liked_items. Supports offline mode (eventual connectivity) and local caching.
+
+ features:
+*      Display items marked as "Like"
+*      Persistence using SharedPreferences
+*      Open detail screen when tapping on an item
+
+ caching: Allows access to favorite items even without an internet connection.
+
+   
+
+```
+ final cached = prefs.getString('feed_cache');
+   if (cached != null) {
+      final decoded = json.decode(cached) as List;
+      final fromCache = decoded.map((e) => FeedItem.fromJson(e)).toList();
+      likedItems = fromCache.where((item) => likedIds.contains(item.id)).toList();
+ }
+```
+
+ eventual_connectivity:
+   
+      Ensures the screen works even when there's no internet.
+      If feed data is not available, it uses the cached data instead.
+    
+```
+  if (allItems.isNotEmpty) {
+     likedItems = allItems.where((item) => likedIds.contains(item.id)).toList();
+     } else {
+       // Offline mode
+      final cached = prefs.getString('feed_cache');
+      ...
+ }
+```
+navigation
+   
+Opens the detail screen for the lost item that was marked as "Like".
+
+```
+Navigator.pushNamed(context, '/match_detail', arguments: item);
+```
+
 ## Micro-optimization Lost Report (Manolo Hernandez)
 The initial profiling of the Report Lost Item module showed frequent spikes in the UI
 Frame Time and CPU activity while the user typed in any of the text fields. The timeline
@@ -1091,50 +1142,6 @@ A dedicated screen that displays items sorted by how long they have been unclaim
 
 This business question focuses on identifying the weekdays in which a particular user is more prone to losing objects. By analyzing the distribution of lost reports across the days of the week (using lost_at, lost_date, and created_at), the system can uncover personal behavioral patterns, such as whether the user tends to lose items more frequently on Mondays, during mid-week, or near the weekend. This information is useful both for user feedback and for understanding temporal trends in usage of the GoatFound platform.
 
-### New View Implemented
-**liked_items_screen** (Camilo Rey)
-
-- Screen that displays the items marked as “Like” by the user. It connects to the general feed data and filters those storedin liked_items. Supports offline mode (eventual connectivity) and local caching.
-
-- features:
-*      Display items marked as "Like"
-*      Persistence using SharedPreferences
-*      Open detail screen when tapping on an item
-
-- caching: Allows access to favorite items even without an internet connection.
-
-   
-
-```
- final cached = prefs.getString('feed_cache');
-   if (cached != null) {
-      final decoded = json.decode(cached) as List;
-      final fromCache = decoded.map((e) => FeedItem.fromJson(e)).toList();
-      likedItems = fromCache.where((item) => likedIds.contains(item.id)).toList();
- }
-```
-
-- eventual_connectivity:
-   
-      Ensures the screen works even when there's no internet.
-      If feed data is not available, it uses the cached data instead.
-    
-```
-  if (allItems.isNotEmpty) {
-     likedItems = allItems.where((item) => likedIds.contains(item.id)).toList();
-     } else {
-       // Offline mode
-      final cached = prefs.getString('feed_cache');
-      ...
- }
-```
-- navigation
-   
-Opens the detail screen for the lost item that was marked as "Like".
-
-```
-Navigator.pushNamed(context, '/match_detail', arguments: item);
-```
 
 
 My Weekly Loss Pattern Screen

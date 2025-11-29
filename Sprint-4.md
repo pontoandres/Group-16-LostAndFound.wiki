@@ -635,9 +635,9 @@ order by favorites_count desc;
 ### List of Implemented Features (Juan Andres Reyes)
 
 <hr>
-<h2><strong>1. Recently Viewed Feature (Cache + Expiry + UI)</strong></h2>
+<h3><strong>1. Recently Viewed Feature (Cache + Expiry + UI)</strong></h3>
 <p>A complete Recently Viewed system was implemented.</p>
-<h3><strong>Local Cache</strong></h3>
+<h4><strong>Local Cache</strong></h4>
 <ul>
 <li>
 <p>Stored using <strong>Android DataStore (Preferences)</strong></p>
@@ -649,7 +649,7 @@ order by favorites_count desc;
 <p>Keeps a maximum of <strong>10 items</strong></p>
 </li>
 </ul>
-<h3><strong>Automatic Expiry</strong></h3>
+<h4><strong>Automatic Expiry</strong></h4>
 <ul>
 <li>
 <p>Each stored entry contains a timestamp</p>
@@ -658,7 +658,7 @@ order by favorites_count desc;
 <p>Items older than <strong>14 days</strong> are removed automatically when loading the cache</p>
 </li>
 </ul>
-<h3><strong>New UI Screen</strong></h3>
+<h4><strong>New UI Screen</strong></h4>
 <ul>
 <li>
 <p>New screen: <strong>RecentlyViewedActivity</strong></p>
@@ -670,7 +670,7 @@ order by favorites_count desc;
 <p>Integrated into the <strong>navigation drawer</strong></p>
 </li>
 </ul>
-<h3><strong>Concurrency Demonstrated</strong></h3>
+<h4><strong>Concurrency Demonstrated</strong></h4>
 <ul>
 <li>
 <p><strong>Coroutines</strong> (IO + Main) for save/load operations</p>
@@ -680,8 +680,8 @@ order by favorites_count desc;
 </li>
 </ul>
 <hr>
-<h2><strong>2. Offline-Aware Home Feed (Banner + Worker Requeue)</strong></h2>
-<h3><strong>Offline Banner</strong></h3>
+<h3><strong>2. Offline-Aware Home Feed (Banner + Worker Requeue)</strong></h3>
+<h4><strong>Offline Banner</strong></h4>
 <p>When the Supabase fetch fails:</p>
 <ul>
 <li>
@@ -694,7 +694,7 @@ order by favorites_count desc;
 <p>Cached items are <em>not</em> shown here (kept exclusive to Recently Viewed)</p>
 </li>
 </ul>
-<h3><strong>Connectivity-Linked Background Jobs</strong></h3>
+<h4><strong>Connectivity-Linked Background Jobs</strong></h4>
 <p>When the device reconnects:</p>
 <ul>
 <li>
@@ -709,7 +709,7 @@ order by favorites_count desc;
 </ul>
 </li>
 </ul>
-<h3><strong>Concurrency Demonstrated</strong></h3>
+<h4><strong>Concurrency Demonstrated</strong></h4>
 <ul>
 <li>
 <p><strong>Flow</strong> via <code>ConnectivityMonitor.observe()</code></p>
@@ -722,10 +722,10 @@ order by favorites_count desc;
 </li>
 </ul>
 <hr>
-<h2><strong>3. Notifications Module (Remote + Local Cache + Offline Pull)</strong></h2>
+<h3><strong>3. Notifications Module (Remote + Local Cache + Offline Pull)</strong></h3>
 <p>A complete pull-based notification system was added.</p>
 <hr>
-<h3><strong>Remote Notifications Table (Supabase)</strong></h3>
+<h4><strong>Remote Notifications Table (Supabase)</strong></h4>
 
 Column | Type
 -- | --
@@ -936,8 +936,8 @@ The challenge is ensuring that:</p>
 </ul>
 <p>This ensures reliability, trust, and a seamless experience across variable network conditions.</p>
 <hr>
-<h2><strong>Technical Implementation</strong></h2>
-<h3><strong>1. Remote Notifications Table (Supabase)</strong></h3>
+<h3><strong>Technical Implementation</strong></h3>
+<h4><strong>1. Remote Notifications Table (Supabase)</strong></h4>
 <p>A dedicated table in Supabase stores all notifications targeted to users, containing:</p>
 <ul>
 <li>

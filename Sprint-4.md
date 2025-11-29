@@ -458,7 +458,7 @@ The comparison between the pre-optimization and post-optimization profiles shows
 ## Micro-optimization Match Detail (Laura V Cerón)
 The Match Detail module is responsible for rendering the full information of a selected FeedItem after the user taps on it in the main feed. Although the screen only displays a single item, the initial implementation performed redundant computations and recreated multiple widget trees during navigation, adding unnecessary work to the main thread.
 
-##Snippet implementation:
+## Snippet implementation:
 ```dart
 class ItemDescriptionScreen extends StatelessWidget {
   final FeedItem item;
@@ -561,8 +561,8 @@ class ItemDescriptionScreen extends StatelessWidget {
 
 ```
 
-##Performance Comparison (Before vs After)
-Before Optimization — High UI/Raster Time Spikes
+## Performance Comparison (Before vs After)
+### Before Optimization — High UI/Raster Time Spikes
 
 The initial DevTools capture for the Match Detail screen shows multiple red jank frames and several UI and Raster frame bars exceeding the recommended thresholds (13–16 ms).
 Despite being a relatively simple view, the screen still exhibited computational overhead during navigation, as shown by:
@@ -582,7 +582,7 @@ Interpretation of the graph:
 The tall red bars (slow frames) indicate sections where the main thread was overloaded during layout/paint of the detail view, typically during rapid push/pop navigation.
 A performance inspection using Flutter DevTools revealed avoidable rebuilds, inefficient argument handling, and excessive work performed inside the build() method. The micro-optimizations implemented address these bottlenecks and significantly reduce UI load during detail view rendering.
 
-After Optimization 
+### After Optimization 
 
 The second capture shows a marked improvement in rendering stability.
 Frame times remain consistently below the 8–10 ms range, and no critical jank spikes appear.

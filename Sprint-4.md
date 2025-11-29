@@ -346,12 +346,74 @@ private fun loadLostItems() {
 In this version, the mapping step has quadratic behavior in the worst case (L items × P profiles per search), and this work runs on the Default dispatcher but still shows up as CPU spikes in the profiler.
 
 ### After optimization — O(P + L) using a hash map
+```kotlin
+private fun loadLostItems() {
+    lifecycleScope.launch {
+        try {
+            // 1. Supabase calls on IO dispatcher
+            val lostItems = withContext(Dispatchers.IO) {
+                SupabaseProvider.client.postgrest["lost_items"].select().decodeList<LostItem>()
+            }
+            val profiles = withContext(Dispatchers.IO) {
+                SupabaseProvider.client.postgrest["profiles"].select().decodeList<Profile>()
+            }
+
+            // 2. CPU work on Default dispatcher (OPTIMIZED VERSION)
+            val mergedItems = withContext(Dispatchers.Default) {
+                // Build a map id -> profile once (O(P))
+                val profilesById = profiles.associateBy { it.id }
+
+                // Each item does an O(1) lookup
+                lostItems.map { item ->
+                    val user = profilesById[item.userId]
+                    item.copy(legacyPostedBy = user?.name ?: "Unknown")
+                }
+            }
+
+            // 3. Back to Main for UI updates
+            adapter.submitList(mergedItems)
+        } catch (e: Exception) {
+            val cached = com.example.lostandfound.data.ItemCache.loadAll(this@HomeActivity)
+            if (cached.isNotEmpty()) {
+                adapter.submitList(cached)
+                Toast.makeText(
+                    applicationContext,
+                    "Loaded cached items (offline mode)",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                Toast.makeText(
+                    applicationContext,
+                    "No cached items available",
+                    Toast.LENGTH_SHORT
+                ).show()
+                android.util.Log.e("HomeActivity", "Error loading lost items", e)
+                Toast.makeText(
+                    this@HomeActivity,
+                    "Error loading items: ${e.message}",
+                    Toast.LENGTH_SHORT
+                ).show()
+                e.printStackTrace()
+            }
+        }
+    }
+}
+
+```
+
+By replacing the repeated profiles.find { ... } calls with a single associateBy + dictionary lookup:
+
+The CPU cost of the mapping step drops from O(L × P) to O(P + L).
+
+The profiler shows fewer spikes on the DefaultDispatcher-worker-* threads.
+
+Transitions between Home → Notifications → History → Favorites feel smoother because less background CPU work is needed to prepare the list.
 
 **Before optimization:**  
-<img width="1805" height="889" alt="Screenshot 2025-11-29 015008" src="https://github.com/user-attachments/assets/2fab61c7-2190-4fe9-b568-98ca2650fa6f" />
+<img width="1805"  alt="Screenshot 2025-11-29 015008" src="https://github.com/user-attachments/assets/2fab61c7-2190-4fe9-b568-98ca2650fa6f" />
 
 **After optimization:**  
-<img width="1789" height="878" alt="Screenshot 2025-11-29 015228" src="https://github.com/user-attachments/assets/9ee6b159-5078-47b0-9737-372fbda4754d" />
+<img width="1789"  alt="Screenshot 2025-11-29 015228" src="https://github.com/user-attachments/assets/9ee6b159-5078-47b0-9737-372fbda4754d" />
 
 
 ```kotlin

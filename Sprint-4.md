@@ -677,23 +677,23 @@ The timeExtentMicros parameter also demonstrates the overall improvement. In the
 
 ![Imagen de WhatsApp 2025-11-28 a las 23 10 52_38688226](https://github.com/user-attachments/assets/becdecbc-e2b2-4237-8941-416450ecd9f9)
 
-The "Items I Like" screen was implemented by retrieving a list of item IDs previously stored in local storage (SharedPreferences) with the key like_items. When the screen initializes, these IDs are cross-referenced with the in-memory list of feed items provided by the FeedViewModel. If the view model is empty, due to lack of connectivity or missing data, the screen falls back to a locally cached copy of the feed, which is deserialized and filtered. This ensures that the UI can display the items I like even without an active internet connection. The process avoids unnecessary network calls, leverages local JSON decoding to reconstruct FeedItem objects, and keeps the UI responsive through state updates in setState. Navigation to the item details screen is handled by a named path using Navigator.pushNamed.
+The Items I Like screen was implemented by retrieving a list of item IDs previously stored in local storage  with the key like_items. When the screen initializes, these IDs are cross-referenced with the in-memory list of feed items provided by the FeedViewModel. If the view model is empty, due to lack of connectivity or missing data, the screen falls back to a locally cached copy of the feed, which is deserialized and filtered. This ensures that the UI can display the items I like even without an active internet connection. The process avoids unnecessary network calls, leverages local JSON decoding to reconstruct FeedItem objects, and keeps the UI responsive through state updates in setState. Navigation to the item details screen is handled by a named path using Navigator.pushNamed.
 
 
- Screen that displays the items marked as “Like” by the user. It connects to the general feed data and filters those storedin liked_items. Supports offline mode (eventual connectivity) and local caching.
+Screen that displays the items marked as “Like” by the user. It connects to the general feed data and filters those storedin liked_items. Supports offline mode eventual connectivity and local caching.
 
  features:
 *      Display items marked as "Like"
 *      Persistence using SharedPreferences
 *      Open detail screen when tapping on an item
 
- caching: Allows access to favorite items even without an internet connection.
+caching: Allows access to favorite items even without an internet connection.
 
    
 
 ```
- final cached = prefs.getString('feed_cache');
-   if (cached != null) {
+final cached = prefs.getString('feed_cache');
+  if (cached != null) {
       final decoded = json.decode(cached) as List;
       final fromCache = decoded.map((e) => FeedItem.fromJson(e)).toList();
       likedItems = fromCache.where((item) => likedIds.contains(item.id)).toList();
@@ -706,12 +706,12 @@ The "Items I Like" screen was implemented by retrieving a list of item IDs previ
       If feed data is not available, it uses the cached data instead.
     
 ```
-  if (allItems.isNotEmpty) {
-     likedItems = allItems.where((item) => likedIds.contains(item.id)).toList();
-     } else {
-       // Offline mode
-      final cached = prefs.getString('feed_cache');
-      ...
+if (allItems.isNotEmpty) {
+   likedItems = allItems.where((item) => likedIds.contains(item.id)).toList();
+    } else {
+      // Offline mode
+     final cached = prefs.getString('feed_cache');
+     ...
  }
 ```
 navigation

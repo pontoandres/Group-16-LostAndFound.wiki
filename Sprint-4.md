@@ -57,7 +57,7 @@ class ItemDetailActivity : AppCompatActivity() {
 
         // String concatenation on main thread
         binding.txtItemName.text = name
-        binding.txtPostedBy.text = "Posted by $postedBy"  // ❌ Computed every time
+        binding.txtPostedBy.text = "Posted by $postedBy"  // Computed every time
         binding.txtDescription.text = desc
 
         val img = binding.imgItem

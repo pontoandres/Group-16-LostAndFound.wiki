@@ -353,6 +353,33 @@ The improved version explicitly calls:
 ```kotlin
 SupabaseProvider.client.auth.signOut()
 ```
+and clears local cached user state.
+
+#### Cache-Aware Login Flow
+
+User email and login metadata are now persisted in local storage, enabling:
+
+- Faster login
+- Offline fallback using cached user identity
+- Correct restoration of “logged-in state” on app restart
+
+---
+
+#### 3. “Top Favorited Categories (30 Days)” — New Business Question (BQ)
+
+A new Business Question was implemented to analyze user behavior based on Favorites.
+
+**Purpose:**  
+Identify which categories were favorited the most in the past 30 days.
+
+This required:
+
+- A new favorites table in Supabase  
+- A new SQL View for aggregated analytics  
+- A new background worker that updates the data when connectivity is restored  
+- A chart visualization in Supabase Studio  
+
+#### SQL – Favorites Table
 
 
 

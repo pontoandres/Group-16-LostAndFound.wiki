@@ -530,9 +530,9 @@ This is triggered:
 
 ---
 
-# Session, Caching, and Logout Fixes (Ponto – Andrés Moreno)
+### Session, Caching, and Logout Fixes (Ponto – Andrés Moreno)
 
-Sprint 3 includes a full repair of Supabase session handling on Android.
+Sprint 4 includes a full repair of Supabase session handling on Android.
 
 #### Session Persistence
 The system now restores the authenticated session automatically on app startup using the persisted Supabase session token.

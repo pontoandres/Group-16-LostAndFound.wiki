@@ -974,6 +974,8 @@ The new My Reports screen provides users with a centralized place to review all 
 From a technical perspective, this view is powered by the concurrency and connectivity mechanisms implemented in its ViewModel. Asynchronous operations ensure that loading the user’s content does not freeze the interface, while isolate-based JSON decoding prevents heavy parsing from affecting rendering performance. Meanwhile, the eventual connectivity pipeline allows the screen to operate even when offline and seamlessly refresh itself once the device reconnects.
 
 This results in a smooth, stable, and user-friendly experience that remains fully functional regardless of network conditions, making the My Reports view a valuable addition to GoatFound’s navigation flow and fulfilling the sprint requirements for concurrency and connectivity.
+<img width="650" height="1442" alt="image" src="https://github.com/user-attachments/assets/ece847ff-bc46-4894-80ce-2acca90406f0" />
+
 
 # New Business Questions.
 

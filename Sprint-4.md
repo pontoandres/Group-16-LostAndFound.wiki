@@ -350,6 +350,9 @@ Users no longer need to log in every time they close the app.
 #### Fixed Logout Clearing
 The previous version failed to fully clear the session on logout.  
 The improved version explicitly calls:
+```kotlin
+SupabaseProvider.client.auth.signOut()
+```
 
 
 

@@ -936,7 +936,7 @@ The challenge is ensuring that:</p>
 </ul>
 <p>This ensures reliability, trust, and a seamless experience across variable network conditions.</p>
 <hr>
-<h3><strong>Technical Implementation</strong></h3>
+<h4><strong>Technical Implementation</strong></h4>
 <h4><strong>1. Remote Notifications Table (Supabase)</strong></h4>
 <p>A dedicated table in Supabase stores all notifications targeted to users, containing:</p>
 <ul>
@@ -955,7 +955,7 @@ The challenge is ensuring that:</p>
 </ul>
 <p>Fetched using <strong>Supabase PostgREST</strong> with ordering by date.</p>
 <hr>
-<h3><strong>2. Local Cache via Room (Offline Storage)</strong></h3>
+<h4><strong>2. Local Cache via Room (Offline Storage)</strong></h4>
 <p>A complete Room-backed cache was added:</p>
 <ul>
 <li>
@@ -992,7 +992,7 @@ The challenge is ensuring that:</p>
 </li>
 </ul>
 <hr>
-<h3><strong>3. Offline Pull Queue (Eventual Fetch Requests)</strong></h3>
+<h4><strong>3. Offline Pull Queue (Eventual Fetch Requests)</strong></h4>
 <p>A new table: <code>pending_notification_fetch</code>, managed via Room.</p>
 <p>When the user opens the Notifications screen offline:</p>
 <ol>
@@ -1011,7 +1011,7 @@ The challenge is ensuring that:</p>
 </ol>
 <p>This implements the <strong>Eventual Connectivity</strong> pattern (required).</p>
 <hr>
-<h3><strong>4. Notifications Screen (UI + Pull-to-Refresh)</strong></h3>
+<h4><strong>4. Notifications Screen (UI + Pull-to-Refresh)</strong></h4>
 <p>The <code>NotificationsActivity</code> integrates:</p>
 <ul>
 <li>
@@ -1025,7 +1025,7 @@ The challenge is ensuring that:</p>
 </li>
 </ul>
 <p>Behaviour:</p>
-<h3><strong>If device is offline</strong></h3>
+<h4><strong>If device is offline</strong></h4>
 <ul>
 <li>
 <p>Show banner</p>
@@ -1040,7 +1040,7 @@ The challenge is ensuring that:</p>
 <p>Save a pending fetch request</p>
 </li>
 </ul>
-<h3><strong>If device is online</strong></h3>
+<h4><strong>If device is online</strong></h4>
 <ul>
 <li>
 <p>Fetch remote notifications</p>
@@ -1062,35 +1062,10 @@ Remote | NotificationRemote | Supabase response
 Local | NotificationEntity | Room caching
 UI | NotificationUi | Clean UI representation
 
-<h3><strong>6. Integration with Global Connectivity System</strong></h3>
-<p>The feature relies on the app-wide connectivity architecture:</p>
-<ul>
-<li>
-<p><code>isOnline()</code> utility</p>
-</li>
-<li>
-<p><code>ConnectivityReceiver</code> (BroadcastReceiver)</p>
-</li>
-<li>
-<p>Workers re-enqueued on connectivity restored</p>
-</li>
-</ul>
-<p>This ensures:</p>
-<ul>
-<li>
-<p>Deferred fetch requests are honoured</p>
-</li>
-<li>
-<p>The notification list always refreshes when possible</p>
-</li>
-<li>
-<p>No user action is required after sync</p>
-</li>
-</ul>
-<hr>
-<h2><strong>Concurrency Strategies Demonstrated</strong></h2>
+
+<h3><strong>Concurrency Strategies Demonstrated</strong></h3>
 <p>This feature showcases multiple concurrency mechanisms required for the project:</p>
-<h3><strong>Coroutines</strong></h3>
+<h4><strong>Coroutines</strong></h4>
 <ul>
 <li>
 <p>Remote fetch (IO dispatcher)</p>
@@ -1102,7 +1077,7 @@ UI | NotificationUi | Clean UI representation
 <p>UI updates (Main dispatcher)</p>
 </li>
 </ul>
-<h3><strong>Room</strong></h3>
+<h4><strong>Room</strong></h4>
 <ul>
 <li>
 <p>Local caching</p>
@@ -1111,20 +1086,20 @@ UI | NotificationUi | Clean UI representation
 <p>Deferred fetch queue</p>
 </li>
 </ul>
-<h3><strong>BroadcastReceiver</strong></h3>
+<h4><strong>BroadcastReceiver</strong></h4>
 <ul>
 <li>
 <p>Key component for Eventual Connectivity pattern</p>
 </li>
 </ul>
-<h3><strong>Flows (optional future enhancement)</strong></h3>
+<h4><strong>Flows (optional future enhancement)</strong></h4>
 <ul>
 <li>
 <p>Could be added later to observe live updates from Room</p>
 </li>
 </ul>
 <hr>
-<h2><strong>Outcome for the Business Need</strong></h2>
+<h3><strong>Outcome for the Business Need</strong></h3>
 <p>The system now ensures:</p>
 <ul>
 <li>

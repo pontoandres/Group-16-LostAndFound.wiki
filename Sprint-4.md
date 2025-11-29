@@ -1888,3 +1888,5 @@ counters[weekday] = (counters[weekday] ?? 0) + 1;
 <img width="768" height="512" alt="PIPELINE2" src="https://github.com/user-attachments/assets/53405f6d-3d63-4b32-af81-c6ca0746b575" />
 
 # Ethics video
+ 
+[Ethics video Sprint 4](https://youtu.be/QsfCroGDu6g)

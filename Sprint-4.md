@@ -916,6 +916,235 @@ If the device is offline but a valid cached profile exists, the app:
 
 This completes the sprint requirement for caching + eventual connectivity.
 
+<h1><strong>BQ3 – How can the system provide a reliable notifications experience across offline sessions? (Juan Andres Reyes)</strong></h1>
+<h2><strong>Business Need</strong></h2>
+<p>Users need a consistent way to receive and review account-related notifications (claims, security alerts, system messages, etc.) even when offline.<br>
+The challenge is ensuring that:</p>
+<ul>
+<li>
+<p>Notifications appear instantly when online</p>
+</li>
+<li>
+<p>Cached notifications load when offline</p>
+</li>
+<li>
+<p>Missed notifications are fetched as soon as connectivity is restored</p>
+</li>
+<li>
+<p>The UI clearly communicates offline state</p>
+</li>
+</ul>
+<p>This ensures reliability, trust, and a seamless experience across variable network conditions.</p>
+<hr>
+<h2><strong>Technical Implementation</strong></h2>
+<h3><strong>1. Remote Notifications Table (Supabase)</strong></h3>
+<p>A dedicated table in Supabase stores all notifications targeted to users, containing:</p>
+<ul>
+<li>
+<p><code>id</code>, <code>user_id</code>, <code>title</code>, <code>message</code>,</p>
+</li>
+<li>
+<p><code>highlight</code> (bool),</p>
+</li>
+<li>
+<p><code>is_read</code> (bool),</p>
+</li>
+<li>
+<p><code>created_at</code></p>
+</li>
+</ul>
+<p>Fetched using <strong>Supabase PostgREST</strong> with ordering by date.</p>
+<hr>
+<h3><strong>2. Local Cache via Room (Offline Storage)</strong></h3>
+<p>A complete Room-backed cache was added:</p>
+<ul>
+<li>
+<p>New entity: <code>NotificationEntity</code></p>
+</li>
+<li>
+<p>New DAO for local persistence</p>
+</li>
+<li>
+<p>Local table always mirrors the latest server state</p>
+</li>
+<li>
+<p>On every refresh:</p>
+<ul>
+<li>
+<p><code>dao.clear()</code></p>
+</li>
+<li>
+<p>Inserts new server snapshot</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>This ensures:</p>
+<ul>
+<li>
+<p>Offline reading</p>
+</li>
+<li>
+<p>Zero duplication</p>
+</li>
+<li>
+<p>Full consistency</p>
+</li>
+</ul>
+<hr>
+<h3><strong>3. Offline Pull Queue (Eventual Fetch Requests)</strong></h3>
+<p>A new table: <code>pending_notification_fetch</code>, managed via Room.</p>
+<p>When the user opens the Notifications screen offline:</p>
+<ol>
+<li>
+<p>A pending fetch request is saved locally</p>
+</li>
+<li>
+<p>UI shows an offline banner</p>
+</li>
+<li>
+<p>No network call is attempted</p>
+</li>
+<li>
+<p>When the device reconnects, fetch execution becomes possible</p>
+</li>
+</ol>
+<p>This implements the <strong>Eventual Connectivity</strong> pattern (required).</p>
+<hr>
+<h3><strong>4. Notifications Screen (UI + Pull-to-Refresh)</strong></h3>
+<p>The <code>NotificationsActivity</code> integrates:</p>
+<ul>
+<li>
+<p>Offline banner (MaterialCardView)</p>
+</li>
+<li>
+<p>SwipeRefreshLayout</p>
+</li>
+<li>
+<p>RecyclerView with <code>NotificationsAdapter</code></p>
+</li>
+</ul>
+<p>Behaviour:</p>
+<h3><strong>If device is offline</strong></h3>
+<ul>
+<li>
+<p>Show banner</p>
+</li>
+<li>
+<p>Load data from Room cache</p>
+</li>
+<li>
+<p>Never try network fetch</p>
+</li>
+<li>
+<p>Save a pending fetch request</p>
+</li>
+</ul>
+<h3><strong>If device is online</strong></h3>
+<ul>
+<li>
+<p>Fetch remote notifications</p>
+</li>
+<li>
+<p>Update Room cache</p>
+</li>
+<li>
+<p>Render notifications in UI</p>
+</li>
+</ul>
+<hr>
+<h3><strong>5. Data Models and Mapping</strong></h3>
+<p>Three model layers:</p>
+
+Layer | Model | Purpose
+-- | -- | --
+Remote | NotificationRemote | Supabase response
+Local | NotificationEntity | Room caching
+UI | NotificationUi | Clean UI representation
+
+<h3><strong>6. Integration with Global Connectivity System</strong></h3>
+<p>The feature relies on the app-wide connectivity architecture:</p>
+<ul>
+<li>
+<p><code>isOnline()</code> utility</p>
+</li>
+<li>
+<p><code>ConnectivityReceiver</code> (BroadcastReceiver)</p>
+</li>
+<li>
+<p>Workers re-enqueued on connectivity restored</p>
+</li>
+</ul>
+<p>This ensures:</p>
+<ul>
+<li>
+<p>Deferred fetch requests are honoured</p>
+</li>
+<li>
+<p>The notification list always refreshes when possible</p>
+</li>
+<li>
+<p>No user action is required after sync</p>
+</li>
+</ul>
+<hr>
+<h2><strong>Concurrency Strategies Demonstrated</strong></h2>
+<p>This feature showcases multiple concurrency mechanisms required for the project:</p>
+<h3><strong>Coroutines</strong></h3>
+<ul>
+<li>
+<p>Remote fetch (IO dispatcher)</p>
+</li>
+<li>
+<p>Cache writes/reads (IO dispatcher)</p>
+</li>
+<li>
+<p>UI updates (Main dispatcher)</p>
+</li>
+</ul>
+<h3><strong>Room</strong></h3>
+<ul>
+<li>
+<p>Local caching</p>
+</li>
+<li>
+<p>Deferred fetch queue</p>
+</li>
+</ul>
+<h3><strong>BroadcastReceiver</strong></h3>
+<ul>
+<li>
+<p>Key component for Eventual Connectivity pattern</p>
+</li>
+</ul>
+<h3><strong>Flows (optional future enhancement)</strong></h3>
+<ul>
+<li>
+<p>Could be added later to observe live updates from Room</p>
+</li>
+</ul>
+<hr>
+<h2><strong>Outcome for the Business Need</strong></h2>
+<p>The system now ensures:</p>
+<ul>
+<li>
+<p>Notifications are available <strong>anytime</strong>, even offline</p>
+</li>
+<li>
+<p>Deferred requests are automatically executed when possible</p>
+</li>
+<li>
+<p>Users are clearly informed about offline limitations</p>
+</li>
+<li>
+<p>Data is always consistent across sessions</p>
+</li>
+<li>
+<p>The experience is resilient to poor connectivity (a realistic campus scenario)</p>
+</li>
+</ul>
+<p>This fully satisfies the requirement for eventual connectivity and caching.</p>
+
 # Flutter App
 
 ## List of implemented features.

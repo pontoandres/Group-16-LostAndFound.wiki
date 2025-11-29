@@ -414,7 +414,7 @@ When the device reconnects to the network, the ViewModel automatically attempts 
 
 This results in a smooth, stable, and user-friendly experience that remains fully functional regardless of network conditions, making the My Reports view a valuable addition to the Lost and Found application's navigation flow and fulfilling the sprint requirements for concurrency (Kotlin Flow), connectivity (eventual connectivity pattern), and user experience (offline-first approach). The view of this feature can be see below:
 
-![Screenshot_20251129-010101_LostAndFound](https://github.com/user-attachments/assets/7b238d72-2e7f-4490-9b91-353c0cea18f3)
+<img width="415" height="827" alt="image" src="https://github.com/user-attachments/assets/80497fc1-d831-4de9-bcfe-ee39f3c39154" />
 
 ### List of Implemented Features (Ponto – Andrés Moreno)
 

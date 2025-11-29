@@ -315,10 +315,46 @@ This reorganization lowers main-thread pressure during navigation and results in
 
 
 
-### Item Detail Micro-optimization (Esteban Orjuela)
-
 
 ## List of implemented features
+
+### List of Implemented Features (Ponto – Andrés Moreno)
+
+#### 1. Favorites Feature (Local + Remote)
+
+A complete Favorites module was implemented, including:
+
+- New Room table (**favorites**)
+- Favorite toggle in item detail
+- “My Favorites” view
+- Full offline support
+- Automatic synchronization using Room + Supabase
+- Integration with the feed adapter
+- A new navigation entry for Favorites
+
+This module demonstrates all **4 concurrency mechanisms** required:
+
+- **Callbacks** (repository toggle logic)
+- **RxJava** (search bar debounce)
+- **Coroutines** (IO + Default + Main separation)
+- **Flows** (favorites observation)
+
+---
+
+#### 2. Login Caching + Session Persistence + Logout Fix
+
+Sprint 3 included major improvements to the authentication flow:
+
+#### Persistent Session Restore
+The app now remembers the active session using **Supabase’s `auth.sessionManager`**.  
+Users no longer need to log in every time they close the app.
+
+#### Fixed Logout Clearing
+The previous version failed to fully clear the session on logout.  
+The improved version explicitly calls:
+
+
+
 ## BQ
 
 # Flutter App

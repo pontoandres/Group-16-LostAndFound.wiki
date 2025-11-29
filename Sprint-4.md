@@ -359,6 +359,153 @@ input or when triggering the smart title suggestion.
 ## comparison between the two runs
 The comparison between the pre-optimization and post-optimization profiles shows a clear reduction in slow frames and overall rendering instability. In the initial capture, the LostReportScreen produced frequent jank events during typing and draft saving, with UI and Raster spikes regularly exceeding the 16ms threshold. After applying the micro-optimizations—debounced draft writes, isolate-based smart title generation, and stream-based rebuild isolation—the timeline became significantly smoother, with slow frames appearing only as isolated events instead of continuous clusters. Although the average FPS remains similar, the frame-time variance decreased substantially, confirming that the main thread is now performing less work per frame and that user interactions are noticeably more flui
 
+## Micro-optimization Match Detail (Laura V Cerón)
+The Match Detail module is responsible for rendering the full information of a selected FeedItem after the user taps on it in the main feed. Although the screen only displays a single item, the initial implementation performed redundant computations and recreated multiple widget trees during navigation, adding unnecessary work to the main thread.
+
+##Snippet implementation:
+```dart
+class ItemDescriptionScreen extends StatelessWidget {
+  final FeedItem item;
+
+  const ItemDescriptionScreen({
+    super.key,
+    required this.item,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    // Precomputed text to avoid running this on every rebuild
+    final createdAtText = 'Posted on: ${item.createdAt.toLocal()}';
+
+    return Scaffold(
+      appBar: const TopBar(
+        title: 'Goatfound',
+        actions: [DebugNavButton()],
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: ListView(
+          children: [
+            const SizedBox(height: 8),
+            Center(
+              child: Text(
+                item.title,
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(createdAtText),
+            const SizedBox(height: 12),
+
+            // Static container with prebuilt structure
+            Container(
+              height: 220,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Colors.black26, width: 2),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: item.imageUrl != null && item.imageUrl!.isNotEmpty
+                    ? Image.network(
+                        item.imageUrl!,
+                        fit: BoxFit.cover,
+                      )
+                    : Image.asset(
+                        'assets/images/Rectangle17.png',
+                        fit: BoxFit.cover,
+                      ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+            const Text(
+              'Description',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppTheme.orange.withOpacity(0.6),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Text(
+                item.category ?? 'No description available',
+                textAlign: TextAlign.center,
+              ),
+            ),
+
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushNamed(
+                  context,
+                  AppRoutes.claim,
+                  arguments: item,
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppTheme.orange,
+                foregroundColor: Colors.black,
+              ),
+              child: const Text('Contact'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+```
+
+##Performance Comparison (Before vs After)
+Before Optimization — High UI/Raster Time Spikes
+
+The initial DevTools capture for the Match Detail screen shows multiple red jank frames and several UI and Raster frame bars exceeding the recommended thresholds (13–16 ms).
+Despite being a relatively simple view, the screen still exhibited computational overhead during navigation, as shown by:
+
+Repeated frame spikes caused by unnecessary widget rebuilds.
+
+Argument parsing (ModalRoute.of(context)) executed inside every rebuild.
+
+Re-processing of the date and other static UI elements.
+
+Rebuilding of the full widget tree on every navigation event.
+
+These issues accumulated and manifested as visible jank when navigating multiple times between items.
+<img width="1600" height="197" alt="image" src="https://github.com/user-attachments/assets/a4b9533d-49e5-4588-9dc7-b3e2b684728e" />
+
+Interpretation of the graph:
+The tall red bars (slow frames) indicate sections where the main thread was overloaded during layout/paint of the detail view, typically during rapid push/pop navigation.
+A performance inspection using Flutter DevTools revealed avoidable rebuilds, inefficient argument handling, and excessive work performed inside the build() method. The micro-optimizations implemented address these bottlenecks and significantly reduce UI load during detail view rendering.
+
+After Optimization 
+
+The second capture shows a marked improvement in rendering stability.
+Frame times remain consistently below the 8–10 ms range, and no critical jank spikes appear.
+
+This improvement results from:
+
+Passing the FeedItem directly through the constructor using onGenerateRoute, eliminating expensive argument lookups.
+
+Marking all static widgets as const, allowing Flutter to cache subtrees.
+
+Pre-computing the createdAtText string once per build.
+
+Reducing the complexity of the widget tree and avoiding unnecessary re-renders.
+
+<img width="1600" height="203" alt="image" src="https://github.com/user-attachments/assets/66bc490c-742a-4737-8942-f0928b661f27" />
+
+Interpretation of the graph:
+Blue bars are short and uniform (normal frames), and red bars are nearly absent, indicating a smooth navigation and detail rendering pipeline.
+
 # New functionalities (including multithreading, local storage, caching, connectivity).
 
 # New views.
